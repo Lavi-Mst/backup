@@ -1,4 +1,4 @@
-# PPF Superadmin Frontend
+# PPF Agency Frontend
 
 A **production-grade React + TypeScript application** built using **Vite**, following a **modular, scalable, and enterprise-level architecture**.
 
@@ -34,7 +34,7 @@ A **production-grade React + TypeScript application** built using **Vite**, foll
 
 ```bash
 git clone <repo-url>
-cd progresspathsystem-superadmin-frontend
+cd progresspathsystems-agency-frontend
 ```
 
 ### 2️ Install Dependencies

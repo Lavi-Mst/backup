@@ -8,14 +8,14 @@ import DashboardReducer from '@modules/dashboard/features/dashboard.slice'
 import ManageAgencyReducer from '@modules/manageAgency/features/manageAgency.slice'
 
 const encryptor = encryptTransform({
-  secretKey: ENV.SECRET_KEY ?? 'superadmin-pfp-key',
+  secretKey: ENV.SECRET_KEY ?? 'agency-pfp-key',
   onError: (error) => {
     console.error('Encryption error:', error)
   },
 })
 
 const homePersistConfig = {
-  key: 'pfp-superadmin-front',
+  key: 'pfp-agency-front',
   storage,
   transforms: [encryptor],
 }

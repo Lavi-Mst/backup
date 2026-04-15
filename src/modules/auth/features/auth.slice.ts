@@ -1,0 +1,82 @@
+import { createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit'
+import type { AuthStateI, AuthStep } from '../types/auth.type'
+import {
+  firstTimeChangePassThunk,
+  forgotPassThunk,
+  loginThunk,
+  otpThunk,
+  restOtpThunk,
+  restPassThunk,
+} from './auth.thunk'
+
+const initialState: AuthStateI = {
+  data: null,
+  loading: false,
+  authToken: null,
+  error: null,
+  authStep: 'login',
+}
+
+const authSlice = createSlice({
+  name: 'auth',
+  initialState,
+  reducers: {
+    clearAuthState: () => initialState,
+    setAuthStep: (state, action: PayloadAction<AuthStep>) => {
+      state.authStep = action.payload
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(loginThunk.fulfilled, (state, action) => {
+        state.authToken = action.payload?.data?.token
+      })
+      .addCase(otpThunk.fulfilled, (state, action) => {
+        state.data = action.payload?.data
+      })
+
+      .addMatcher(
+        isAnyOf(
+          loginThunk.pending,
+          otpThunk.pending,
+          restOtpThunk.pending,
+          firstTimeChangePassThunk.pending,
+          restPassThunk.pending,
+          forgotPassThunk.pending,
+        ),
+        (state) => {
+          state.loading = true
+          state.error = null
+        },
+      )
+      .addMatcher(
+        isAnyOf(
+          loginThunk.fulfilled,
+          otpThunk.fulfilled,
+          restOtpThunk.fulfilled,
+          firstTimeChangePassThunk.fulfilled,
+          restPassThunk.fulfilled,
+          forgotPassThunk.fulfilled,
+        ),
+        (state) => {
+          state.loading = false
+        },
+      )
+      .addMatcher(
+        isAnyOf(
+          loginThunk.rejected,
+          otpThunk.rejected,
+          restOtpThunk.rejected,
+          firstTimeChangePassThunk.rejected,
+          restPassThunk.rejected,
+          forgotPassThunk.rejected,
+        ),
+        (state, action) => {
+          state.loading = false
+          state.error = action.error?.message ?? 'failed.'
+        },
+      )
+  },
+})
+export const { clearAuthState, setAuthStep } = authSlice.actions
+export default authSlice.reducer

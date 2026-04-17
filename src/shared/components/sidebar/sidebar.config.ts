@@ -1,5 +1,4 @@
 import DashboardIcon from '@/assets/svgComponents/DashboardSvg'
-import ManageAgencyIcon from '@/assets/svgComponents/ManageAgencySvg'
 
 export interface SidebarItem {
   label: string
@@ -15,13 +14,6 @@ export const sidebarItems: SidebarItem[] = [
     key: 'dashboard',
     icon: DashboardIcon,
     path: '/dashboard',
-    permissions: true,
-  },
-  {
-    label: 'Manage Agency',
-    key: 'agency',
-    icon: ManageAgencyIcon,
-    path: '/manage-agency',
     permissions: true,
   },
 ]

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
-import FilterDropdown from '../Filter/FilterDropdown'
+import FilterDropdown from '../filter_/FilterDropdown'
 import { useOpen } from '@/shared/hooks/useOpen'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button_/Button'
 import { SlidersHorizontal } from 'lucide-react'
 
 interface ActionButton {

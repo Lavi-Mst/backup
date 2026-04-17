@@ -5,7 +5,6 @@ import { ENV } from '@/shared/constants/env'
 import { storage } from './storage'
 import AuthReducer from '@modules/auth/features/auth.slice'
 import DashboardReducer from '@modules/dashboard/features/dashboard.slice'
-import ManageAgencyReducer from '@modules/manageAgency/features/manageAgency.slice'
 
 const encryptor = encryptTransform({
   secretKey: ENV.SECRET_KEY ?? 'agency-pfp-key',
@@ -25,7 +24,6 @@ const persisted = persistReducer(homePersistConfig, AuthReducer)
 const rootReducer = combineReducers({
   auth: persisted,
   dashboard: DashboardReducer,
-  manageAgency: ManageAgencyReducer,
 })
 
 export default rootReducer

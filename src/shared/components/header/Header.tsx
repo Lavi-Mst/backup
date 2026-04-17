@@ -5,7 +5,7 @@ import { clearAuthState } from '@/modules/auth/features/auth.slice'
 import { useAppDispatch } from '@/shared/hooks/hook'
 import { useOpen } from '@/shared/hooks/useOpen'
 import { showToast } from '@/shared/services/toast.service'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button_/Button'
 import { Menu, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 

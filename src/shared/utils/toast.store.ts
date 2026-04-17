@@ -1,4 +1,4 @@
-import type { ToastI } from '../ui/toast_/toast.type'
+import type { ToastI } from '../ui/toast/toast.type'
 
 let listeners: ((toasts: ToastI[]) => void)[] = []
 let toasts: ToastI[] = []

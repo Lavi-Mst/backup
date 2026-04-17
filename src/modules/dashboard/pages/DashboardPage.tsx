@@ -1,16 +1,16 @@
-import Button from '@/shared/ui/Button/Button'
-import Dropdown from '@/shared/ui/Dropdown/Dropdown'
-import Modal from '@/shared/ui/Modal/Modal'
-import Pagination from '@/shared/ui/Pagination/Pagination'
-import Table from '@/shared/ui/Table/Table'
-import type { Column } from '@/shared/ui/Table/table.types'
+import Button from '@/shared/ui/button_/Button'
+import Dropdown from '@/shared/ui/dropdown_/Dropdown'
+import Modal from '@/shared/ui/modal_/Modal'
+import Pagination from '@/shared/ui/pagination_/Pagination'
+import Table from '@/shared/ui/table_/Table'
+import type { Column } from '@/shared/ui/table_/table.types'
 import { showToast } from '@/shared/services/toast.service'
 import { useState } from 'react'
 import UniversalImageUpload, {
   type UploadValue,
-} from '@/shared/ui/ImageUpload/UniversalImageUpload'
-import Search from '@/shared/ui/Search/Search'
-import Box from '@/shared/ui/Box/Box'
+} from '@/shared/ui/imageUpload_/UniversalImageUpload'
+import Search from '@/shared/ui/search_/Search'
+import Box from '@/shared/ui/box_/Box'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 
 type User = {

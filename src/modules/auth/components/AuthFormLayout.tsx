@@ -1,6 +1,6 @@
 import { ppsLogo } from '@/assets'
 import type { AuthFormPropsI } from '../types/auth.type'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button_/Button'
 import SuccessBox from './SuccessBox'
 
 const AuthFormLayout: React.FC<AuthFormPropsI> = ({

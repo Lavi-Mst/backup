@@ -1,5 +1,5 @@
 import { useController, useFormContext } from 'react-hook-form'
-import Dropdown from '@/shared/ui/Dropdown/Dropdown'
+import Dropdown from '@/shared/ui/dropdown_/Dropdown'
 
 type Props = {
   name: string

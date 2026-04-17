@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { ppsIcon, ppsLogo } from '@/assets'
 import { sidebarItems } from './sidebar.config'
-import Button from '@/shared/ui/Button/Button'
+import Button from '@/shared/ui/button_/Button'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 

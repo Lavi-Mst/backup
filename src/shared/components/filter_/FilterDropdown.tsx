@@ -1,7 +1,7 @@
 import React from 'react'
 import clsx from 'clsx'
-import Checkbox from '@/shared/ui/Checkbox/Checkbox'
-import Button from '@/shared/ui/Button/Button'
+import Checkbox from '@/shared/ui/checkbox_/Checkbox'
+import Button from '@/shared/ui/button_/Button'
 
 interface FilterOption {
   label: string

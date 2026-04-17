@@ -12,9 +12,4 @@ export const ROUTES = {
     isPrivate: true,
     permissions: ['VIEW_DASHBOARD'],
   },
-  MANAGE_AGENCY: {
-    path: '/manage-agency',
-    isPrivate: true,
-    permissions: ['MANAGE_AGENCY'],
-  },
 } as const

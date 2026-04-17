@@ -1,5 +1,5 @@
-import FormProvider from '@/shared/ui/Form/FormProvider'
-import FormInput from '@/shared/ui/Form/FormInput'
+import FormProvider from '@/shared/ui/form_/FormProvider'
+import FormInput from '@/shared/ui/form_/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import AuthForm from './AuthFormLayout'
 import { emailIcon, lockIcon, rightPhoto } from '@/assets'

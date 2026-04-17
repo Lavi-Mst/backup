@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import type { DropdownProps } from './dropdown.types'
-import Checkbox from '../Checkbox/Checkbox'
+import Checkbox from '../checkbox_/Checkbox'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { useOpen } from '@/shared/hooks/useOpen'
 

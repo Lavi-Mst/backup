@@ -3,7 +3,7 @@ import { Eye, Loader, Pencil, Trash2 } from 'lucide-react'
 import { showToast } from '@/shared/services/toast.service'
 import { imageUpload } from '@/assets'
 import { useDropzone } from 'react-dropzone'
-import Modal from '../modal_/Modal'
+import Modal from '../modal/Modal'
 
 export type UploadValue = {
   file: File

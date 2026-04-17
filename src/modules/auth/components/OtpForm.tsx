@@ -1,4 +1,4 @@
-import FormProvider from '@/shared/ui/form_/FormProvider'
+import FormProvider from '@/shared/ui/form/FormProvider'
 import AuthForm from './AuthFormLayout'
 import { rightPhoto } from '@/assets'
 import { useEffect, useRef } from 'react'

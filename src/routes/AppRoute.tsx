@@ -4,7 +4,7 @@ import PrivateRoute from './PrivateRoute'
 import PublicRoute from './PublicRoute'
 import { appRoutes } from './CombinedRoutes'
 import MainLayout from '@/shared/components/layouts/MainLayout'
-import Loader from '@/shared/ui/loader_/Loader'
+import Loader from '@/shared/ui/loader/Loader'
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import {
   setAccessToken,

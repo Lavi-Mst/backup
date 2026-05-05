@@ -18,61 +18,62 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
   backToLogin,
 }) => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white px-4">
-      <div className="flex flex-col md:flex-row w-full max-w-[772px] md:min-h-[490px] bg-white overflow-hidden rounded-[15px] border border-gray-100">
-        <div className="w-full md:w-[386px] flex flex-col justify-start px-10 py-10 pt-8">
-          <img src={ppsLogo} alt="logo" className="w-[192px]" />
-          {isSuccess ? (
-            <SuccessBox
-              title={successTitle as string}
-              message={successMessage as string}
-            />
-          ) : (
-            <div>
-              <div className="mb-5 mt-[40px] gap-[5px]">
-                <h1 className="text-xl md:text-2xl font-bold m-0">{title}</h1>
-                <p className="text-sm text-gray-500 m-0">{subtitle}</p>
-              </div>
+    <div className="min-h-screen flex flex-col md:flex-row">
+      <div className="w-full md:w-1/2 flex justify-center items-center px-4 md:px-6 py-6 md:py-0">
+        <div className="w-full max-w-[380px] h-auto md:h-[490px] bg-white rounded-2xl md:border border-gray-100 flex flex-col justify-between px-6 md:px-10 py-6 md:py-8">
+          <div>
+            <img src={ppsLogo} alt="logo" className="w-[140px] md:w-[170px] mb-6" />
 
-              <div className="flex flex-col gap-4 mb-5 mt-px">{children}</div>
-            </div>
-          )}
+            {isSuccess ? (
+              <SuccessBox
+                title={successTitle as string}
+                message={successMessage as string}
+              />
+            ) : (
+              <>
+                <div className="mb-6">
+                  <h1 className="text-lg md:text-xl font-semibold text-gray-800">
+                    {title}
+                  </h1>
+                  <p className="text-sm text-gray-500 mt-1">{subtitle}</p>
+                </div>
+
+                <div className="flex flex-col gap-4">{children}</div>
+              </>
+            )}
+          </div>
 
           {!isSuccess && (
             <Button
               disabled={disabled}
               onClick={onClick}
               type="submit"
-              className="w-full h-[43px] "
+              className="w-full h-[44px] mt-6"
               buttonText={buttonText}
             />
           )}
 
           {showBackBtn && (
-            <div className="mt-5">
-              {isSuccess && <div className="h-[1px] bg-gray-200 w-full" />}
+            <div className="mt-4">
+              {isSuccess && <div className="h-[1px] bg-gray-200 w-full mb-4" />}
               <Button
                 onClick={backToLogin}
                 type="button"
                 btnStyle="Secondary"
-                className="w-full mt-5 h-[43px]"
+                className="w-full h-[44px]"
                 buttonText="Back to Login"
               />
             </div>
           )}
         </div>
+      </div>
 
-        <div className="w-full md:w-[386px] bg-gray-100">
+      <div className="w-full md:w-1/2 md:min-h-screen  flex justify-end items-center overflow-hidden">
+        <div className="flex justify-center w-full md:h-[763px] items-center ">
           {rightPhoto ? (
-            <img
-              src={rightPhoto}
-              alt="auth"
-              className="w-full h-full object-cover rounded-b-xl md:rounded-none md:rounded-r-[15px]"
-            />
+            <img src={rightPhoto} alt="auth visual" className=" w-full h-full " />
           ) : (
-            <div className="h-full flex items-center justify-center">
-              <p className="font-medium text-sm">Image Not Found</p>
-            </div>
+            <div className="text-gray-400 text-sm">Image Not Found</div>
           )}
         </div>
       </div>

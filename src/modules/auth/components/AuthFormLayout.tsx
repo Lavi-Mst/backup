@@ -18,7 +18,7 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
   backToLogin,
 }) => {
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="h-screen flex flex-col md:flex-row">
       <div className="w-full md:w-1/2 flex justify-center items-center px-4 md:px-6 py-6 md:py-0">
         <div className="w-full max-w-[380px] h-auto md:h-[490px] bg-white rounded-2xl md:border border-gray-100 flex flex-col justify-between px-6 md:px-10 py-6 md:py-8">
           <div>
@@ -67,15 +67,38 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
           )}
         </div>
       </div>
-
-      <div className="w-full md:w-1/2 md:min-h-screen  flex justify-end items-center overflow-hidden">
-        <div className="flex justify-center w-full md:h-[763px] items-center ">
-          {rightPhoto ? (
-            <img src={rightPhoto} alt="auth visual" className=" w-full h-full " />
-          ) : (
-            <div className="text-gray-400 text-sm">Image Not Found</div>
-          )}
-        </div>
+      <div className="w-full md:w-1/2 flex items-center justify-center bg-white p-4 md:p-6">
+        {rightPhoto ? (
+          <div
+            className="
+        w-full 
+        max-w-[320px] 
+        md:max-w-[486px] 
+        lg:max-w-full 
+        h-auto 
+        lg:h-full 
+        rounded-xl 
+        lg:rounded-none 
+        overflow-hidden
+        flex items-center justify-center
+      "
+          >
+            <img
+              src={rightPhoto}
+              alt="auth visual"
+              className="
+          w-full 
+          h-auto 
+          object-contain 
+          md:object-contain 
+          lg:h-full 
+          lg:object-cover
+        "
+            />
+          </div>
+        ) : (
+          <div className="text-gray-400 text-sm">Image Not Found</div>
+        )}
       </div>
     </div>
   )

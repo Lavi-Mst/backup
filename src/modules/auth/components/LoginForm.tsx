@@ -2,7 +2,7 @@ import FormProvider from '@/shared/ui/form/FormProvider'
 import FormInput from '@/shared/ui/form/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import AuthForm from './AuthFormLayout'
-import { emailIcon, lockIcon, rightPhoto } from '@/assets'
+import { rightPhoto } from '@/assets'
 import { loginSchema } from '../validation/authSchema'
 import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
 import { useAppDispatch } from '@/shared/hooks/hook'
@@ -37,10 +37,9 @@ const LoginForm = () => {
           >
             <FormInput
               name="email"
-              label="Email"
+              label="Email/Username"
               maxLength={LENGTH_CONSTANT.LIMIT.MAX_EMAIL}
-              placeholder="Enter email"
-              startIcon={emailIcon}
+              placeholder="Enter Email/Username"
               className="h-[33px]"
             />
             <FormInput
@@ -48,8 +47,7 @@ const LoginForm = () => {
               label="Password"
               type="password"
               maxLength={LENGTH_CONSTANT.LIMIT.MAX_PASSWORD}
-              placeholder="Enter password"
-              startIcon={lockIcon}
+              placeholder="Enter Password"
               className="h-[33px]"
             />
             <p

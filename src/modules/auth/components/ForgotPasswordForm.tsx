@@ -2,7 +2,7 @@ import FormProvider from '@/shared/ui/form/FormProvider'
 import FormInput from '@/shared/ui/form/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import AuthForm from './AuthFormLayout'
-import { emailIcon, rightPhoto } from '@/assets'
+import { rightPhoto } from '@/assets'
 import { forgotPasswordSchema } from '../validation/authSchema'
 import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
 import { useAppDispatch } from '@/shared/hooks/hook'
@@ -47,8 +47,7 @@ const ForgotPasswordForm = () => {
               name="email"
               label="Email"
               maxLength={LENGTH_CONSTANT.LIMIT.MAX_EMAIL}
-              placeholder="Enter email"
-              startIcon={emailIcon}
+              placeholder="Enter Email"
               className="h-[33px]"
             />
           </AuthForm>

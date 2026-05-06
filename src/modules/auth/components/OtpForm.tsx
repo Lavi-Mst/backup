@@ -62,7 +62,7 @@ const OtpForm = () => {
 
         return (
           <AuthForm
-            buttonText="SUBMIT"
+            buttonText="Submit"
             rightPhoto={rightPhoto}
             title="OTP"
             showBackBtn={true}

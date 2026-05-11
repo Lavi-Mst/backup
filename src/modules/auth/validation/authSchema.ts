@@ -2,11 +2,8 @@ import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
 import * as yup from 'yup'
 
 export const loginSchema = yup.object({
-  email: yup.string().required().email(),
-  password: yup
-    .string()
-    .required('Password is required')
-    .min(LENGTH_CONSTANT.LIMIT.MIN_PASSWORD, 'Password must be at least 16 characters'),
+  username: yup.string().required(),
+  password: yup.string().required('Password is required'),
 })
 
 export const passwordSchema = yup.object({

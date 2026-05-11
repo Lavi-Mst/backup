@@ -9,13 +9,17 @@ import { useAppDispatch } from '@/shared/hooks/hook'
 import { clearAuthState } from '../features/auth.slice'
 import { forgotPassThunk } from '../features/auth.thunk'
 import { useState } from 'react'
-import type { forgotPassPayload } from '@/shared/types/auth.type'
+import type { ForgotPassPayload } from '../types/auth.type'
 
 const ForgotPasswordForm = () => {
   const [isSuccess, setSuccess] = useState(false)
   const dispatch = useAppDispatch()
-  const onSubmit = async (data: forgotPassPayload) => {
-    const res = await dispatch(forgotPassThunk(data)).unwrap()
+  const onSubmit = async (data: ForgotPassPayload) => {
+    const payload = {
+      ...data,
+      agencyUsername: import.meta.env.VITE_AGENCY_NAME,
+    }
+    const res = await dispatch(forgotPassThunk(payload)).unwrap()
     if (res.statusCode == 200) {
       setSuccess(true)
     }
@@ -32,13 +36,13 @@ const ForgotPasswordForm = () => {
         const { isValid, isSubmitting } = methods.formState
         return (
           <AuthForm
-            buttonText="Send Link"
+            buttonText="Send reset link"
             rightPhoto={rightPhoto}
             title="Forgot Password?"
-            subtitle="Recover your account access"
+            subtitle="Enter your email address and we'll send you a link to reset your password."
             disabled={!isValid || isSubmitting}
-            successTitle={'Reset Link Sent'}
-            successMessage="If an account with this email exists, a password reset link has been sent."
+            successTitle={'Password reset link sent'}
+            successMessage="We've sent a password reset link to your email address"
             showBackBtn={true}
             isSuccess={isSuccess}
             backToLogin={() => dispatch(clearAuthState())}
@@ -46,8 +50,9 @@ const ForgotPasswordForm = () => {
             <FormInput
               name="email"
               label="Email"
+              trim={true}
               maxLength={LENGTH_CONSTANT.LIMIT.MAX_EMAIL}
-              placeholder="Enter Email"
+              placeholder="you@example.com"
               className="h-[33px]"
             />
           </AuthForm>

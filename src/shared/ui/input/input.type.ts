@@ -5,4 +5,10 @@ export interface InputPropsI extends InputHTMLAttributes<HTMLInputElement> {
   startIcon?: string
   error?: string
   touched?: boolean
+  trimStart?: boolean
+  trimEnd?: boolean
+  trim?: boolean
+  Required?: boolean
+  inputStartIcon?: React.ReactNode
+  filterType?: string | number
 }

@@ -20,7 +20,7 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
   return (
     <div className="h-screen flex flex-col md:flex-row">
       <div className="w-full md:w-1/2 flex justify-center items-center px-4 md:px-6 py-6 md:py-0">
-        <div className="w-full max-w-[380px] h-auto md:h-[490px] bg-white rounded-2xl md:border border-gray-100 flex flex-col justify-between px-6 md:px-10 py-6 md:py-8">
+        <div className="w-full max-w-[380px] h-auto md:max-h-[490px] bg-white rounded-2xl gap-4 sm:border border-gray-100 flex flex-col justify-between px-6 md:px-10 py-6 md:py-8">
           <div>
             <img src={ppsLogo} alt="logo" className="w-[140px] md:w-[170px] mb-6" />
 
@@ -48,14 +48,14 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
               disabled={disabled}
               onClick={onClick}
               type="submit"
-              className="w-full h-[44px] mt-6"
+              className="w-full h-[44px] "
               buttonText={buttonText}
             />
           )}
 
           {showBackBtn && (
             <div className="mt-4">
-              {isSuccess && <div className="h-[1px] bg-gray-200 w-full mb-4" />}
+              {isSuccess && <div className="h-[1px] bg-gray-200 w-full " />}
               <Button
                 onClick={backToLogin}
                 type="button"
@@ -67,33 +67,13 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
           )}
         </div>
       </div>
-      <div className="w-full md:w-1/2 flex items-center justify-center bg-white p-4 md:p-6">
+      <div className="w-full md:w-1/2 flex items-center justify-center bg-white  md:p-4 ">
         {rightPhoto ? (
-          <div
-            className="
-        w-full 
-        max-w-[320px] 
-        md:max-w-[486px] 
-        lg:max-w-full 
-        h-auto 
-        lg:h-full 
-        rounded-xl 
-        lg:rounded-none 
-        overflow-hidden
-        flex items-center justify-center
-      "
-          >
+          <div className=" sm:max-w-[380px] md:max-w-[486px] lg:max-w-full h-full md:rounded-xl lg:rounded-none overflow-hidden flex items-center justify-center">
             <img
               src={rightPhoto}
               alt="auth visual"
-              className="
-          w-full 
-          h-auto 
-          object-contain 
-          md:object-contain 
-          lg:h-full 
-          lg:object-cover
-        "
+              className="w-full md:rounded-xl object-contain h-full md:object-cover"
             />
           </div>
         ) : (

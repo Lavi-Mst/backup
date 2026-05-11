@@ -10,8 +10,10 @@ import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { clearAuthState } from '../features/auth.slice'
 import { firstTimeChangePassThunk, restPassThunk } from '../features/auth.thunk'
-import type { firstTimeChangePassPayload } from '@/shared/types/auth.type'
-import type { FirstTimeChangePassForm } from '../types/auth.type'
+import type {
+  FirstTimeChangePassForm,
+  FirstTimeChangePassPayload,
+} from '../types/auth.type'
 
 function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
   const dispatch = useAppDispatch()
@@ -22,10 +24,11 @@ function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
   const paramsToken = searchParams.get('token')
 
   const onSubmit = async (data: FirstTimeChangePassForm) => {
-    if (!token) return
+    if (isFirstTimeLogin && !token) return
+    if (!isFirstTimeLogin && !paramsToken) return
     try {
-      const payload: firstTimeChangePassPayload = isFirstTimeLogin
-        ? { newPassword: data?.confirm_password, token }
+      const payload: FirstTimeChangePassPayload = isFirstTimeLogin
+        ? { newPassword: data?.confirm_password, token: token || '' }
         : { newPassword: data?.confirm_password, token: paramsToken }
 
       const action = isFirstTimeLogin
@@ -56,8 +59,8 @@ function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
           <AuthForm
             buttonText={isFirstTimeLogin ? 'Change Password' : 'Reset Password'}
             rightPhoto={rightPhoto}
-            title={isFirstTimeLogin ? 'Change Password' : 'Reset Password'}
-            subtitle="Choose a new password to secure your account"
+            title={isFirstTimeLogin ? 'Change Password' : 'Create a new password'}
+            subtitle="Enter your new password below"
             disabled={!isValid || isSubmitting}
             showBackBtn={true}
             backToLogin={() => {
@@ -71,14 +74,14 @@ function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
             <div className="relative">
               <FormInput
                 name="password"
+                trim={true}
                 label="Password"
                 type="password"
                 maxLength={LENGTH_CONSTANT.LIMIT.MAX_PASSWORD}
-                placeholder="Enter password"
+                placeholder="Enter new password"
                 startIcon={lockIcon}
                 className="h-[33px]"
               />
-
               {password && <PasswordRequirements password={password} />}
             </div>
 
@@ -86,8 +89,9 @@ function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
               name="confirm_password"
               label={isFirstTimeLogin ? 'New Password' : 'Confirm Password'}
               type="password"
+              trim={true}
               maxLength={LENGTH_CONSTANT.LIMIT.MAX_PASSWORD}
-              placeholder="Enter Confirm password"
+              placeholder="Re-enter new password"
               startIcon={lockIcon}
               className="h-[33px]"
             />

@@ -1,10 +1,15 @@
+// PasswordRequirements.tsx
 import React from 'react'
 
 interface PasswordRequirementsProps {
   password: string
+  className?: string
 }
 
-const PasswordRequirements: React.FC<PasswordRequirementsProps> = ({ password }) => {
+const PasswordRequirements: React.FC<PasswordRequirementsProps> = ({
+  password,
+  className = '',
+}) => {
   const rules = [
     {
       label: 'At least 16 characters long',
@@ -27,16 +32,14 @@ const PasswordRequirements: React.FC<PasswordRequirementsProps> = ({ password })
       isValid: /[@$!%*?&#]/.test(password),
     },
   ]
-  const allValid = rules.every((rule) => rule.isValid)
-  // console.log(allValid)
 
-  if (allValid) return null
+  if (rules.every((rule) => rule.isValid)) return null
 
   return (
-    <div className="absolute left-0 mt-1 w-full  bg-white z-10">
-      <ul className="text-xs font-normal border p-2 rounded-xl ">
+    <div className={`absolute left-0 right-0  bg-white z-10 ${className}`}>
+      <ul className="text-xs font-normal border p-2 rounded-xl">
         {rules.map((rule, index) => (
-          <li key={index} className="flex items-center gap-2">
+          <li key={index} className="flex items-center gap-2 ">
             <span
               className={`text-sm font-semibold ${
                 rule.isValid ? 'text-green-600' : 'text-red-500'
@@ -44,7 +47,10 @@ const PasswordRequirements: React.FC<PasswordRequirementsProps> = ({ password })
             >
               {rule.isValid ? '✔' : '✖'}
             </span>
-            <span className={rule.isValid ? 'text-green-600' : 'text-red-500'}>
+
+            <span
+              className={`text-xs ${rule.isValid ? 'text-green-600' : 'text-red-500'}`}
+            >
               {rule.label}
             </span>
           </li>

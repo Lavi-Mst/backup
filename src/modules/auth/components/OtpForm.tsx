@@ -9,7 +9,7 @@ import { clearAuthState, setAuthStep } from '../features/auth.slice'
 import { otpThunk, restOtpThunk } from '../features/auth.thunk'
 import { useOtpTimer } from '@/shared/hooks/useOtpTimer'
 import { useNavigate } from 'react-router-dom'
-import type { OtpPayload } from '@/shared/types/auth.type'
+import type { OtpPayload } from '@/shared/types/globalAuth.type'
 const OtpForm = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()

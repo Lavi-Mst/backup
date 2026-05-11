@@ -12,7 +12,9 @@ const FormInput = ({ name, ...props }: Props) => {
     formState: { errors },
   } = useFormContext()
 
-  return <Input {...register(name)} {...props} error={errors[name]?.message as string} />
+  const errorMessage = errors?.[name]?.message as string | undefined
+
+  return <Input {...register(name)} {...props} error={errorMessage} />
 }
 
 export default FormInput

@@ -8,11 +8,16 @@ import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
 import { useAppDispatch } from '@/shared/hooks/hook'
 import { setAuthStep } from '../features/auth.slice'
 import { loginThunk } from '../features/auth.thunk'
-import type { LoginPayload } from '@/shared/types/auth.type'
+import type { LoginPayload } from '../types/auth.type'
+
 const LoginForm = () => {
   const dispatch = useAppDispatch()
   const onSubmit = async (data: LoginPayload) => {
-    const res = await dispatch(loginThunk(data)).unwrap()
+    const payload = {
+      ...data,
+      agencyUsername: import.meta.env.VITE_AGENCY_NAME,
+    }
+    const res = await dispatch(loginThunk(payload)).unwrap()
     if (res.statusCode == 200) {
       dispatch(setAuthStep('otp'))
     }
@@ -36,18 +41,21 @@ const LoginForm = () => {
             disabled={!isValid || isSubmitting}
           >
             <FormInput
-              name="email"
+              name="username"
+              trim={true}
+              type="text"
               label="Email/Username"
               maxLength={LENGTH_CONSTANT.LIMIT.MAX_EMAIL}
-              placeholder="Enter Email/Username"
+              placeholder="Enter email or username"
               className="h-[33px]"
             />
             <FormInput
               name="password"
               label="Password"
+              trim={true}
               type="password"
               maxLength={LENGTH_CONSTANT.LIMIT.MAX_PASSWORD}
-              placeholder="Enter Password"
+              placeholder="Enter password"
               className="h-[33px]"
             />
             <p

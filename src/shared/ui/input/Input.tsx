@@ -6,11 +6,17 @@ import { crossCircle, eyeClose, eyeOpen, infoCircle } from '@/assets'
 const Input: React.FC<InputPropsI> = ({
   id,
   label,
+  trim = false,
+  trimStart = false,
+  trimEnd = false,
   startIcon,
   maxLength,
   error,
   className,
+  filterType,
+  inputStartIcon,
   type,
+  Required,
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false)
@@ -24,15 +30,25 @@ const Input: React.FC<InputPropsI> = ({
     <div className="w-full flex flex-col gap-1">
       {/* Label */}
       {label && (
-        <label
-          htmlFor={inputId}
-          className="flex items-center gap-2 text-sm font-medium text-gray-700"
-        >
-          {startIcon && <img src={startIcon} alt="start icon" className="w-4 h-4" />}
-          {label}
-        </label>
+        <div className="flex">
+          <label
+            htmlFor={inputId}
+            className="flex items-center gap-2 text-sm font-medium text-gray-700"
+          >
+            {startIcon && <img src={startIcon} alt="start icon" className="w-4 h-4" />}
+            {label}
+          </label>
+          {Required && (
+            <span className="text-red-500 text-[12px] font-bold ml-1 ">*</span>
+          )}
+        </div>
       )}
       <div className="relative">
+        {inputStartIcon && (
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            {inputStartIcon}
+          </span>
+        )}
         {/* Input */}
         <input
           id={inputId}
@@ -44,12 +60,43 @@ const Input: React.FC<InputPropsI> = ({
             'w-full rounded-lg border px-[15px] py-[12px] text-sm outline-none transition-all m-0 p-0',
             'border-gray-300 bg-white',
             'focus:border-black focus:ring-1 focus:ring-black/20',
+            inputStartIcon ? 'pl-10 pr-3' : 'px-[15px]',
             hasError &&
               'border-red-500 bg-red-50 focus:border-red-500 focus:ring-red-200',
             hasError && !error?.toLowerCase().includes('required') && 'bg-red-100',
             className,
           )}
           {...props}
+          onChange={(e) => {
+            let value = e.target.value
+            if (trim) {
+              value = value.trim()
+            }
+            if (trimEnd) {
+              value = value.trimEnd()
+            }
+            if (trimStart) {
+              value = value.trimStart()
+            }
+            // alphabet
+
+            if (filterType === 'alpha') {
+              value = value.replace(/[^a-zA-Z ]/g, '').replace(/\s{2,}/g, ' ')
+            }
+            // number
+
+            if (filterType === 'number') {
+              value = value.replace(/([+-])\1+/g, '$1').replace(/[^0-9+-]/g, '')
+            }
+            // both number and alphabet
+
+            if (filterType === 'alphanumeric') {
+              value = value.replace(/[^a-zA-Z0-9 @/.]/g, '').replace(/\s{2,}/g, ' ')
+            }
+            e.target.value = value
+
+            props.onChange?.(e)
+          }}
         />
 
         {/*Eye Icon */}

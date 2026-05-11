@@ -4,5 +4,11 @@ export const LENGTH_CONSTANT = {
     MIN_PASSWORD: 16,
     MAX_EMAIL: 100,
     OTP: 1,
+    MAX_NUMBER: 15,
+    MAX_NAME: 100,
+    MAX_ADDRESS: 255,
+    MAX_APT_UNIT: 20,
+    ZIP_CODE: 10,
+    MAX_IMAGE_SIZE: 5,
   },
 }

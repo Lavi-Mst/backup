@@ -49,7 +49,7 @@ axiosInstance.interceptors.response.use(
 
     if (statusCode >= 400 && statusCode < 600) {
       showToast(message, 'error')
-      const isVerifyOtpApi = config.url?.includes('VerifyOtp')
+      const isVerifyOtpApi = config.url?.includes('agencyUserVerifyOtp')
       if (statusCode === 401 && !isVerifyOtpApi) {
         onUnauthorized?.()
       }

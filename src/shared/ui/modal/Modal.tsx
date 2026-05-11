@@ -19,6 +19,7 @@ const Modal = ({
   size = 'md',
   showCloseIcon = true,
   className,
+  childClassName,
 }: ModalProps) => {
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -77,7 +78,9 @@ const Modal = ({
           </div>
         )}
 
-        <div className="p-6 overflow-y-auto max-h-[70vh]">{children}</div>
+        <div className={clsx('p-6 overflow-y-auto max-h-[70vh]', childClassName)}>
+          {children}
+        </div>
       </div>
     </div>
   )

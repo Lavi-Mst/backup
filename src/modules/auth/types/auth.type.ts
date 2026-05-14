@@ -20,6 +20,7 @@ export interface ChangePasswordI {
 
 export interface RefreshAccessTokenI {
   token: string
+  refreshToken: string
 }
 
 export type RefreshAccessTokenPayload = {

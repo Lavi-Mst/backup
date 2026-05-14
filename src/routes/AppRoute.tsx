@@ -8,24 +8,32 @@ import Loader from '@/shared/ui/loader/Loader'
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import {
   setAccessToken,
+  setRefreshAccessToken,
   setUnauthorizedHandler,
 } from '@/shared/services/axiosInstance.service'
 import { clearAuthState } from '@/modules/auth/features/auth.slice'
+import { refreshAccessToken } from '@/modules/auth/features/auth.thunk'
 
 const NotFound = lazy(() => import('@/shared/components/notFound/NotFound'))
 const Unauthorized = lazy(() => import('@/shared/components/unAuthorized/UnAuthorized'))
 
 export const RouterProvider = () => {
   const token = useAppSelector((state) => state.auth?.data?.token)
+  const refreshToken = useAppSelector((state) => state.auth?.data?.refreshToken)
   const dispatch = useAppDispatch()
 
   useEffect(() => {
     if (token) {
       setAccessToken(token)
     }
-
     setUnauthorizedHandler(() => {
       dispatch(clearAuthState())
+    })
+
+    setRefreshAccessToken(() => {
+      if (refreshToken) {
+        dispatch(refreshAccessToken({ refreshToken }))
+      }
     })
   }, [token, dispatch])
   return (

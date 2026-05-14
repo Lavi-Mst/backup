@@ -62,12 +62,12 @@ export const refreshAccessToken = createAsyncThunk<
   ApiResponseI<RefreshAccessTokenI>,
   RefreshAccessTokenPayload,
   { rejectValue: ApiErrorI }
->('auth/otp', async (payload, { rejectWithValue }) => {
+>('auth/refreshAccessToken', async (payload, { rejectWithValue }) => {
   try {
     const response = await apiClient.publicPost<
       ApiResponseI<RefreshAccessTokenI>,
       RefreshAccessTokenPayload
-    >(AUTH_API.OTP, payload)
+    >(AUTH_API.REFRESH_TOKEN, payload)
 
     return response.data
   } catch (error: unknown) {

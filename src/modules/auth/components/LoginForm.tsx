@@ -9,13 +9,14 @@ import { useAppDispatch } from '@/shared/hooks/hook'
 import { setAuthStep } from '../features/auth.slice'
 import { loginThunk } from '../features/auth.thunk'
 import type { LoginPayload } from '../types/auth.type'
+import { ENV } from '@/shared/constants/env'
 
 const LoginForm = () => {
   const dispatch = useAppDispatch()
   const onSubmit = async (data: LoginPayload) => {
     const payload = {
       ...data,
-      agencyUsername: import.meta.env.VITE_AGENCY_NAME,
+      agencyUsername: ENV.AGENCY_NAME,
     }
     const res = await dispatch(loginThunk(payload)).unwrap()
     if (res.statusCode == 200) {

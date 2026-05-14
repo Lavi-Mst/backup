@@ -10,6 +10,7 @@ import { clearAuthState } from '../features/auth.slice'
 import { forgotPassThunk } from '../features/auth.thunk'
 import { useState } from 'react'
 import type { ForgotPassPayload } from '../types/auth.type'
+import { ENV } from '@/shared/constants/env'
 
 const ForgotPasswordForm = () => {
   const [isSuccess, setSuccess] = useState(false)
@@ -17,7 +18,7 @@ const ForgotPasswordForm = () => {
   const onSubmit = async (data: ForgotPassPayload) => {
     const payload = {
       ...data,
-      agencyUsername: import.meta.env.VITE_AGENCY_NAME,
+      agencyUsername: ENV.AGENCY_NAME,
     }
     const res = await dispatch(forgotPassThunk(payload)).unwrap()
     if (res.statusCode == 200) {

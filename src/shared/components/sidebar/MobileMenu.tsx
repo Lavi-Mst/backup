@@ -1,33 +1,79 @@
-import { Home, User, Settings } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { sidebarItems } from './sidebar.config'
+import { useEffect, useRef, useState } from 'react'
+import Button from '@/shared/ui/button/Button'
 
 interface MobileMenuProps {
   isOpen: boolean
   close: () => void
 }
 
-const menuItems = [
-  { name: 'Dashboard', icon: Home },
-  { name: 'Users', icon: User },
-  { name: 'Settings', icon: Settings },
-]
-
 const MobileMenu = ({ isOpen, close }: MobileMenuProps) => {
+  const [hovered, setHovered] = useState<string | null>(null)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const menuRef = useRef<HTMLDivElement | null>(null)
+
+  const filteredItems = sidebarItems?.filter((item) => item.permissions)
+
+  useEffect(() => {
+    if (!isOpen) return
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        close()
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [isOpen, close])
+
   if (!isOpen) return null
 
   return (
-    <div className="fixed top-[60px] left-0 w-full bg-white shadow-md z-50 md:hidden">
+    <div
+      ref={menuRef}
+      className="fixed top-[60px] left-0 w-full bg-white shadow-md z-50 md:hidden"
+    >
       <nav className="p-4 space-y-3">
-        {menuItems.map((item, i) => {
+        {filteredItems?.map((item, i) => {
           const Icon = item.icon
+          const isHovered = hovered === item.key
+          const isActive =
+            location.pathname === item.path || location.pathname.startsWith(item.path)
+          const iconColor = isActive ? '#FFFFFF' : isHovered ? '#16A34A' : '#101010'
 
           return (
             <div
               key={i}
-              onClick={close}
-              className="flex items-center gap-3 p-2 rounded-md hover:bg-gray-100"
+              onMouseEnter={() => setHovered(item.key)}
+              onMouseLeave={() => setHovered(null)}
             >
-              <Icon size={20} />
-              <span>{item.name}</span>
+              <Button
+                icon={
+                  <Icon
+                    width={16}
+                    height={16}
+                    fill={iconColor}
+                    className="flex-shrink-0 p-0"
+                  />
+                }
+                buttonText={item.label}
+                onClick={() => {
+                  navigate(item.path)
+                  close()
+                }}
+                fullWidth
+                size="sm"
+                isActive={isActive}
+                btnStyle="Nav"
+                classNameIconOnly="ml-[-6px]"
+              />
             </div>
           )
         })}

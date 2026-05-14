@@ -31,6 +31,7 @@ const ConfirmationModal = ({
       onClose={closeModal}
       title={title}
       showCloseIcon={showCloseIcon}
+      childClassName="mt-0"
     >
       <p>{text}</p>
 

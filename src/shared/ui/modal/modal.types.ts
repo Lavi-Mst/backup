@@ -7,10 +7,12 @@ export interface ModalProps {
   onClose: () => void
   children: ReactNode
   preview?: string | null
-  childClassName?: string
+
   title?: string
   size?: ModalSize
   showCloseIcon?: boolean
 
   className?: string
+  childClassName?: string
+  position?: 'center' | 'right'
 }

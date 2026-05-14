@@ -15,7 +15,6 @@ import type {
   ResentOtpPayload,
 } from '../types/auth.type'
 
-// LOGIN
 export const loginThunk = createAsyncThunk<
   ApiResponseI<LoginResponseI>,
   LoginPayload,
@@ -37,7 +36,6 @@ export const loginThunk = createAsyncThunk<
   }
 })
 
-// OTP
 export const otpThunk = createAsyncThunk<
   ApiResponseI<OtpResponseI>,
   OtpPayload,
@@ -58,6 +56,7 @@ export const otpThunk = createAsyncThunk<
     return rejectWithValue({ message: 'Unexpected error occurred' })
   }
 })
+
 export const refreshAccessToken = createAsyncThunk<
   ApiResponseI<RefreshAccessTokenI>,
   RefreshAccessTokenPayload,
@@ -79,7 +78,6 @@ export const refreshAccessToken = createAsyncThunk<
   }
 })
 
-// RESEND OTP
 export const restOtpThunk = createAsyncThunk<
   ApiResponseI<unknown>,
   ResentOtpPayload,
@@ -101,7 +99,6 @@ export const restOtpThunk = createAsyncThunk<
   }
 })
 
-// FIRST TIME CHANGE PASSWORD
 export const firstTimeChangePassThunk = createAsyncThunk<
   ApiResponseI<unknown>,
   FirstTimeChangePassPayload,
@@ -123,7 +120,6 @@ export const firstTimeChangePassThunk = createAsyncThunk<
   }
 })
 
-// RESET PASSWORD
 export const restPassThunk = createAsyncThunk<
   ApiResponseI<unknown>,
   FirstTimeChangePassPayload,
@@ -145,7 +141,6 @@ export const restPassThunk = createAsyncThunk<
   }
 })
 
-// FORGOT PASSWORD
 export const forgotPassThunk = createAsyncThunk<
   ApiResponseI<unknown>,
   ForgotPassPayload,

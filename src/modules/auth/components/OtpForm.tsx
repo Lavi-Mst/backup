@@ -32,7 +32,7 @@ const OtpForm = () => {
     const res = await dispatch(otpThunk(payload)).unwrap()
 
     if (res?.statusCode == 200) {
-      if (res?.data?.user?.firstLogin) {
+      if (res?.data?.user?.isFirstLogin) {
         dispatch(setAuthStep('firstTimeChangePass'))
       } else {
         navigate('/dashboard')

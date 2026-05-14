@@ -1,10 +1,10 @@
 export interface OtpResponseI {
   user: {
     id: string
-    firstLogin: boolean
-    role: RoleI
+    isFirstLogin: boolean
     name: string
   }
+  role: RoleI
   token: string
   refreshToken: string
 }
@@ -18,7 +18,7 @@ export interface RoleI {
   roleId: string
   roleName: string
   isActive: boolean
-  permission: ModulePermissionI[]
+  permissions: ModulePermissionI[]
 }
 
 export interface ModulePermissionI {
@@ -30,7 +30,7 @@ export interface ModulePermissionI {
 export interface ScreenPermissionI {
   id: string
   screenName: string
-  action: ActionPermissionI[]
+  actions: ActionPermissionI[]
 }
 
 export interface ActionPermissionI {

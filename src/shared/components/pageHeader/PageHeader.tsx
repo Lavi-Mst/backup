@@ -19,6 +19,7 @@ interface FilterOption {
 
 interface PageHeaderProps {
   title: string
+  titleClassName: string
 
   showSearch?: boolean
   searchValue?: string
@@ -34,6 +35,7 @@ interface PageHeaderProps {
 
 const PageHeader: React.FC<PageHeaderProps> = ({
   title,
+  titleClassName = '',
   showSearch = false,
   searchValue = '',
   onSearchChange,
@@ -68,7 +70,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
       className={clsx('flex items-center justify-between bg-white px-4 py-3', className)}
     >
       {/* LEFT */}
-      <h1 className="text-lg font-semibold text-black">{title}</h1>
+      <h1 className={clsx('font-semibold text-black m-0', titleClassName)}>{title}</h1>
 
       {/* RIGHT */}
       <div className="flex items-center gap-3">

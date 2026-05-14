@@ -1,12 +1,15 @@
+import { ppsLogo } from '@/assets'
 import LogoutIcon from '@/assets/svgComponents/LogoutSvg'
 import SettingsIcon from '@/assets/svgComponents/SettingSvg'
 import UserProfileIcon from '@/assets/svgComponents/UserProfileSvg'
 import { clearAuthState } from '@/modules/auth/features/auth.slice'
-import { useAppDispatch } from '@/shared/hooks/hook'
+import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { useOpen } from '@/shared/hooks/useOpen'
 import { showToast } from '@/shared/services/toast.service'
 import Button from '@/shared/ui/button/Button'
+import Loader from '@/shared/ui/loader/Loader'
 import ChangePasswordModal from '@/shared/ui/modal/ChangePasswordModal'
+import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
 import { Menu, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -28,12 +31,19 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
   const dropdownRef = useRef<HTMLDivElement | null>(null)
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   const dispatch = useAppDispatch()
+  const { loading } = useAppSelector((state) => state.auth) || {}
   const initials = user.name
     .split(' ')
     .map((word) => word[0])
     .join('')
     .slice(0, 2)
     .toUpperCase()
+
+  const {
+    isOpen: isConfirmationModalOpen,
+    openModal: openConfirmationModal,
+    closeModal: closeConfirmationModal,
+  } = useOpen()
 
   const {
     isOpen: isChangePasswordModalOpen,
@@ -76,25 +86,23 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
       permission: true,
     },
     {
-      label: 'Account Settings',
-      key: 'accountSettings',
-      onClick: () => {
-        alert('Account Settings clicked')
-      },
-      icon: SettingsIcon,
-      permission: true,
-    },
-    {
       label: 'Logout',
       key: 'logout',
       onClick: () => {
-        dispatch(clearAuthState())
-        showToast('Logged out successfully', 'success')
+        openConfirmationModal()
       },
       icon: LogoutIcon,
       permission: true,
     },
   ].filter((item) => item.permission)
+
+  const handleLogout = () => {
+    dispatch(clearAuthState())
+    closeConfirmationModal()
+    setTimeout(() => {
+      showToast('Logged out successfully', 'success')
+    }, 1000)
+  }
 
   return (
     <header className="h-[72px] w-full bg-white border-b flex items-center justify-between px-4">
@@ -115,23 +123,32 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
         />
 
         {/* Mobile Menu Button */}
-        <button
-          onClick={toggleMobileMenu}
-          className="md:hidden p-2 hover:bg-gray-100 rounded-md"
-        >
-          <Menu size={20} />
-        </button>
 
-        <span className="text-sm text-black ml-3 font-semibold">Hello, {user.name}</span>
+        <Button
+          iconOnly
+          onClick={(e) => {
+            e.stopPropagation()
+            toggleMobileMenu()
+          }}
+          className="md:hidden p-0 hover:bg-gray-100 rounded-md w-0"
+          icon={<Menu size={24} />}
+          size="sm"
+        />
+        {/* LOGO Mobile view */}
+        <img src={ppsLogo} className="w-[123px] h-[30px] md:hidden ml-3" />
+
+        <span className="hidden md:flex text-sm text-black ml-3 font-semibold ">
+          Hello, {user?.name}
+        </span>
       </div>
 
       {/* RIGHT */}
       <div ref={wrapperRef} className="relative flex items-center gap-3">
         <button onClick={toggle} className="flex items-center gap-3">
-          {user.image ? (
+          {user?.image ? (
             <img
-              src={user.image}
-              alt={user.name}
+              src={user?.image}
+              alt={user?.name}
               className="w-8 h-8 rounded-[8px] object-cover"
             />
           ) : (
@@ -140,10 +157,10 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
             </div>
           )}
         </button>
-        <div className="hidden sm:flex flex-col items-start leading-tight">
+        {/* <div className="hidden sm:flex flex-col items-start leading-tight">
           <p className="text-sm font-medium p-0 m-0">{user.name}</p>
           <p className="text-xs text-gray-500 p-0 m-0">{user.email}</p>
-        </div>
+        </div> */}
 
         {/* Dropdown */}
         {isOpen && (
@@ -151,7 +168,7 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
             ref={dropdownRef}
             className="absolute right-0 top-[53px]  rounded-[16px] border border-gray-200 bg-white shadow-lg p-[10px] z-50"
           >
-            {dropdownItems.map((item) => {
+            {dropdownItems?.map((item) => {
               const Icon = item.icon
               const isHovered = hovered === item.key
               return (
@@ -189,11 +206,22 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
           </div>
         )}
       </div>
+      <ConfirmationModal
+        isOpen={isConfirmationModalOpen}
+        closeModal={closeConfirmationModal}
+        onConfirm={handleLogout}
+        text="Are you sure you want to logout?"
+        title="Logout"
+        showCloseIcon={true}
+        confirmText="Yes"
+        cancelText="No"
+      />
       <ChangePasswordModal
         title="Change Password"
         isOpen={isChangePasswordModalOpen}
         closeModal={closeChangePasswordModal}
       />
+      {loading && <Loader />}
     </header>
   )
 }

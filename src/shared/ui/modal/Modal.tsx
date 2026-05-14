@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import clsx from 'clsx'
 import type { ModalProps } from './modal.types'
+import { X } from 'lucide-react'
+import Button from '../button/Button'
 
 const sizeStyles = {
   sm: 'max-w-sm',
@@ -20,6 +22,7 @@ const Modal = ({
   showCloseIcon = true,
   className,
   childClassName,
+  position = 'center',
 }: ModalProps) => {
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -40,30 +43,45 @@ const Modal = ({
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div
+      className={clsx(
+        'fixed inset-0 z-50 flex',
+        position === 'center'
+          ? 'items-center justify-center'
+          : 'items-stretch justify-end',
+      )}
+    >
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
 
       {/* Modal */}
       <div
         className={clsx(
-          'relative z-10 w-full bg-white rounded-2xl shadow-xl flex flex-col',
-          sizeStyles[size],
+          'relative z-10 bg-white shadow-xl flex flex-col transition-all duration-300 overflow-hidden',
+          position === 'center' && clsx('w-full rounded-2xl', sizeStyles[size]),
+          position === 'right' &&
+            clsx('h-full w-full rounded-l-2xl animate-slide-in-right', sizeStyles[size]),
+
           className,
         )}
       >
         {(title || showCloseIcon) && (
-          <div className="flex items-center justify-between px-8 py-6 ">
+          <div className="flex items-center justify-between px-4 py-3 bg-primary/20">
             {/* Title */}
-            <h2 className="text-lg ">{title || 'Image Preview'}</h2>
+            <h2 className="text-xl font-semibold text-primary m-0">
+              {title || 'Image Preview'}
+            </h2>
 
             {/* Close */}
             {showCloseIcon && (
-              <button
+              <Button
+                iconOnly
+                icon={
+                  <div className="w-[28px] h-[28px] border rounded-[8px] bg-primary border-primary  flex items-center justify-center">
+                    <X size={18} color="white" className="" />
+                  </div>
+                }
                 onClick={onClose}
-                className="text-gray-500 hover:text-black text-xl"
-              >
-                ✕
-              </button>
+              />
             )}
           </div>
         )}
@@ -78,7 +96,14 @@ const Modal = ({
           </div>
         )}
 
-        <div className={clsx('p-6 overflow-y-auto max-h-[70vh]', childClassName)}>
+        <div
+          className={clsx(
+            'p-6 overflow-y-auto',
+            !childClassName?.includes('mt-') && 'mt-6',
+            position === 'center' ? 'max-h-[70vh]' : 'h-full',
+            childClassName,
+          )}
+        >
           {children}
         </div>
       </div>

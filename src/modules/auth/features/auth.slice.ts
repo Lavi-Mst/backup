@@ -1,6 +1,7 @@
 import { createSlice, isAnyOf, type PayloadAction } from '@reduxjs/toolkit'
 import type { AuthStateI, AuthStep } from '../types/auth.type'
 import {
+  changePasswordThunk,
   firstTimeChangePassThunk,
   forgotPassThunk,
   loginThunk,
@@ -51,6 +52,7 @@ const authSlice = createSlice({
           firstTimeChangePassThunk.pending,
           restPassThunk.pending,
           forgotPassThunk.pending,
+          changePasswordThunk.pending,
         ),
         (state) => {
           state.loading = true
@@ -65,6 +67,7 @@ const authSlice = createSlice({
           firstTimeChangePassThunk.fulfilled,
           restPassThunk.fulfilled,
           forgotPassThunk.fulfilled,
+          changePasswordThunk.fulfilled,
         ),
         (state) => {
           state.loading = false
@@ -78,6 +81,7 @@ const authSlice = createSlice({
           firstTimeChangePassThunk.rejected,
           restPassThunk.rejected,
           forgotPassThunk.rejected,
+          changePasswordThunk.rejected,
         ),
         (state, action) => {
           state.loading = false

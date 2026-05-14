@@ -4,6 +4,7 @@ import { showToast } from './toast.service'
 
 let accessToken: string | null = null
 let onUnauthorized: (() => void) | null = null
+let refreshToken: (() => void) | null = null
 
 export const setAccessToken = (token: string | null) => {
   accessToken = token
@@ -11,6 +12,10 @@ export const setAccessToken = (token: string | null) => {
 
 export const setUnauthorizedHandler = (handler: () => void) => {
   onUnauthorized = handler
+}
+
+export const setRefreshAccessToken = (handler: () => void) => {
+  refreshToken = handler
 }
 
 const axiosInstance = axios.create({
@@ -49,10 +54,14 @@ axiosInstance.interceptors.response.use(
 
     if (statusCode >= 400 && statusCode < 600) {
       showToast(message, 'error')
-      const isVerifyOtpApi = config.url?.includes('agencyUserVerifyOtp')
+      const isVerifyOtpApi = config.url?.includes('VerifyOtp')
       if (statusCode === 401 && !isVerifyOtpApi) {
         onUnauthorized?.()
       }
+    }
+
+    if (statusCode === 401) {
+      refreshToken?.()
     }
     return response
   },

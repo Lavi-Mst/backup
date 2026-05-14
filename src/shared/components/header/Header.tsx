@@ -6,6 +6,7 @@ import { useAppDispatch } from '@/shared/hooks/hook'
 import { useOpen } from '@/shared/hooks/useOpen'
 import { showToast } from '@/shared/services/toast.service'
 import Button from '@/shared/ui/button/Button'
+import ChangePasswordModal from '@/shared/ui/modal/ChangePasswordModal'
 import { Menu, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -34,6 +35,12 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
     .slice(0, 2)
     .toUpperCase()
 
+  const {
+    isOpen: isChangePasswordModalOpen,
+    openModal: openChangePasswordModal,
+    closeModal: closeChangePasswordModal,
+  } = useOpen()
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
@@ -56,6 +63,16 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
         alert('View Profile clicked')
       },
       icon: UserProfileIcon,
+      permission: true,
+    },
+    {
+      label: 'Change Password',
+      key: 'changePassword',
+      onClick: () => {
+        closeModal()
+        openChangePasswordModal()
+      },
+      icon: SettingsIcon,
       permission: true,
     },
     {
@@ -172,6 +189,11 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
           </div>
         )}
       </div>
+      <ChangePasswordModal
+        title="Change Password"
+        isOpen={isChangePasswordModalOpen}
+        closeModal={closeChangePasswordModal}
+      />
     </header>
   )
 }

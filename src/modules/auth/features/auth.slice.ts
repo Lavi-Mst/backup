@@ -5,7 +5,7 @@ import {
   forgotPassThunk,
   loginThunk,
   otpThunk,
-  // refreshAccessToken,
+  refreshAccessToken,
   restOtpThunk,
   restPassThunk,
 } from './auth.thunk'
@@ -34,11 +34,14 @@ const authSlice = createSlice({
       })
       .addCase(otpThunk.fulfilled, (state, action) => {
         state.data = action.payload?.data
-        state.data.token = action.payload.data.token
+        state.data.token = action.payload?.data.token
       })
-      // .addCase(refreshAccessToken.fulfilled,(state,action)=> {
-      //   // state.data.token = action.payload.data || "asdad"
-      // })
+      .addCase(refreshAccessToken.fulfilled, (state, action) => {
+        if (state.data) {
+          state.data.token = action.payload.data.token
+          state.data.refreshToken = action.payload.data.refreshToken
+        }
+      })
 
       .addMatcher(
         isAnyOf(

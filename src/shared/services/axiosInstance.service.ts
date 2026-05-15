@@ -55,14 +55,12 @@ axiosInstance.interceptors.response.use(
     if (statusCode >= 400 && statusCode < 600) {
       showToast(message, 'error')
       const isVerifyOtpApi = config.url?.includes('VerifyOtp')
-      if (statusCode === 401 && !isVerifyOtpApi) {
+      const isChangePass = config.url?.includes('ChangePassword')
+      if (statusCode === 401 && !isVerifyOtpApi && !isChangePass) {
         onUnauthorized?.()
       }
     }
 
-    if (statusCode === 401) {
-      refreshToken?.()
-    }
     return response
   },
   async (error) => {
@@ -74,10 +72,13 @@ axiosInstance.interceptors.response.use(
       error.response?.data?.message ||
       error.response?.data?.error ||
       'Something went wrong'
+    const isTokenExpired = error.response?.data?.data?.tokenExpired
 
     if (error.response?.status && message) {
       showToast(message, 'error')
-      if (error.response?.status === 401) {
+      if (isTokenExpired) {
+        refreshToken?.()
+      } else if (error.response?.status === 401) {
         onUnauthorized?.()
       }
     }

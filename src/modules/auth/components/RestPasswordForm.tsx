@@ -38,6 +38,9 @@ function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
       const res = await dispatch(action).unwrap()
 
       if (res?.statusCode === 200) {
+        if (!isFirstTimeLogin) {
+          navigate('/login')
+        }
         dispatch(clearAuthState())
       }
     } catch (error) {

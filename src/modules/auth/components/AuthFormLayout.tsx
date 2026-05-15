@@ -1,7 +1,8 @@
-import { ppsLogo } from '@/assets'
+import { ppsLogo, rightPhotoTablet } from '@/assets'
 import type { AuthFormPropsI } from '../types/auth.type'
 import Button from '@/shared/ui/button/Button'
 import SuccessBox from './SuccessBox'
+import { useAppSelector } from '@/shared/hooks/hook'
 
 const AuthFormLayout: React.FC<AuthFormPropsI> = ({
   title,
@@ -17,6 +18,7 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
   showBackBtn,
   backToLogin,
 }) => {
+  const { loading } = useAppSelector((state) => state.auth)
   return (
     <div className="h-screen flex flex-col md:flex-row">
       <div className="w-full md:w-1/2 flex justify-center items-center px-4 md:px-6 py-6 md:py-0">
@@ -50,6 +52,7 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
               type="submit"
               className="w-full h-[44px] "
               buttonText={buttonText}
+              isLoading={loading}
             />
           )}
 
@@ -70,11 +73,19 @@ const AuthFormLayout: React.FC<AuthFormPropsI> = ({
       <div className="w-full md:w-1/2 flex items-center justify-center bg-white  md:p-4 ">
         {rightPhoto ? (
           <div className=" sm:max-w-[380px] md:max-w-[486px] lg:max-w-full h-full md:rounded-xl lg:rounded-none overflow-hidden flex items-center justify-center">
-            <img
-              src={rightPhoto}
-              alt="auth visual"
-              className="w-full md:rounded-xl object-contain h-full md:object-cover"
-            />
+            <>
+              <img
+                src={rightPhotoTablet}
+                alt="auth visual tablet"
+                className="w-full h-full object-cover object-left md:rounded-xl lg:hidden"
+              />
+
+              <img
+                src={rightPhoto}
+                alt="auth visual desktop"
+                className="hidden lg:block w-full h-full object-cover object-left"
+              />
+            </>
           </div>
         ) : (
           <div className="text-gray-400 text-sm">Image Not Found</div>

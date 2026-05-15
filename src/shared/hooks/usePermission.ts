@@ -9,7 +9,6 @@ import type {
 
 export const usePermission = () => {
   const permissions = useAppSelector((state) => state.auth?.data?.role?.permissions)
-  console.log('per', permissions)
 
   // normalize → O(1) lookup
   const permissionMap = useMemo(() => {

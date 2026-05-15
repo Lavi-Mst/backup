@@ -19,20 +19,17 @@ interface HeaderProps {
   toggleMobileMenu: () => void
 }
 
-const user = {
-  name: 'Jenny Doe',
-  email: 'jenny@gmail.com',
-  image: '',
-}
-
 const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps) => {
   const [hovered, setHovered] = useState<string | null>(null)
   const { isOpen, toggle, closeModal } = useOpen()
   const dropdownRef = useRef<HTMLDivElement | null>(null)
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   const dispatch = useAppDispatch()
-  const { loading } = useAppSelector((state) => state.auth) || {}
-  const initials = user.name
+  const { loading, data } = useAppSelector((state) => state.auth) || {}
+  const user = data?.user
+  const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(' ')
+
+  const initials = fullName
     .split(' ')
     .map((word) => word[0])
     .join('')
@@ -138,7 +135,7 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
         <img src={ppsLogo} className="w-[123px] h-[30px] md:hidden ml-3" />
 
         <span className="hidden md:flex text-sm text-black ml-3 font-semibold ">
-          Hello, {user?.name}
+          Hello, {fullName}
         </span>
       </div>
 
@@ -148,7 +145,7 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
           {user?.image ? (
             <img
               src={user?.image}
-              alt={user?.name}
+              alt={fullName}
               className="w-8 h-8 rounded-[8px] object-cover"
             />
           ) : (

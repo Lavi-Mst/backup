@@ -35,6 +35,7 @@ export const RouterProvider = () => {
         dispatch(refreshAccessToken({ refreshToken }))
       }
     })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, dispatch])
   return (
     <BrowserRouter>

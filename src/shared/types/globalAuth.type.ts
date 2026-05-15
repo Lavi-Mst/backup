@@ -2,7 +2,9 @@ export interface OtpResponseI {
   user: {
     id: string
     isFirstLogin: boolean
-    name: string
+    firstName: string
+    lastName: string
+    image?: string
   }
   role: RoleI
   token: string

@@ -45,7 +45,7 @@ const ChangePasswordModal = ({
       newPassword: data?.newPassword,
     }
     const res = await dispatch(changePasswordThunk(payload)).unwrap()
-    if (res?.statusCode) {
+    if (res?.statusCode == 200) {
       closeModal()
     }
   }

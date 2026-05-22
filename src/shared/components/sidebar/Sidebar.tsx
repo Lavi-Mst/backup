@@ -2,8 +2,10 @@ import clsx from 'clsx'
 import { ppsIcon, ppsLogo } from '@/assets'
 import { sidebarItems } from './sidebar.config'
 import Button from '@/shared/ui/button/Button'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import { usePermission } from '@/shared/hooks/usePermission'
+import type { ModuleType } from '@/shared/constants/permissions'
 
 interface SidebarProps {
   isOpen: boolean
@@ -12,7 +14,12 @@ interface SidebarProps {
 const Sidebar = ({ isOpen }: SidebarProps) => {
   const [hovered, setHovered] = useState<string | null>(null)
   const navigate = useNavigate()
-  const filteredItems = sidebarItems?.filter((item) => item.permissions)
+  const location = useLocation()
+  const { hasModuleAccess } = usePermission()
+
+  const filteredItems = sidebarItems?.filter((item) =>
+    hasModuleAccess(item?.permissions as ModuleType),
+  )
   return (
     <aside
       className={clsx(

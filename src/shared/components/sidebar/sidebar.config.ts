@@ -1,11 +1,12 @@
 import DashboardIcon from '@/assets/svgComponents/DashboardSvg'
+import { PERMISSIONS, type ModuleType } from '@/shared/constants/permissions'
 
 export interface SidebarItem {
   label: string
   key: string
   icon: React.FC<{ width: number; height: number; fill: string; className?: string }>
   path: string
-  permissions?: boolean
+  permissions: ModuleType
 }
 
 export const sidebarItems: SidebarItem[] = [
@@ -14,6 +15,13 @@ export const sidebarItems: SidebarItem[] = [
     key: 'dashboard',
     icon: DashboardIcon,
     path: '/dashboard',
-    permissions: true,
+    permissions: PERMISSIONS.DASHBOARD.module,
+  },
+  {
+    label: 'Master Location',
+    key: 'master-location',
+    icon: DashboardIcon,
+    path: '/master-location',
+    permissions: PERMISSIONS.MASTER_LOCATION.module,
   },
 ]

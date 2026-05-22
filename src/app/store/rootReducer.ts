@@ -5,8 +5,9 @@ import { ENV } from '@/shared/constants/env'
 import { storage } from './storage'
 import AuthReducer from '@modules/auth/features/auth.slice'
 import DashboardReducer from '@modules/dashboard/features/dashboard.slice'
+import MasterLocationReducer from '@modules/masters/masterLocation/features/masterLocation.slice'
 
-const encryptor = encryptTransform({
+const encrypt = encryptTransform({
   secretKey: ENV.SECRET_KEY ?? 'agency-pfp-key',
   onError: (error) => {
     console.error('Encryption error:', error)
@@ -16,7 +17,7 @@ const encryptor = encryptTransform({
 const homePersistConfig = {
   key: 'pfp-agency-front',
   storage,
-  transforms: [encryptor],
+  transforms: [encrypt],
 }
 
 const persisted = persistReducer(homePersistConfig, AuthReducer)
@@ -24,6 +25,7 @@ const persisted = persistReducer(homePersistConfig, AuthReducer)
 const rootReducer = combineReducers({
   auth: persisted,
   dashboard: DashboardReducer,
+  masterLocation: MasterLocationReducer,
 })
 
 export default rootReducer

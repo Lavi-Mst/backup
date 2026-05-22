@@ -1,40 +1,47 @@
 import { useMemo } from 'react'
 import { useAppSelector } from './hook'
-import type { ActionType, ModuleType, ScreenType } from '../constants/permission.constant'
 import type {
   ActionPermissionI,
   ModulePermissionI,
   ScreenPermissionI,
 } from '../types/globalAuth.type'
+import type { ModuleType, ScreenType, ActionType } from '../constants/permissions'
+
+type PermissionMap = Map<string, Map<string, Set<string>>>
+
+const normalize = (value: string) => value.trim().toLowerCase()
 
 export const usePermission = () => {
   const permissions = useAppSelector((state) => state.auth?.data?.role?.permissions)
 
-  // normalize → O(1) lookup
-  const permissionMap = useMemo(() => {
-    const map = new Map<string, string[]>()
+  const permissionMap = useMemo<PermissionMap>(() => {
+    const moduleMap: PermissionMap = new Map()
 
     permissions?.forEach((module: ModulePermissionI) => {
-      module.screens?.forEach((screen: ScreenPermissionI) => {
-        const key = `${module.moduleName}:${screen.screenName}`
+      const screenMap = new Map<string, Set<string>>()
 
-        const actions = screen.actions.map((a: ActionPermissionI) =>
-          typeof a === 'string' ? a : a.actionName,
+      module.screens?.forEach((screen: ScreenPermissionI) => {
+        const actionSet = new Set<string>(
+          screen.actions.map((action: ActionPermissionI) =>
+            normalize(typeof action === 'string' ? action : action.actionName),
+          ),
         )
 
-        map.set(key, actions)
+        screenMap.set(normalize(screen.screenName), actionSet)
       })
+
+      moduleMap.set(normalize(module.moduleName), screenMap)
     })
 
-    return map
+    return moduleMap
   }, [permissions])
 
   const hasModuleAccess = (module: ModuleType) => {
-    return permissions?.some((m: ModulePermissionI) => m.moduleName === module)
+    return permissionMap.has(normalize(module))
   }
 
   const hasScreenAccess = (module: ModuleType, screen: ScreenType) => {
-    return permissionMap.has(`${module}:${screen}`)
+    return permissionMap.get(normalize(module))?.has(normalize(screen)) ?? false
   }
 
   const hasActionAccess = (
@@ -42,8 +49,12 @@ export const usePermission = () => {
     screen: ScreenType,
     action: ActionType,
   ) => {
-    const actions = permissionMap.get(`${module}:${screen}`) || []
-    return actions.includes(action)
+    return (
+      permissionMap
+        .get(normalize(module))
+        ?.get(normalize(screen))
+        ?.has(normalize(action)) ?? false
+    )
   }
 
   return {

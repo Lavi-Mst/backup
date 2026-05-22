@@ -1,7 +1,7 @@
 import { clearAuthState } from '@/modules/auth/features/auth.slice'
 import MainLayout from '@/shared/components/layouts/MainLayout'
 import Unauthorized from '@/shared/components/unAuthorized/UnAuthorized'
-import type { ModuleType, ScreenType } from '@/shared/constants/permission.constant'
+import type { ActionType, ModuleType, ScreenType } from '@/shared/constants/permissions'
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { useEffect } from 'react'
@@ -10,6 +10,7 @@ import { Navigate } from 'react-router-dom'
 type PermissionConfig = {
   module: ModuleType
   screen: ScreenType
+  action: ActionType
 }
 type Props = {
   children: React.ReactNode
@@ -18,7 +19,7 @@ type Props = {
 
 const PrivateRoute = ({ children, permissions }: Props) => {
   const token = useAppSelector((state) => state.auth?.data?.token)
-  const { hasScreenAccess } = usePermission()
+  const { hasActionAccess } = usePermission()
   const dispatch = useAppDispatch()
 
   useEffect(() => {
@@ -32,7 +33,11 @@ const PrivateRoute = ({ children, permissions }: Props) => {
   }
 
   if (permissions) {
-    const hasAccess = hasScreenAccess(permissions.module, permissions.screen)
+    const hasAccess = hasActionAccess(
+      permissions.module,
+      permissions.screen,
+      permissions.action,
+    )
 
     if (!hasAccess) {
       return (

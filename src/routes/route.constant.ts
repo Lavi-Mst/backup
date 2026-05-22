@@ -1,8 +1,10 @@
 import {
   PERMISSIONS,
+  type ActionType,
   type ModuleType,
   type ScreenType,
-} from '@/shared/constants/permission.constant'
+} from '@/shared/constants/permissions'
+
 export interface AppRoute {
   path: string
   element: React.ComponentType
@@ -10,6 +12,7 @@ export interface AppRoute {
   permissions?: {
     module: ModuleType
     screen: ScreenType
+    action: ActionType
   }
 }
 
@@ -26,8 +29,18 @@ export const ROUTES = {
     path: '/dashboard',
     isPrivate: true,
     permissions: {
-      module: PERMISSIONS.DASHBOARD.MODULE,
-      screen: PERMISSIONS.DASHBOARD.SCREEN.DASHBOARD,
+      module: PERMISSIONS.DASHBOARD.module,
+      screen: PERMISSIONS.DASHBOARD.screens.DASHBOARD.key,
+      action: PERMISSIONS.DASHBOARD.screens.DASHBOARD.actions.VIEW.key,
+    },
+  },
+  MASTER_LOCATION: {
+    path: '/master-location',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_LOCATION.module,
+      screen: PERMISSIONS.MASTER_LOCATION.screens.LIST.key,
+      action: PERMISSIONS.MASTER_LOCATION.screens.LIST.actions.VIEW.key,
     },
   },
 } as const

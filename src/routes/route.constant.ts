@@ -43,4 +43,22 @@ export const ROUTES = {
       action: PERMISSIONS.MASTER_LOCATION.screens.LIST.actions.VIEW.key,
     },
   },
+  MASTER_LOCATION_ADD: {
+    path: '/master-location/add',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_LOCATION.module,
+      screen: PERMISSIONS.MASTER_LOCATION.screens.ADD.key,
+      action: PERMISSIONS.MASTER_LOCATION.screens.ADD.actions.VIEW.key,
+    },
+  },
+  MASTER_LOCATION_UPDATE: {
+    path: '/master-location/update/:id',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_LOCATION.module,
+      screen: PERMISSIONS.MASTER_LOCATION.screens.EDIT.key,
+      action: PERMISSIONS.MASTER_LOCATION.screens.EDIT.actions.VIEW.key,
+    },
+  },
 } as const

@@ -11,5 +11,29 @@ export const MASTER_LOCATION_PERMISSION = {
         },
       },
     },
+    ADD: {
+      key: 'Add Location',
+
+      actions: {
+        VIEW: {
+          key: 'View',
+        },
+        SUBMIT: {
+          key: 'Submit',
+        },
+      },
+    },
+    EDIT: {
+      key: 'Edit Location',
+
+      actions: {
+        VIEW: {
+          key: 'View',
+        },
+        SUBMIT: {
+          key: 'Update',
+        },
+      },
+    },
   },
 } as const

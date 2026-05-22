@@ -21,6 +21,8 @@ interface PageHeaderProps {
   title: string
   titleClassName: string
 
+  pathStepper?: string
+
   showSearch?: boolean
   searchValue?: string
   onSearchChange?: (value: string) => void
@@ -39,6 +41,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   showSearch = false,
   searchValue = '',
   onSearchChange,
+  pathStepper = '',
   showFilter = false,
   filterOptions = [],
   onApplyFilter,
@@ -70,7 +73,10 @@ const PageHeader: React.FC<PageHeaderProps> = ({
       className={clsx('flex items-center justify-between bg-white px-4 py-3', className)}
     >
       {/* LEFT */}
-      <h1 className={clsx('font-semibold text-black m-0', titleClassName)}>{title}</h1>
+      <div className="flex flex-col">
+        <h1 className={clsx('font-semibold text-black m-0', titleClassName)}>{title}</h1>
+        <h2 className="text-xs text-gray-400">{pathStepper}</h2>
+      </div>
 
       {/* RIGHT */}
       <div className="flex items-center gap-3">

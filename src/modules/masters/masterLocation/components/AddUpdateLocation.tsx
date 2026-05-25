@@ -41,7 +41,7 @@ const AddUpdateLocation = () => {
       initialValues={formInitialValues}
       validationSchema={stepSchemas[step]}
       enableReinitialize={true}
-      onSubmit={() => { }}
+      onSubmit={() => {}}
     >
       {(formik) => {
         const handleNext = async () => {
@@ -82,23 +82,33 @@ const AddUpdateLocation = () => {
 
         return (
           <div>
-            <PageHeader title="Add/Edit Location" titleClassName="text-xl font-semibold" />
-            <div className='flex gap-3'>
+            <PageHeader
+              title="Add Location"
+              titleClassName="text-2xl font-semibold"
+              breadcrumbs={[
+                { label: 'Masters' },
+                { label: 'Master Location', href: '/master-location' },
+                { label: 'Add Location', href: '/master-location/add' },
+              ]}
+              showBackButton
+              handleBackButton={() => navigate('/master-location')}
+            />
+            <div className="flex gap-3">
               {!isMobile && (
-                <SidebarStepper currentStep={step} setStep={setStep} id={Boolean(LocationId !== DEFAULT_ID)} steps={steps} />
+                <SidebarStepper
+                  currentStep={step}
+                  setStep={setStep}
+                  id={Boolean(LocationId !== DEFAULT_ID)}
+                  steps={steps}
+                />
               )}
 
-              <div className="p-4 h-full w-full overflow-y-auto">
-                      {renderStep()}
-                    </div>
-
-
+              <div className="p-4 h-full w-full overflow-y-auto">{renderStep()}</div>
             </div>
           </div>
         )
-
       }}
-          </Formik>
+    </Formik>
   )
 }
 export default AddUpdateLocation

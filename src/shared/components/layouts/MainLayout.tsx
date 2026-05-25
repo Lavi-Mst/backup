@@ -13,11 +13,12 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
       <Sidebar isOpen={isSidebarOpen} />
 
       <div
-        className={clsx('transition-all duration-300', {
+        className={clsx('min-h-screen flex flex-col transition-all duration-300', {
           'md:ml-[198px]': isSidebarOpen,
           'md:ml-[76px]': !isSidebarOpen,
         })}
       >
+        {/* Header */}
         <div
           className={clsx('fixed top-0 right-0 z-40 transition-all duration-300', {
             'md:left-[198px]': isSidebarOpen,
@@ -32,9 +33,16 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
           />
         </div>
 
+        {/* Mobile Menu */}
         <MobileMenu isOpen={isMobileMenuOpen} close={() => setIsMobileMenuOpen(false)} />
 
-        <main className="p-5 pt-[72px]">{children}</main>
+        {/* Main Content */}
+        <main className="flex-1 p-5 pt-[72px]">{children}</main>
+
+        {/* Footer */}
+        <footer className="p-1.5 text-center text-[10px] text-gray-500">
+          &copy; {new Date().getFullYear()} Progress Path Systems. All rights reserved.
+        </footer>
       </div>
     </div>
   )

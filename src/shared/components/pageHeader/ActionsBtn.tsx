@@ -37,7 +37,7 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
 
           {showFilterDropdown && (
             <div
-              className="absolute right-0 mt-2 z-50"
+              className="absolute left-0 mt-2 z-50"
               onClick={(e) => e.stopPropagation()}
             >
               <FilterDropdown

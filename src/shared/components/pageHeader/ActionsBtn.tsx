@@ -16,7 +16,6 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
   filterOptions,
   onApplyFilter,
 }) => {
-  console.log('Selcted Filters in ActionsBtn: ', selectedFilters)
   return (
     <>
       {showFilter && (

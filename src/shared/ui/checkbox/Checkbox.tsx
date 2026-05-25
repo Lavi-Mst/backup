@@ -9,7 +9,7 @@ const Checkbox = <T,>({ isSelected, option }: CheckboxProps<T>) => {
   return (
     <div
       className={clsx(
-        'w-4 h-4 rounded flex items-center justify-center border',
+        'w-[18px] h-[18px] rounded flex items-center justify-center border',
         isSelected(option) ? 'bg-primary border-primary' : 'border-gray-300',
       )}
     >

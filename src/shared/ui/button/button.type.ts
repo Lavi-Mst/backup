@@ -10,7 +10,9 @@ export interface ButtonPropsI extends ButtonHTMLAttributes<HTMLButtonElement> {
   btnStyle?: 'Primary' | 'Secondary' | 'Nav' | 'Filter'
   iconPosition?: 'left' | 'right'
   iconOnly?: boolean
+  iconClassName?: string
   buttonText?: string
   isActive?: boolean
   classNameIconOnly?: string
+  radius?: 'default' | 'pill'
 }

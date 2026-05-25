@@ -1,13 +1,12 @@
 export interface MasterLocationStateI {
-  data: unknown
+  locationList: any
   loading: boolean
+  hasFetched: boolean
   error: string | null
 }
 
-
 export interface FormValues {
-
-  // step 1 
+  // step 1
   taxId: string
   phoneNumber: string
   extension: string
@@ -18,15 +17,14 @@ export interface FormValues {
   description: string
 }
 
-export const initialValues: FormValues =   {
-
-  // step 1 
-  taxId: "",
-  phoneNumber: "",
-  extension: "",
-  timeZone: "",
-  startTime: "",
-  endTime: "",
-  location: "",
-  description: ""
+export const initialValues: FormValues = {
+  // step 1
+  taxId: '',
+  phoneNumber: '',
+  extension: '',
+  timeZone: '',
+  startTime: '',
+  endTime: '',
+  location: '',
+  description: '',
 }

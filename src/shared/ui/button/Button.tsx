@@ -6,7 +6,7 @@ import ButtonSpinner from './ButtonSpinner'
 const Primary =
   'bg-primary text-white flex items-center justify-center  gap-[10px] font-semibold transition-all duration-200 focus:outline-none active:scale-[0.98]'
 const Secondary =
-  'bg-white border border-primary text-primary flex items-center justify-center  gap-[10px] font-semibold transition-all duration-200 focus:outline-none active:scale-[0.98]s'
+  'bg-white border border-primary text-primary flex items-center justify-center  gap-[5px] font-semibold transition-all duration-200 focus:outline-none active:scale-[0.98]s'
 const Nav =
   'flex items-center gap-[5px] px-[10px] py-[10px]  text-sm font-medium transition-all duration-200'
 const Filter =

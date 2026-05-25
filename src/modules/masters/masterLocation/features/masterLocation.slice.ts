@@ -2,8 +2,9 @@ import { createSlice } from '@reduxjs/toolkit'
 import type { MasterLocationStateI } from '../types/masterLocation.type'
 
 const initialState: MasterLocationStateI = {
-  data: null,
+  locationList: null,
   loading: false,
+  hasFetched: false,
   error: null,
 }
 

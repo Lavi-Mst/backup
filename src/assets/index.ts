@@ -10,3 +10,10 @@ export { default as eyeOpen } from './svg/eyeOpen.svg'
 export { default as eyeClose } from './svg/eyeClose.svg'
 export { default as Success } from './svg/success.svg'
 export { default as imageUpload } from './svg/uploadImage.svg'
+export { default as leftArrow } from './svg/leftArrow.svg'
+export { default as pencilEdit } from './svg/pencilEdit.svg'
+export { default as archive } from './svg/archive.svg'
+export { default as filter } from './svg/filter.svg'
+
+// SVG Components
+export { default as ArrowIcon } from './svgComponents/ArrowSvg'

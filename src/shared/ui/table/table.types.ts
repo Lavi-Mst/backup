@@ -5,11 +5,13 @@ export interface Column<T, K extends keyof T = keyof T> {
   accessor: K
 
   render?: (row: T) => React.ReactNode
+  cardRender?: (row: T) => React.ReactNode
 
   sortable?: boolean
   sortKey?: string
 
   className?: string
+  headerClassName?: string
 }
 
 export interface TableProps<T> {

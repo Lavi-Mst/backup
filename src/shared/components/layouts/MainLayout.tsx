@@ -34,7 +34,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
 
         <MobileMenu isOpen={isMobileMenuOpen} close={() => setIsMobileMenuOpen(false)} />
 
-        <main className="p-4 pt-[72px]">{children}</main>
+        <main className="p-5 pt-[72px]">{children}</main>
       </div>
     </div>
   )

@@ -45,7 +45,7 @@ const Input: React.FC<InputPropsI> = ({
       )}
       <div className="relative">
         {inputStartIcon && (
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 flex items-center">
             {inputStartIcon}
           </span>
         )}
@@ -57,10 +57,10 @@ const Input: React.FC<InputPropsI> = ({
           maxLength={maxLength}
           aria-describedby={hasError ? `${inputId}-error` : undefined}
           className={clsx(
-            'w-full rounded-lg border px-[15px] py-[12px] text-sm outline-none transition-all m-0 p-0',
+            'w-full rounded-lg border py-[12px] text-sm outline-none transition-all',
             'border-gray-300 bg-white',
             'focus:border-black focus:ring-1 focus:ring-black/20',
-            inputStartIcon ? 'pl-10 pr-3' : 'px-[15px]',
+            inputStartIcon ? 'pl-9 pr-3' : 'px-[15px]',
             hasError &&
               'border-red-500 bg-red-50 focus:border-red-500 focus:ring-red-200',
             hasError && !error?.toLowerCase().includes('required') && 'bg-red-100',

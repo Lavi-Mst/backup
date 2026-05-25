@@ -1,12 +1,13 @@
 import clsx from 'clsx'
 import type { TableProps, SortOrder } from './table.types'
+import Loader from '../loader/Loader'
+import { ArrowIcon } from '@/assets'
 
 const Table = <T,>({
   columns,
   data,
   loading = false,
   emptyText = 'No data found',
-
   sortBy,
   sortOrder = 'asc',
   onSort,
@@ -30,34 +31,71 @@ const Table = <T,>({
 
     if (!col.sortable) return null
 
-    if (sortBy !== key) return '↕'
+    const isActive = sortBy === key
 
-    return sortOrder === 'asc' ? '↑' : '↓'
+    if (!isActive) {
+      return (
+        <div className="flex flex-col leading-none gap-0.5">
+          <ArrowIcon rotation={180} fill="black" />
+          <ArrowIcon fill="black" />
+        </div>
+      )
+    }
+
+    return (
+      <div className="flex flex-col leading-none gap-0.5">
+        <ArrowIcon
+          rotation={180}
+          fill={sortOrder === 'asc' ? '#00A63E' : 'black'}
+          className="transition-all duration-200"
+        />
+
+        <ArrowIcon
+          fill={sortOrder === 'desc' ? '#00A63E' : 'black'}
+          className="transition-all duration-200"
+        />
+      </div>
+    )
   }
 
   return (
-    <div className="w-full border rounded-xl overflow-hidden bg-white">
+    <div className="hidden relative lg:block w-full overflow-hidden bg-white rounded-[20px] border">
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full min-w-[1200px] text-sm border-separate border-spacing-0">
           {/* Header */}
-          <thead className="bg-gray-100 text-gray-600 uppercase text-xs">
+          <thead className="bg-gray-100 text-[#101010] text-sm h-[52px]">
             <tr>
-              {columns.map((col, i) => (
-                <th
-                  key={i}
-                  onClick={() => handleSort(col)}
-                  className={clsx(
-                    'text-left px-4 py-3 font-semibold select-none',
-                    col.sortable && 'cursor-pointer',
-                    col.className,
-                  )}
-                >
-                  <div className="flex items-center gap-1">
-                    {col.header}
-                    <span className="text-xs">{renderSortIcon(col)}</span>
-                  </div>
-                </th>
-              ))}
+              {columns.map((col, i) => {
+                const isAction = col.header === 'Action'
+
+                return (
+                  <th
+                    key={i}
+                    onClick={() => handleSort(col)}
+                    className={clsx(
+                      'text-left px-4 py-3 font-medium select-none whitespace-nowrap bg-[#F7F7F7]',
+                      col.sortable && 'cursor-pointer',
+                      col.headerClassName,
+
+                      // Sticky Action Column
+                      isAction &&
+                        'sticky right-0 z-20 border-l border-gray-200 bg-[#F7F7F7] w-[85px]',
+                    )}
+                  >
+                    <div
+                      className={clsx(
+                        'flex items-center gap-1 w-full',
+                        col.headerClassName?.includes('text-right') && 'justify-end',
+                        col.headerClassName?.includes('text-center') && 'justify-center',
+                        !col.headerClassName && 'justify-start',
+                      )}
+                    >
+                      {col.header}
+                      <span className="text-xs">{renderSortIcon(col)}</span>
+                    </div>
+                  </th>
+                )
+              })}
             </tr>
           </thead>
 
@@ -66,27 +104,40 @@ const Table = <T,>({
             {loading ? (
               <tr>
                 <td colSpan={columns.length} className="text-center py-6">
-                  Loading...
+                  <Loader />
                 </td>
               </tr>
             ) : data.length === 0 ? (
-              <tr>
+              <tr className="hover:bg-transparent">
                 <td colSpan={columns.length} className="text-center py-6">
                   {emptyText}
                 </td>
               </tr>
             ) : (
-              data.map((row, rowIndex) => (
-                <tr key={rowIndex} className="border-t hover:bg-gray-50 transition">
-                  {columns.map((col, colIndex) => {
+              data?.map((row, rowIndex) => (
+                <tr key={rowIndex} className="hover:bg-gray-50 transition-all h-[54px]">
+                  {columns?.map((col, colIndex) => {
                     const value = row[col.accessor]
+                    const isAction = col.header === 'Action'
 
                     return (
                       <td
                         key={colIndex}
-                        className="px-4 py-3 text-gray-700 truncate max-w-[200px]"
+                        className={clsx(
+                          'px-4 py-3 text-gray-700 truncate max-w-[200px]',
+                          rowIndex !== data.length - 1 && 'border-b border-gray-200',
+                          col.className,
+
+                          // Sticky Action Column
+                          isAction &&
+                            'sticky right-0 bg-white z-10 border-l border-gray-200 min-w-[85px]',
+                        )}
                       >
-                        {col.render ? col.render(row) : String(value)}
+                        {col.render
+                          ? col.render(row)
+                          : typeof value === 'string' && value.length > 30
+                            ? `${value.slice(0, 50)}...`
+                            : String(value)}
                       </td>
                     )
                   })}

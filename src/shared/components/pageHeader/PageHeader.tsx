@@ -1,141 +1,172 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import clsx from 'clsx'
-import FilterDropdown from '../filter_/FilterDropdown'
 import { useOpen } from '@/shared/hooks/useOpen'
 import Button from '@/shared/ui/button/Button'
-import { SlidersHorizontal } from 'lucide-react'
+import { Search } from 'lucide-react'
+import type { PageHeaderPropsI } from './pageHeader.type'
+import Input from '@/shared/ui/input/Input'
+import { leftArrow } from '@/assets'
 
-interface ActionButton {
-  label: string
-  onClick: () => void
-  variant?: 'Primary' | 'Secondary'
-  icon?: React.ReactNode
-}
-
-interface FilterOption {
-  label: string
-  value: string
-}
-
-interface PageHeaderProps {
-  title: string
-  titleClassName: string
-
-  pathStepper?: string
-
-  showSearch?: boolean
-  searchValue?: string
-  onSearchChange?: (value: string) => void
-
-  showFilter?: boolean
-  filterOptions?: FilterOption[]
-  onApplyFilter?: (selected: string[]) => void
-
-  actions?: ActionButton[]
-  className?: string
-}
-
-const PageHeader: React.FC<PageHeaderProps> = ({
+import ActionsBtn from './ActionsBtn'
+const PageHeader: React.FC<PageHeaderPropsI> = ({
   title,
+  breadcrumbs,
   titleClassName = '',
   showSearch = false,
   searchValue = '',
   onSearchChange,
-  pathStepper = '',
   showFilter = false,
+  showBackButton = false,
+  handleBackButton,
   filterOptions = [],
   onApplyFilter,
   actions = [],
   className,
+  selectedFilters,
 }) => {
-  const [selectedFilters, setSelectedFilters] = useState<string[]>([])
-  const filterRef = useRef<HTMLDivElement | null>(null)
+  const desktopFilterRef = useRef<HTMLDivElement | null>(null)
+  const mobileFilterRef = useRef<HTMLDivElement | null>(null)
+
   const {
     isOpen: showFilterDropdown,
     closeModal: closeFilterDropdown,
     toggle: toggleFilterDropdown,
   } = useOpen()
 
+  const handleToggleFilter = () => {
+    toggleFilterDropdown()
+  }
+
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (filterRef.current && !filterRef.current.contains(e.target as Node)) {
+      const target = e.target as Node
+
+      const clickedInsideDesktop = desktopFilterRef.current?.contains(target) ?? false
+
+      const clickedInsideMobile = mobileFilterRef.current?.contains(target) ?? false
+
+      if (!clickedInsideDesktop && !clickedInsideMobile) {
         closeFilterDropdown()
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    document.addEventListener('click', handleClickOutside)
+
+    return () => {
+      document.removeEventListener('click', handleClickOutside)
+    }
+  }, [closeFilterDropdown])
 
   return (
-    <div
-      className={clsx('flex items-center justify-between bg-white px-4 py-3', className)}
-    >
-      {/* LEFT */}
-      <div className="flex flex-col">
-        <h1 className={clsx('font-semibold text-black m-0', titleClassName)}>{title}</h1>
-        <h2 className="text-xs text-gray-400">{pathStepper}</h2>
-      </div>
-
-      {/* RIGHT */}
-      <div className="flex items-center gap-3">
-        {/* Search */}
-        {showSearch && (
-          <input
-            type="text"
-            value={searchValue}
-            onChange={(e) => onSearchChange?.(e.target.value)}
-            placeholder="Search"
-            className="h-[36px] px-3 border border-gray-300 rounded-md text-sm focus:outline-none"
-          />
-        )}
-
-        {/* Filter */}
-        {showFilter && (
-          <div className="relative" ref={filterRef}>
+    <div className={clsx('flex  flex-col gap-3 bg-white py-6 pb-5', className)}>
+      {/* ROW 1 → TITLE */}
+      <div className="flex items-center gap-2 sm:justify-between">
+        <div className="flex items-center gap-0 leading-none">
+          {showBackButton && (
             <Button
-              buttonText="Filter"
               size="sm"
-              onClick={toggleFilterDropdown}
-              btnStyle={selectedFilters.length ? 'Secondary' : 'Filter'}
-              className="h-[40px] gap-[5px]"
-              icon={<SlidersHorizontal size={16} />}
+              iconOnly
+              icon={leftArrow}
+              onClick={() => handleBackButton?.()}
             />
+          )}
+          <div className="flex flex-col gap-1">
+            <h1 className={clsx('font-medium text-black m-0', titleClassName)}>
+              {title}
+            </h1>
+            {!!breadcrumbs?.length && (
+              <div className="flex items-center flex-wrap text-xs text-black/50 gap-1 cursor-pointer">
+                {breadcrumbs.map((item, index) => {
+                  const isLast = index === breadcrumbs.length - 1
 
-            {showFilterDropdown && (
-              <div className="absolute right-0 mt-2 z-50">
-                <FilterDropdown
-                  options={filterOptions}
-                  selectedValues={selectedFilters}
-                  onChange={(updated) => setSelectedFilters(updated)}
-                  onApply={(selected) => {
-                    onApplyFilter?.(selected)
-                    closeFilterDropdown()
-                  }}
-                  onClear={() => {
-                    setSelectedFilters([])
-                  }}
-                />
+                  return (
+                    <React.Fragment key={item.label}>
+                      {item.href && !isLast ? (
+                        <button
+                          onClick={() => (window.location.href = item.href!)}
+                          className="hover:text-gray-600 transition text-red-600"
+                        >
+                          {item.label}
+                        </button>
+                      ) : (
+                        <span className={clsx(isLast && 'text-black/80 font-medium')}>
+                          {item.label}
+                        </span>
+                      )}
+
+                      {!isLast && <span>{'>'}</span>}
+                    </React.Fragment>
+                  )
+                })}
               </div>
             )}
           </div>
-        )}
+        </div>
 
-        {/* Actions (Multiple Buttons) */}
-        {actions?.map((btn, index) => (
-          <div key={index}>
-            <Button
-              buttonText={btn.label}
-              size="sm"
-              icon={btn.icon}
-              onClick={btn.onClick}
-              btnStyle={btn.variant === 'Secondary' ? 'Secondary' : 'Primary'}
-              className="h-[40px]"
-            />
-          </div>
-        ))}
+        {/* DESKTOP RIGHT SIDE */}
+        <div
+          className={clsx(
+            'hidden xs:flex items-center gap-2 ml-auto',
+            !showSearch && 'justify-end',
+          )}
+        >
+          {/* Desktop Search */}
+          {showSearch && (
+            <div className="hidden sm:block w-[320px] md:w-[380px] lg:w-[440px] min-w-[260px]">
+              <Input
+                value={searchValue}
+                onChange={(e) => onSearchChange?.(e.target.value)}
+                placeholder="Search"
+                className="h-[44px] w-full !rounded-[32px] !bg-gray-100 !text-black/80 !border-gray-100 placeholder:!text-black/80"
+                inputStartIcon={<Search size={14} className="text-black/80" />}
+              />
+            </div>
+          )}
+
+          <ActionsBtn
+            actions={actions}
+            showSearch={showSearch}
+            showFilter={showFilter}
+            ref={desktopFilterRef}
+            handleToggleFilter={handleToggleFilter}
+            selectedFilters={selectedFilters}
+            showFilterDropdown={showFilterDropdown}
+            filterOptions={filterOptions}
+            closeFilterDropdown={closeFilterDropdown}
+            onApplyFilter={onApplyFilter}
+          />
+        </div>
       </div>
+
+      {/* ROW 2 → FILTER + ACTIONS (MOBILE ONLY) */}
+      <div className="flex justify-end items-center gap-2 xs:hidden w-full">
+        <ActionsBtn
+          actions={actions}
+          showSearch={showSearch}
+          showFilter={showFilter}
+          fullWidth={true}
+          ref={mobileFilterRef}
+          handleToggleFilter={handleToggleFilter}
+          selectedFilters={selectedFilters}
+          showFilterDropdown={showFilterDropdown}
+          filterOptions={filterOptions}
+          closeFilterDropdown={closeFilterDropdown}
+          onApplyFilter={onApplyFilter}
+        />
+      </div>
+
+      {/* ROW 3 → SEARCH (MOBILE ONLY) */}
+      {showSearch && (
+        <div className="sm:hidden">
+          <Input
+            value={searchValue}
+            onChange={(e) => onSearchChange?.(e.target.value)}
+            placeholder="Search"
+            className="sm:hidden h-[44px] w-full !rounded-[32px] !bg-gray-100 !text-black/80 !border-gray-100 placeholder:!text-black/80"
+            inputStartIcon={<Search size={14} className="text-black/80" />}
+          />
+        </div>
+      )}
     </div>
   )
 }

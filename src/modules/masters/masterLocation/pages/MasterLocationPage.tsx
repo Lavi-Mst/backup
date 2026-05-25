@@ -1,33 +1,153 @@
+import { archive, pencilEdit } from '@/assets'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import { useTableQuery } from '@/shared/hooks/useTableQuery'
-import { Plus } from 'lucide-react'
+import Button from '@/shared/ui/button/Button'
+import Table from '@/shared/ui/table/Table'
+import type { Column } from '@/shared/ui/table/table.types'
 import { useNavigate } from 'react-router-dom'
 
+interface LocationI {
+  id: number
+  locationName: string
+  description: string
+  facilityType: string
+  address: string
+}
+
+const filterOptions = [
+  { label: 'Active', value: 'active', group: 'status' },
+  { label: 'Inactive', value: 'inactive', group: 'status' },
+  { label: 'Archive', value: 'archive' },
+]
+
+const locations: LocationI[] = [
+  {
+    id: 1,
+    locationName: 'Downtown Medical Center',
+    description: 'Multi-speciality healthcare facility with emergency services.',
+    facilityType: 'Hospital',
+    address: '221B Baker Street, New York, USA',
+  },
+  {
+    id: 2,
+    locationName: 'Green Valley Residency',
+    description: 'Premium residential apartments with modern amenities.',
+    facilityType: 'Residential',
+    address: '45 Palm Avenue, California, USA',
+  },
+  {
+    id: 3,
+    locationName: 'Tech Park Hub',
+    description: 'Corporate office space for IT and startup companies.',
+    facilityType: 'Commercial',
+    address: 'Sector 18, Noida, India',
+  },
+  {
+    id: 4,
+    locationName: 'Sunrise Shopping Mall',
+    description: 'Large shopping complex with entertainment zone.',
+    facilityType: 'Retail',
+    address: 'MG Road, Bengaluru, India',
+  },
+  {
+    id: 5,
+    locationName: 'Blue Ocean Resort',
+    description: 'Luxury beachfront resort with spa and dining.',
+    facilityType: 'Hospitality',
+    address: 'Goa Beach Road, Goa, India',
+  },
+]
+
 const MasterLocationPage = () => {
+  const columns: Column<LocationI>[] = [
+    {
+      header: 'Location Name',
+      accessor: 'locationName',
+      sortable: true,
+      render: (row) => <p className="text-black m-0">{row.locationName}</p>,
+    },
+    {
+      header: 'Description',
+      accessor: 'description',
+      render: (row) => (
+        <p className="text-sm text-black/70 max-w-[300px] truncate m-0">
+          {row.description}
+        </p>
+      ),
+    },
+    {
+      header: 'Facility Type',
+      accessor: 'facilityType',
+      render: (row) => (
+        <p className="text-sm text-black/70 max-w-[300px] truncate m-0">
+          {row.facilityType}
+        </p>
+      ),
+    },
+    {
+      header: 'Address',
+      accessor: 'address',
+      render: (row) => (
+        <p className="text-sm text-black/70 max-w-[300px] truncate m-0">{row.address}</p>
+      ),
+    },
+    {
+      header: 'Action',
+      accessor: 'id',
+      className: 'text-right',
+      headerClassName: 'text-right',
+      render: () => (
+        <div className="flex justify-end gap-0">
+          <Button
+            iconOnly
+            size="sm"
+            className="w-0 h-0"
+            icon={pencilEdit}
+            onClick={() => {
+              alert('Edit clicked')
+            }}
+          />
+          <Button
+            iconOnly
+            size="sm"
+            className="w-0 h-0"
+            icon={archive}
+            onClick={() => {
+              alert('Archive clicked')
+            }}
+          />
+        </div>
+      ),
+    },
+  ]
+
   const navigate = useNavigate()
   const { query, setSearch, setFilters } = useTableQuery()
   return (
-    <div>
+    <div className="min-h-[90vh] flex flex-col">
       <PageHeader
         title="Master Location"
-        titleClassName="text-xl font-semibold"
+        breadcrumbs={[
+          { label: 'Masters' },
+          { label: 'Master Location', href: '/master-location' },
+        ]}
+        titleClassName="text-3xl"
         showSearch
-        pathStepper="Master Filters"
         searchValue={query.search}
         onSearchChange={setSearch}
         showFilter
-        // selectedFilters={query.filters}
+        selectedFilters={query.filters}
         onApplyFilter={setFilters}
-        // filterOptions={filterOptions}
+        filterOptions={filterOptions}
         actions={[
           {
-            label: 'Add Agency',
+            label: 'Add Location',
             onClick: () => navigate('/master-location/add'),
-            icon: <Plus size={12} />,
             // disabled: !hasAddAccess,
           },
         ]}
       />
+      <Table columns={columns} data={locations} />
     </div>
   )
 }

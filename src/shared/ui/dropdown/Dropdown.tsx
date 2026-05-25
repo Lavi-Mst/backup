@@ -122,7 +122,7 @@ const Dropdown = <T extends Record<string, unknown>>(props: DropdownProps<T>) =>
   }
 
   return (
-    <div ref={containerRef} className="w-full max-w-[311px] flex flex-col gap-1 relative">
+    <div ref={containerRef} className="w-full  flex flex-col gap-1 relative">
       {label && <label className="text-sm font-medium">{label}</label>}
 
       <div

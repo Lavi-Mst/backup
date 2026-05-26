@@ -59,8 +59,8 @@ const Table = <T,>({
   }
 
   return (
-    <div className="hidden relative lg:block w-full overflow-hidden bg-white rounded-[20px] border">
-      <div className="overflow-x-auto">
+    <div className="hidden relative md:block w-full rounded-[20px] border bg-white">
+      <div className="overflow-x-auto overflow-y-visible no-scrollbar rounded-[20px]">
         <table className="w-full min-w-[1200px] text-sm border-separate border-spacing-0">
           {/* Header */}
           <thead className="bg-gray-100 text-[#101010] text-sm h-[52px]">
@@ -100,7 +100,7 @@ const Table = <T,>({
           </thead>
 
           {/* Body */}
-          <tbody>
+          <tbody className="relative z-0">
             {loading ? (
               <tr>
                 <td colSpan={columns.length} className="text-center py-6">
@@ -124,7 +124,7 @@ const Table = <T,>({
                       <td
                         key={colIndex}
                         className={clsx(
-                          'px-4 py-3 text-gray-700 truncate max-w-[200px]',
+                          'px-4 py-3 text-gray-700 max-w-[200px]',
                           rowIndex !== data.length - 1 && 'border-b border-gray-200',
                           col.className,
 

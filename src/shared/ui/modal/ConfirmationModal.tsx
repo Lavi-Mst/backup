@@ -26,12 +26,13 @@ const ConfirmationModal = ({
 }) => {
   return (
     <Modal
-      size="sm"
+      size="xs"
       isOpen={isOpen}
       onClose={closeModal}
       title={title}
       showCloseIcon={showCloseIcon}
       childClassName="mt-0"
+      mobileBottomSheet={true}
     >
       <p>{text}</p>
 

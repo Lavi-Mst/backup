@@ -29,7 +29,7 @@ const PageSizeDropdown = ({ limit, onChange }: PageSizeDropdownProps) => {
       {/* Trigger */}
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-2 border rounded-md px-1 py-1 text-sm bg-white hover:border-gray-400 w-[98px] h-[24px]"
+        className="flex items-center gap-2 border rounded-3xl px-1 py-1 text-sm bg-white hover:border-gray-400 w-[98px] h-[24px]"
       >
         {limit} / page
         <ChevronDown size={14} />

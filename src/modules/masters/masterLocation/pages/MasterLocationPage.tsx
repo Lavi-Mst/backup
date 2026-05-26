@@ -13,6 +13,7 @@ import InfoCard from '@/shared/ui/card/InfoCard'
 import { Building2, MapPin, Plus } from 'lucide-react'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
 import { useOpen } from '@/shared/hooks/useOpen'
+import TooltipText from '@/shared/components/tooltip/TooltipText'
 
 interface LocationI {
   id: number
@@ -88,11 +89,7 @@ const MasterLocationPage = () => {
     {
       header: 'Description',
       accessor: 'description',
-      render: (row) => (
-        <p className="text-sm text-black/70 max-w-[300px] truncate m-0">
-          {row.description}
-        </p>
-      ),
+      render: (row) => <TooltipText text={row.description} />,
     },
     {
       header: 'Facility Type',
@@ -106,9 +103,7 @@ const MasterLocationPage = () => {
     {
       header: 'Address',
       accessor: 'address',
-      render: (row) => (
-        <p className="text-sm text-black/70 max-w-[300px] truncate m-0">{row.address}</p>
-      ),
+      render: (row) => <TooltipText text={row.address} />,
     },
     {
       header: 'Action',
@@ -170,7 +165,6 @@ const MasterLocationPage = () => {
       ) : (
         <>
           <Table columns={columns} data={locations} />
-          {/* <Box data={locations || []} columns={columns} /> */}
           <Box
             data={locations}
             renderCard={(item) => (
@@ -203,7 +197,7 @@ const MasterLocationPage = () => {
 
           <Pagination
             currentPage={query.page}
-            totalPages={locationList?.pagination?.totalPages || 1}
+            totalPages={locationList?.pagination?.totalPages || 10}
             onPageChange={setPage}
             limit={query.limit}
             onLimitChange={setLimit}

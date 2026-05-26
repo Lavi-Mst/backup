@@ -65,7 +65,13 @@ const Modal = ({
         )}
       >
         {(title || showCloseIcon) && (
-          <div className="flex items-center justify-between px-4 py-3 bg-primary/20">
+          <div
+            className={clsx(
+              'flex items-center justify-between px-4',
+              showCloseIcon ? 'py-2' : 'py-4',
+              'bg-primary/20',
+            )}
+          >
             {/* Title */}
             <h2 className="text-xl font-semibold text-primary m-0">
               {title || 'Image Preview'}

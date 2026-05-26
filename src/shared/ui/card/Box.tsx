@@ -1,9 +1,6 @@
-interface BoxProps<T> {
-  data: T[]
-  renderCard: (item: T) => React.ReactNode
-}
+import type { BoxPropsI } from './card.type'
 
-const Box = <T,>({ data, renderCard }: BoxProps<T>) => {
+const Box = <T,>({ data, renderCard }: BoxPropsI<T>) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:hidden gap-3 mb-3">
       {data?.map((item, index) => (

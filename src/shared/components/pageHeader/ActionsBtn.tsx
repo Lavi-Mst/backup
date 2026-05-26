@@ -32,7 +32,8 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
             icon={filter}
             radius="pill"
             fullWidth={fullWidth}
-            iconClassName={clsx('!w-3.5 !h-3.5')}
+            // iconClassName={clsx('!w-3.5 !h-3.5')}
+            hideTextOnMobile
           />
 
           {showFilterDropdown && (
@@ -100,6 +101,7 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
             disabled={btn?.disabled}
             fullWidth={fullWidth}
             radius="pill"
+            hideTextOnMobile
           />
         )
       })}

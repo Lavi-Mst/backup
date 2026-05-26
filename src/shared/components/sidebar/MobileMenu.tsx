@@ -72,7 +72,6 @@ const MobileMenu = ({ isOpen, close }: MobileMenuProps) => {
                 size="sm"
                 isActive={isActive}
                 btnStyle="Nav"
-                classNameIconOnly="ml-[-6px]"
               />
             </div>
           )

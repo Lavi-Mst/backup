@@ -10,7 +10,7 @@ import type { Column } from '@/shared/ui/table/table.types'
 import { useNavigate } from 'react-router-dom'
 import { useAppSelector } from '@/shared/hooks/hook'
 import InfoCard from '@/shared/ui/box/InfoCard'
-import { Building2, MapPin } from 'lucide-react'
+import { Building2, MapPin, Plus } from 'lucide-react'
 
 interface LocationI {
   id: number
@@ -152,6 +152,7 @@ const MasterLocationPage = () => {
             label: 'Add Location',
             onClick: () => navigate('/master-location/add'),
             // disabled: !hasAddAccess,
+            icon: <Plus size={16} />,
           },
         ]}
       />

@@ -44,18 +44,18 @@ const Pagination = ({
   }
 
   return (
-    <div className="flex gap-3 p-3 items-center w-full bg-white  justify-center xs:justify-between  border-t mt-auto">
+    <div className="flex gap-3 p-3 items-center w-full bg-white  justify-center xs:justify-between  border rounded-3xl mt-auto">
       <div className="flex items-center gap-2">
         <div className="flex items-center gap-1.5">
           <button
             disabled={currentPage === 1}
             onClick={() => onPageChange(currentPage - 1)}
-            className="border rounded disabled:opacity-50 h-[24px] w-[24px] flex items-center justify-center"
+            className="border rounded-3xl disabled:opacity-50 h-[24px] w-[24px] flex items-center justify-center"
           >
             <ChevronLeft size={16} />
           </button>
 
-          <span className="text-sm font-medium border rounded px-2  xs:hidden h-[24px]">
+          <span className="text-sm font-medium border rounded-3xl px-2  xs:hidden h-[24px]">
             <span className="text-green-600">{currentPage} </span> / {totalPages}
           </span>
           <div className="hidden xs:flex items-center gap-1.5">
@@ -77,7 +77,7 @@ const Pagination = ({
                   className={`
                  h-[24px] min-w-[24px] px-1
                  flex items-center justify-center
-                 rounded text-sm
+                 rounded-3xl text-xs
                  ${isCurrent ? 'bg-green-100 text-green-600' : 'hover:bg-gray-100'}
                `}
                 >
@@ -90,7 +90,7 @@ const Pagination = ({
           <button
             disabled={currentPage === totalPages}
             onClick={() => onPageChange(currentPage + 1)}
-            className="border rounded disabled:opacity-50 h-[24px] w-[24px] flex items-center justify-center"
+            className="border rounded-3xl disabled:opacity-50 h-[24px] w-[24px] flex items-center justify-center"
           >
             <ChevronRight size={16} />
           </button>
@@ -108,7 +108,7 @@ const Pagination = ({
             pattern="[0-9]*"
             maxLength={String(totalPages).length}
             placeholder="Page"
-            className="w-[54px] h-[24px] border rounded px-2 py-1 text-sm"
+            className="w-[54px] h-[24px] border rounded-3xl px-2 py-1 text-sm"
             onChange={(e) => {
               e.target.value = e.target.value.replace(/[^0-9]/g, '')
             }}

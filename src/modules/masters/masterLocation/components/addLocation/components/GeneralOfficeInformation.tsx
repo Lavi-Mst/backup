@@ -20,20 +20,22 @@ const GeneralOfficeInformation = ({
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div>
+      
         <h2 className="text-[24px] font-semibold text-black">
           General Office Information
         </h2>
-      </div>
+    
 
       {/* Tax ID & Phone */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <FormikFormInput
           name="taxId"
           label="Tax ID"
+          toolTip={""}
+          Required
           trim
           maxLength={LENGTH_CONSTANT.LIMIT.MAX_NAME}
-          className="h-[33px] rounded-3xl"
+          className="h-[33px] !rounded-3xl "
           placeholder="Enter"
         />
 
@@ -43,7 +45,7 @@ const GeneralOfficeInformation = ({
           trim
           filterType="number"
           maxLength={LENGTH_CONSTANT.LIMIT.PHONE}
-          className="h-[33px] rounded-3xl"
+          className="h-[33px] !rounded-3xl"
           placeholder="Enter"
         />
       </div>
@@ -56,14 +58,14 @@ const GeneralOfficeInformation = ({
           trim
           filterType="number"
           maxLength={10}
-          className="h-[33px] rounded-3xl"
+          className="h-[33px] !rounded-3xl"
           placeholder="Enter"
         />
 
         <FormikFormSelect
           name="timeZone"
           label="Time Zone"
-          className="h-[33px] rounded-3xl"
+          className="h-[33px] !rounded-3xl"
           placeholder="Select"
           options={[
             { label: 'EST', value: 'EST' },
@@ -79,7 +81,7 @@ const GeneralOfficeInformation = ({
         <FormikFormSelect
           name="startTime"
           label="Start Time"
-          className="h-[33px] rounded-3xl"
+          className="h-[33px] !rounded-3xl"
           placeholder="Select"
           options={[
             { label: '08:00 AM', value: '08:00 AM' },
@@ -91,7 +93,7 @@ const GeneralOfficeInformation = ({
         <FormikFormSelect
           name="endTime"
           label="End Time"
-          className="h-[33px] rounded-3xl w-full"
+          className="h-[33px] !rounded-3xl w-full"
           placeholder="Select"
           options={[
             { label: '05:00 PM', value: '05:00 PM' },
@@ -107,38 +109,29 @@ const GeneralOfficeInformation = ({
         label="Location"
         trimStart
         maxLength={LENGTH_CONSTANT.LIMIT.MAX_ADDRESS}
-        className="h-[33px] rounded-3xl"
+        className="h-[33px] !rounded-3xl"
         placeholder="Enter"
       />
 
       {/* Description */}
-      <FormikFormInput
-        name="description"
-        label="Description"
-        trimStart
-        maxLength={LENGTH_CONSTANT.LIMIT.DESCRIPTION}
-        className="rounded-xl"
-        placeholder="Enter"
-
-      />
-
+      
       <FormikFormTextarea
         name="description"
         label="Description"
         trimStart
         maxLength={LENGTH_CONSTANT.LIMIT.DESCRIPTION}
         placeholder="Enter description..."
-        rows={5}
+        rows={3}
       />
 
       {/* Button */}
       <div className="flex items-center justify-end pt-4">
         <Button
           onClick={onNext}
-          disabled={!isValid || isSubmitting}
+          disabled={!isValid && isSubmitting}
           type="button"
           btnStyle="Primary"
-          className="h-[44px] w-[90px] "
+          className="h-[44px] w-[90px]  !rounded-3xl"
           buttonText="Next"
         />
       </div>

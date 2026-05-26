@@ -1,80 +1,61 @@
 import clsx from 'clsx'
-import { ppsIcon, ppsLogo } from '@/assets'
 import { sidebarItems } from './sidebar.config'
-import Button from '@/shared/ui/button/Button'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { usePermission } from '@/shared/hooks/usePermission'
 import type { ModuleType } from '@/shared/constants/permissions'
 
-interface SidebarProps {
-  isOpen: boolean
-}
-
-const Sidebar = ({ isOpen }: SidebarProps) => {
+const Sidebar = () => {
   const [hovered, setHovered] = useState<string | null>(null)
+
   const navigate = useNavigate()
   const location = useLocation()
+
   const { hasModuleAccess } = usePermission()
 
   const filteredItems = sidebarItems?.filter((item) =>
     hasModuleAccess(item?.permissions as ModuleType),
   )
-  return (
-    <aside
-      className={clsx(
-        'hidden md:flex flex-col fixed top-0 left-0 h-full bg-white border-r transition-all duration-300 p-[19.5px]',
-        {
-          'w-[198px]': isOpen,
-          'w-[76px]': !isOpen,
-        },
-      )}
-    >
-      {/* Logo */}
-      <div className=" flex items-center justify-center  font-semibold">
-        {isOpen ? (
-          <img src={ppsLogo} className="w-[154px] h-[37px]" />
-        ) : (
-          <img src={ppsIcon} />
-        )}
-      </div>
 
+  return (
+    <aside className="hidden md:flex fixed left-0 top-0  bg-slate-300  min-h-screen w-[76px] flex-col   z-40">
       {/* Menu */}
-      <nav className="space-y-2 mt-[35px]">
+      <nav className="mt-[90px] flex flex-col items-center gap-4">
         {filteredItems?.map((item) => {
           const Icon = item.icon
-          const isHovered = hovered === item.key
-          const isActive =
-            location.pathname === item.path || location.pathname.startsWith(item.path)
 
-          const iconColor = isActive ? '#FFFFFF' : isHovered ? '#16A34A' : '#101010'
+          const isHovered = hovered === item.key
+
+          const isActive =
+            location.pathname === item.path ||
+            location.pathname.startsWith(item.path)
 
           return (
-            <div
+            <button
               key={item.key}
+              onClick={() => navigate(item.path)}
               onMouseEnter={() => setHovered(item.key)}
               onMouseLeave={() => setHovered(null)}
+              className={clsx(
+                'flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-200',
+                {
+                  'bg-primary': isActive,
+                  'hover:bg-[#F1F5F9]': !isActive,
+                },
+              )}
             >
-              <Button
-                icon={
-                  <Icon
-                    width={16}
-                    height={16}
-                    fill={iconColor}
-                    className="flex-shrink-0 p-0"
-                  />
+              <Icon
+                width={18}
+                height={18}
+                fill={
+                  isActive
+                    ? '#FFFFFF'
+                    : isHovered
+                      ? '#16A34A'
+                      : '#6B7280'
                 }
-                iconOnly={!isOpen}
-                key={item.key}
-                buttonText={item.label}
-                onClick={() => navigate(item.path)}
-                fullWidth
-                size="sm"
-                isActive={isActive}
-                btnStyle="Nav"
-                classNameIconOnly="ml-[-6px]"
               />
-            </div>
+            </button>
           )
         })}
       </nav>

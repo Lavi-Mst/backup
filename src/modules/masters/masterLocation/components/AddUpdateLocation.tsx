@@ -12,6 +12,7 @@ import { mapApiToForm } from './addLocation/utils/mapApiToForm'
 import { initialValues, type FormValues } from '../types/masterLocation.type'
 import { Formik } from 'formik'
 import { stepFields, stepSchemas } from '../validation/LocationSchema'
+import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
 
 const AddUpdateLocation = () => {
   const { id } = useParams<{ id?: string }>()
@@ -83,22 +84,34 @@ const AddUpdateLocation = () => {
         return (
           <div>
             <PageHeader title="Add/Edit Location" titleClassName="text-xl font-semibold" />
-            <div className='flex gap-3'>
+            <div className='flex gap-16 '>
               {!isMobile && (
                 <SidebarStepper currentStep={step} setStep={setStep} id={Boolean(LocationId !== DEFAULT_ID)} steps={steps} />
               )}
 
-              <div className="p-4 h-full w-full overflow-y-auto">
-                      {renderStep()}
-                    </div>
 
-
+              <div className="flex-1 overflow-y-auto">
+                {isMobile ? (
+                  <MobileStepper
+                    steps={steps}
+                    currentStep={step}
+                    setStep={setStep}
+                    id={Boolean(LocationId !== DEFAULT_ID)}
+                  >
+                    {renderStep()}
+                  </MobileStepper>
+                ) : (
+                  <div className=" h-full w-full overflow-y-auto">
+                    {renderStep()}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )
 
       }}
-          </Formik>
+    </Formik>
   )
 }
 export default AddUpdateLocation

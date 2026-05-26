@@ -1,4 +1,4 @@
-import { ppsLogo } from '@/assets'
+import { menu, ppsLogo } from '@/assets'
 import LogoutIcon from '@/assets/svgComponents/LogoutSvg'
 import SettingsIcon from '@/assets/svgComponents/SettingSvg'
 import UserProfileIcon from '@/assets/svgComponents/UserProfileSvg'
@@ -10,16 +10,14 @@ import Button from '@/shared/ui/button/Button'
 import Loader from '@/shared/ui/loader/Loader'
 import ChangePasswordModal from '@/shared/ui/modal/ChangePasswordModal'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
-import { Menu, ChevronLeft, ChevronRight } from 'lucide-react'
+
 import { useEffect, useRef, useState } from 'react'
 
 interface HeaderProps {
-  isSidebarOpen: boolean
-  toggleSidebar: () => void
   toggleMobileMenu: () => void
 }
 
-const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps) => {
+const Header = ({ toggleMobileMenu }: HeaderProps) => {
   const [hovered, setHovered] = useState<string | null>(null)
   const { isOpen, toggle, closeModal } = useOpen()
   const dropdownRef = useRef<HTMLDivElement | null>(null)
@@ -102,22 +100,9 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
   }
 
   return (
-    <header className="h-[72px] w-full bg-white border-b flex items-center justify-between px-4">
+    <header className="fixed top-0 w-full z-50 h-[72px]  bg-slate-300 flex items-center justify-between px-3">
       {/* LEFT */}
       <div className="flex items-center relative">
-        {/* Desktop Collapse */}
-        <Button
-          onClick={toggleSidebar}
-          iconOnly
-          className="hidden md:flex absolute left-0"
-          icon={
-            <div
-              className={`w-7 h-7 flex items-center justify-center border border-gray-300 rounded-full bg-white  z-50 ${isSidebarOpen ? 'ml-[-78px]' : 'ml-[-76px]'}`}
-            >
-              {isSidebarOpen ? <ChevronLeft size={12} /> : <ChevronRight size={12} />}
-            </div>
-          }
-        />
 
         {/* Mobile Menu Button */}
 
@@ -127,17 +112,22 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
             e.stopPropagation()
             toggleMobileMenu()
           }}
-          className="md:hidden p-0 hover:bg-gray-100 rounded-md w-0"
-          icon={<Menu size={24} />}
+          className="p-0 h-[50px] w-[50px]  rounded-lg flex items-center justify-center"
+          icon={
+            <img
+              src={menu}
+              alt="menu"
+              className="h-[40px] w-[40px] object-contain"
+            />
+          }
           size="sm"
         />
-        {/* LOGO Mobile view */}
-        <img src={ppsLogo} className="w-[123px] h-[30px] md:hidden ml-3" />
-
-        <span className="hidden md:flex text-sm text-black ml-3 font-semibold ">
-          Hello, {fullName}
-        </span>
       </div>
+      {/* LOGO Mobile view */}
+      <img src={ppsLogo} className="w-[123px] h-[30px]  ml-3" />
+
+
+
 
       {/* RIGHT */}
       <div ref={wrapperRef} className="relative flex items-center gap-3">
@@ -163,7 +153,7 @@ const Header = ({ isSidebarOpen, toggleSidebar, toggleMobileMenu }: HeaderProps)
         {isOpen && (
           <div
             ref={dropdownRef}
-            className="absolute right-0 top-[53px]  rounded-[16px] border border-gray-200 bg-white shadow-lg p-[10px] z-50"
+            className="absolute right-0 top-[53px]  rounded-[16px] border border-gray-200  shadow-lg p-[10px] z-50"
           >
             {dropdownItems?.map((item) => {
               const Icon = item.icon

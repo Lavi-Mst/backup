@@ -14,6 +14,8 @@ export { default as leftArrow } from './svg/leftArrow.svg'
 export { default as pencilEdit } from './svg/pencilEdit.svg'
 export { default as archive } from './svg/archive.svg'
 export { default as filter } from './svg/filter.svg'
+export { default as info } from './svg/info.svg'
+export { default as menu } from './svg/menu.svg'
 
 // SVG Components
 export { default as ArrowIcon } from './svgComponents/ArrowSvg'

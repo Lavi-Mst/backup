@@ -120,7 +120,7 @@ const SidebarStepper = ({
   steps = [],
 }: Props) => {
   return (
-    <div className="w-[261px] h-[214px] bg-white p-4 rounded-[20px]  border overflow-hidden">
+    <div className="w-[261px] h-[214px] bg-white p-4 rounded-[20px] mt-[2px]  border overflow-hidden">
       <div className="h-full overflow-y-auto no-scrollbar pr-1">
         {steps.map((step, index) => (
           <StepItem

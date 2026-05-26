@@ -72,7 +72,6 @@ const Sidebar = ({ isOpen }: SidebarProps) => {
                 size="sm"
                 isActive={isActive}
                 btnStyle="Nav"
-                classNameIconOnly="ml-[-6px]"
               />
             </div>
           )

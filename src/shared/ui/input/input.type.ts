@@ -7,6 +7,7 @@ export interface InputPropsI extends InputHTMLAttributes<HTMLInputElement> {
   touched?: boolean
   trimStart?: boolean
   trimEnd?: boolean
+  toolTip?:string
   trim?: boolean
   Required?: boolean
   inputStartIcon?: React.ReactNode

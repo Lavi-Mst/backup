@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react'
 import clsx from 'clsx'
 import type { InputPropsI } from './input.type'
-import { crossCircle, eyeClose, eyeOpen, infoCircle } from '@/assets'
+import { crossCircle, eyeClose, eyeOpen, info, infoCircle } from '@/assets'
 
 const Input: React.FC<InputPropsI> = ({
   id,
@@ -16,6 +16,7 @@ const Input: React.FC<InputPropsI> = ({
   filterType,
   inputStartIcon,
   type,
+  toolTip,
   Required,
   ...props
 }) => {
@@ -41,6 +42,21 @@ const Input: React.FC<InputPropsI> = ({
           {Required && (
             <span className="text-red-500 text-[12px] font-bold ml-1 ">*</span>
           )}
+          {toolTip && (
+            <div className="relative ml-1 group inline-block">
+              <div className="absolute bottom-3 left-1/2 z-10 mb-2  hidden -translate-x-1/2 rounded-md bg-black px-2 py-1 text-xs text-white shadow-md whitespace-nowrap group-hover:block">
+                {toolTip}
+              </div>
+
+              <img
+                src={info}
+                height={15}
+                width={15}
+                className="hover:cursor-pointer"
+                alt="info"
+              />
+            </div>
+          )}
         </div>
       )}
       <div className="relative">
@@ -62,7 +78,7 @@ const Input: React.FC<InputPropsI> = ({
             'focus:border-black focus:ring-1 focus:ring-black/20',
             inputStartIcon ? 'pl-9 pr-3' : 'px-[15px]',
             hasError &&
-              'border-red-500 bg-red-50 focus:border-red-500 focus:ring-red-200',
+            'border-red-500 bg-red-50 focus:border-red-500 focus:ring-red-200',
             hasError && !error?.toLowerCase().includes('required') && 'bg-red-100',
             className,
           )}

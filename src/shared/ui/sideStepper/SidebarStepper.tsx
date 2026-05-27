@@ -39,7 +39,7 @@ const StepItem = ({
   const canNavigate = index <= currentStep || Boolean(id)
 
   return (
-    <div className="relative flex items-start  gap-3 pb-5 last:pb-0">
+    <div className="relative flex items-start  gap-3 pb-8 " >
       {/* Connector Line */}
       {index !== totalSteps - 1 && (
         <div
@@ -120,8 +120,8 @@ const SidebarStepper = ({
   steps = [],
 }: Props) => {
   return (
-    <div className="w-[261px] h-[214px] bg-white p-4 rounded-[20px]  border overflow-hidden">
-      <div className="h-full overflow-y-auto no-scrollbar pr-1">
+    <div className="w-[261px] h-[214px] bg-white p-4 rounded-[20px] mt-[2px]  border overflow-hidden">
+      <div className="h-full overflow-y-auto no-scrollbar pr-1 px-2">
         {steps.map((step, index) => (
           <StepItem
             key={step.id}

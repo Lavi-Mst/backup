@@ -25,7 +25,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
       >
         <MobileMenu isOpen={isMobileMenuOpen} close={() => setIsMobileMenuOpen(false)} />
         <main className="pt-[76px] flex-1 flex flex-col">
-          <div className="bg-white overflow-hidden rounded-tl-[43px] px-5 flex-1">
+          <div className="bg-white overflow-hidden md:rounded-tl-[43px] px-5 flex-1">
             {children}
           </div>
           <footer className="bg-white p-1.5 text-center text-[10px] text-gray-500">

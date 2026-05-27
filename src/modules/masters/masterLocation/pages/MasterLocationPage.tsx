@@ -134,7 +134,7 @@ const MasterLocationPage = () => {
   ]
 
   return (
-    <div className="min-h-[86vh] flex flex-col">
+    <div className="min-h-[89vh]  flex flex-col">
       <PageHeader
         title="Master Location"
         breadcrumbs={[

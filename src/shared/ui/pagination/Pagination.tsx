@@ -44,7 +44,7 @@ const Pagination = ({
   }
 
   return (
-    <div className="flex gap-3 p-3 items-center w-full bg-white  justify-center xs:justify-between  border rounded-3xl mt-auto">
+    <div className="flex gap-3 p-3 items-center w-full bg-white  justify-center xs:justify-between  border rounded-3xl mt-4">
       <div className="flex items-center gap-2">
         <div className="flex items-center gap-1.5">
           <button

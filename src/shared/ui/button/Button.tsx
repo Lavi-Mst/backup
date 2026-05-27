@@ -89,7 +89,7 @@ const Button: React.FC<ButtonPropsI> = ({
             ? iconOnlyStyles[size]
             : sizeStyles[size],
         isMobileIconOnly &&
-          'max-sm:w-[44px] max-sm:h-[44px] max-sm:px-0 max-sm:justify-center max-sm:gap-0',
+          'max-md:w-[44px] max-md:h-[44px] max-md:px-0 max-md:justify-center max-md:gap-0',
 
         isDisabled ? disabledStyles : activeStyles,
         fullWidth && !iconOnly && 'w-full',
@@ -110,7 +110,7 @@ const Button: React.FC<ButtonPropsI> = ({
           <span
             className={clsx(
               'whitespace-nowrap transition-all duration-200',
-              hideTextOnMobile && 'max-sm:hidden',
+              hideTextOnMobile && 'max-md:hidden',
             )}
           >
             {buttonText}

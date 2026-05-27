@@ -26,17 +26,17 @@ const ConfirmationModal = ({
 }) => {
   return (
     <Modal
-      size="sm"
+      size="xs"
       isOpen={isOpen}
       onClose={closeModal}
       title={title}
       showCloseIcon={showCloseIcon}
       childClassName="mt-0"
+      mobileBottomSheet={true}
     >
       <p>{text}</p>
 
       <div className={`mt-4 flex justify-${align} gap-2`}>
-        <Button onClick={onConfirm} buttonText={confirmText} size="sm" />
         <Button
           onClick={() => {
             if (onCancel) {
@@ -46,6 +46,16 @@ const ConfirmationModal = ({
           }}
           buttonText={cancelText}
           size="sm"
+          fullWidth
+          btnStyle="Secondary"
+          radius="pill"
+        />
+        <Button
+          onClick={onConfirm}
+          buttonText={confirmText}
+          size="sm"
+          fullWidth
+          radius="pill"
         />
       </div>
     </Modal>

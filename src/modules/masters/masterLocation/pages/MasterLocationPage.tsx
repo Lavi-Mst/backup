@@ -1,7 +1,7 @@
 import { archive, pencilEdit } from '@/assets'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import { useTableQuery } from '@/shared/hooks/useTableQuery'
-import Box from '@/shared/ui/box/Box'
+import Box from '@/shared/ui/card/Box'
 import Button from '@/shared/ui/button/Button'
 import Loader from '@/shared/ui/loader/Loader'
 import Pagination from '@/shared/ui/pagination/Pagination'
@@ -9,8 +9,11 @@ import Table from '@/shared/ui/table/Table'
 import type { Column } from '@/shared/ui/table/table.types'
 import { useNavigate } from 'react-router-dom'
 import { useAppSelector } from '@/shared/hooks/hook'
-import InfoCard from '@/shared/ui/box/InfoCard'
+import InfoCard from '@/shared/ui/card/InfoCard'
 import { Building2, MapPin, Plus } from 'lucide-react'
+import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
+import { useOpen } from '@/shared/hooks/useOpen'
+import TooltipText from '@/shared/components/tooltip/TooltipText'
 
 interface LocationI {
   id: number
@@ -69,6 +72,13 @@ const MasterLocationPage = () => {
   const { query, setSearch, setFilters, setLimit, setPage } = useTableQuery()
   const { loading, hasFetched, locationList } =
     useAppSelector((state) => state.masterLocation) || {}
+
+  const {
+    isOpen: isConfirmationModalOpen,
+    openModal: openConfirmationModal,
+    closeModal: closeConfirmationModal,
+  } = useOpen()
+
   const columns: Column<LocationI>[] = [
     {
       header: 'Location Name',
@@ -79,11 +89,7 @@ const MasterLocationPage = () => {
     {
       header: 'Description',
       accessor: 'description',
-      render: (row) => (
-        <p className="text-sm text-black/70 max-w-[300px] truncate m-0">
-          {row.description}
-        </p>
-      ),
+      render: (row) => <TooltipText text={row.description} />,
     },
     {
       header: 'Facility Type',
@@ -97,9 +103,7 @@ const MasterLocationPage = () => {
     {
       header: 'Address',
       accessor: 'address',
-      render: (row) => (
-        <p className="text-sm text-black/70 max-w-[300px] truncate m-0">{row.address}</p>
-      ),
+      render: (row) => <TooltipText text={row.address} />,
     },
     {
       header: 'Action',
@@ -122,9 +126,7 @@ const MasterLocationPage = () => {
             size="sm"
             className="w-0 h-0"
             icon={archive}
-            onClick={() => {
-              alert('Archive clicked')
-            }}
+            onClick={openConfirmationModal}
           />
         </div>
       ),
@@ -163,7 +165,6 @@ const MasterLocationPage = () => {
       ) : (
         <>
           <Table columns={columns} data={locations} />
-          {/* <Box data={locations || []} columns={columns} /> */}
           <Box
             data={locations}
             renderCard={(item) => (
@@ -171,10 +172,10 @@ const MasterLocationPage = () => {
                 title={item.locationName}
                 description={item.description}
                 fields={[
-                  // {
-                  //   value: item.facilityType,
-                  //   icon: <Building2 size={16} />,
-                  // },
+                  {
+                    value: item.facilityType,
+                    icon: <Building2 size={16} />,
+                  },
                   {
                     value: item.address,
                     icon: <MapPin size={16} />,
@@ -187,7 +188,7 @@ const MasterLocationPage = () => {
                   },
                   {
                     icon: archive,
-                    onClick: () => alert('Archive'),
+                    onClick: openConfirmationModal,
                   },
                 ]}
               />
@@ -196,13 +197,26 @@ const MasterLocationPage = () => {
 
           <Pagination
             currentPage={query.page}
-            totalPages={locationList?.pagination?.totalPages || 1}
+            totalPages={locationList?.pagination?.totalPages || 10}
             onPageChange={setPage}
             limit={query.limit}
             onLimitChange={setLimit}
           />
         </>
       )}
+      <ConfirmationModal
+        isOpen={isConfirmationModalOpen}
+        closeModal={closeConfirmationModal}
+        onConfirm={() => {
+          alert('Archive confirmed')
+          closeConfirmationModal()
+        }}
+        text="Are you sure you want to archive this location?"
+        title="Archive Location"
+        showCloseIcon={false}
+        confirmText="Yes"
+        cancelText="No"
+      />
     </div>
   )
 }

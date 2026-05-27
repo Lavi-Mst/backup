@@ -31,8 +31,6 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
             )}
             icon={filter}
             radius="pill"
-            fullWidth={fullWidth}
-            // iconClassName={clsx('!w-3.5 !h-3.5')}
             hideTextOnMobile
           />
 
@@ -86,23 +84,23 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
         }
 
         return (
-          <Button
-            key={index}
-            buttonText={btn.label}
-            size="sm"
-            icon={btn.icon}
-            onClick={btn.onClick}
-            iconPosition={btn?.iconPosition}
-            btnStyle={btn.variant === 'Secondary' ? 'Secondary' : 'Primary'}
-            className={clsx(
-              'h-[44px] text-sm gap-1',
-              !showSearch && index === 0 && 'ml-auto',
-            )}
-            disabled={btn?.disabled}
-            fullWidth={fullWidth}
-            radius="pill"
-            hideTextOnMobile
-          />
+          <div key={index}>
+            <Button
+              buttonText={btn.label}
+              size="sm"
+              icon={btn.icon}
+              onClick={btn.onClick}
+              iconPosition={btn?.iconPosition}
+              btnStyle={btn.variant === 'Secondary' ? 'Secondary' : 'Primary'}
+              className={clsx(
+                'h-[44px] text-sm gap-1',
+                !showSearch && index === 0 && 'ml-auto',
+              )}
+              disabled={btn?.disabled}
+              radius="pill"
+              hideTextOnMobile
+            />
+          </div>
         )
       })}
     </>

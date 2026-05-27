@@ -10,10 +10,7 @@ interface SidebarProps {
   isSideBarOpen: boolean
   toggleSidebar: () => void
 }
-const Sidebar = ({
-  isSideBarOpen,
-  toggleSidebar,
-}: SidebarProps) => {
+const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
   const [hovered, setHovered] = useState<string | null>(null)
   const navigate = useNavigate()
   const location = useLocation()
@@ -22,14 +19,10 @@ const Sidebar = ({
     hasModuleAccess(item?.permissions as ModuleType),
   )
 
-
   return (
     <>
       {isSideBarOpen && (
-        <div
-          onClick={toggleSidebar}
-          className="fixed inset-0 z-40 bg-black/30"
-        />
+        <div onClick={toggleSidebar} className="fixed inset-0 z-40 bg-black/30" />
       )}
       <aside className="absolute left-0 top-0  h-screen w-[76px] bg-slate-200">
         <nav className="mt-[100px] flex flex-col items-center gap-4">
@@ -39,8 +32,7 @@ const Sidebar = ({
             const isHovered = hovered === item.key
 
             const isActive =
-              location.pathname === item.path ||
-              location.pathname.startsWith(item.path)
+              location.pathname === item.path || location.pathname.startsWith(item.path)
 
             return (
               <div
@@ -62,13 +54,7 @@ const Sidebar = ({
                   <Icon
                     width={18}
                     height={18}
-                    fill={
-                      isActive
-                        ? '#FFFFFF'
-                        : isHovered
-                          ? '#16A34A'
-                          : '#6B7280'
-                    }
+                    fill={isActive ? '#FFFFFF' : isHovered ? '#16A34A' : '#6B7280'}
                   />
                 </button>
 
@@ -86,19 +72,15 @@ const Sidebar = ({
           className={clsx(
             'absolute left-0 top-0 h-screen z-50 w-[485px] transform transition-all duration-300',
             {
-              'translate-x-0 opacity-100':
-                isSideBarOpen,
-              '-translate-x-full opacity-0':
-                !isSideBarOpen,
+              'translate-x-0 opacity-100': isSideBarOpen,
+              '-translate-x-full opacity-0': !isSideBarOpen,
             },
           )}
         >
           <div className="flex h-full w-full flex-col rounded-r-[28px] bg-white p-5 shadow-2xl">
             {/* Header */}
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-3xl ">
-                Modules
-              </h2>
+              <h2 className="text-3xl ">Modules</h2>
 
               <button onClick={toggleSidebar}>
                 <img src={backArrow} />
@@ -110,54 +92,33 @@ const Sidebar = ({
               {filteredItems?.map((item) => {
                 const Icon = item.icon
 
-
-
                 const isActive =
                   location.pathname === item.path ||
-                  location.pathname.startsWith(
-                    item.path,
-                  )
+                  location.pathname.startsWith(item.path)
 
                 return (
                   <button
                     key={item.key}
-                    onClick={() =>
-                      navigate(item.path)
-                    }
-                    onMouseEnter={() =>
-                      setHovered(item.key)
-                    }
-                    onMouseLeave={() =>
-                      setHovered(null)
-                    }
+                    onClick={() => navigate(item.path)}
+                    onMouseEnter={() => setHovered(item.key)}
+                    onMouseLeave={() => setHovered(null)}
                     className={clsx(
                       'flex h-[90px] flex-col items-start justify-center rounded-2xl px-4 transition-all duration-200',
                       {
-                        'bg-[#00A651] text-white':
-                          isActive,
-                        'bg-[#F3F3F3] hover:bg-[#EBEBEB]':
-                          !isActive,
+                        'bg-[#00A651] text-white': isActive,
+                        'bg-[#F3F3F3] hover:bg-[#EBEBEB]': !isActive,
                       },
                     )}
                   >
                     <div className="mb-2 flex h-7 w-7 items-center justify-center rounded-full bg-white">
-                      <Icon
-                        width={14}
-                        height={14}
-                        fill="#00A651"
-                      />
+                      <Icon width={14} height={14} fill="#00A651" />
                     </div>
 
                     <span
-                      className={clsx(
-                        'text-left text-[13px] font-medium',
-                        {
-                          'text-white':
-                            isActive,
-                          'text-[#222222]':
-                            !isActive,
-                        },
-                      )}
+                      className={clsx('text-left text-[13px] font-medium', {
+                        'text-white': isActive,
+                        'text-[#222222]': !isActive,
+                      })}
                     >
                       {item.label}
                     </span>

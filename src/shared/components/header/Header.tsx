@@ -18,7 +18,7 @@ interface HeaderProps {
   OpenSideBarOpen: () => void
 }
 
-const Header = ({ toggleMobileMenu,OpenSideBarOpen }: HeaderProps) => {
+const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
   const [hovered, setHovered] = useState<string | null>(null)
   const { isOpen, toggle, closeModal } = useOpen()
   const dropdownRef = useRef<HTMLDivElement | null>(null)
@@ -101,10 +101,9 @@ const Header = ({ toggleMobileMenu,OpenSideBarOpen }: HeaderProps) => {
   }
 
   return (
-    <header className="fixed top-0 w-full  h-[72px]  bg-slate-200 flex items-center justify-between px-3">
+    <header className="fixed top-0 right-0 left-0 z-40 h-[72px] bg-slate-200 flex items-center justify-between px-3">
       {/* LEFT */}
       <div className="flex items-center relative">
-
         {/* Mobile Menu Button */}
 
         <Button
@@ -116,20 +115,13 @@ const Header = ({ toggleMobileMenu,OpenSideBarOpen }: HeaderProps) => {
           }}
           className="p-0 h-[50px] w-[50px]  rounded-lg flex items-center justify-center"
           icon={
-            <img
-              src={menu}
-              alt="menu"
-              className="h-[40px] w-[40px] object-contain"
-            />
+            <img src={menu} alt="menu" className="h-[40px] w-[40px] object-contain" />
           }
           size="sm"
         />
       </div>
       {/* LOGO Mobile view */}
       <img src={ppsLogo} className="w-[123px] h-[30px]  ml-3" />
-
-
-
 
       {/* RIGHT */}
       <div ref={wrapperRef} className="relative  flex items-center gap-3">

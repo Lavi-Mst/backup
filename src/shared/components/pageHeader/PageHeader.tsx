@@ -108,13 +108,13 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
         {/* DESKTOP RIGHT SIDE */}
         <div
           className={clsx(
-            'hidden xs:flex items-center gap-2 ml-auto',
+            'hidden md:flex items-center gap-2 ml-auto',
             !showSearch && 'justify-end',
           )}
         >
           {/* Desktop Search */}
           {showSearch && (
-            <div className="hidden sm:block w-[320px] md:w-[380px] lg:w-[440px] min-w-[260px]">
+            <div className="hidden md:block w-[320px] md:w-[240px] lg:w-[380px] min-w-[260px]">
               <Input
                 value={searchValue}
                 onChange={(e) => onSearchChange?.(e.target.value)}
@@ -141,7 +141,18 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
       </div>
 
       {/* ROW 2 → FILTER + ACTIONS (MOBILE ONLY) */}
-      <div className="flex justify-end items-center gap-2 xs:hidden w-full">
+      <div className="flex items-center gap-2 md:hidden w-full">
+        {showSearch && (
+          <div className="md:hidden w-full">
+            <Input
+              value={searchValue}
+              onChange={(e) => onSearchChange?.(e.target.value)}
+              placeholder="Search"
+              className="md:hidden h-[44px] w-full !rounded-[32px] !bg-gray-100 !text-black/80 !border-gray-100 placeholder:!text-black/80"
+              inputStartIcon={<Search size={14} className="text-black/80" />}
+            />
+          </div>
+        )}
         <ActionsBtn
           actions={actions}
           showSearch={showSearch}
@@ -158,17 +169,6 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
       </div>
 
       {/* ROW 3 → SEARCH (MOBILE ONLY) */}
-      {showSearch && (
-        <div className="sm:hidden">
-          <Input
-            value={searchValue}
-            onChange={(e) => onSearchChange?.(e.target.value)}
-            placeholder="Search"
-            className="sm:hidden h-[44px] w-full !rounded-[32px] !bg-gray-100 !text-black/80 !border-gray-100 placeholder:!text-black/80"
-            inputStartIcon={<Search size={14} className="text-black/80" />}
-          />
-        </div>
-      )}
     </div>
   )
 }

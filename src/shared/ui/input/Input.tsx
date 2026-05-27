@@ -78,7 +78,7 @@ const Input: React.FC<InputPropsI> = ({
             'focus:border-black focus:ring-1 focus:ring-black/20',
             inputStartIcon ? 'pl-9 pr-3' : 'px-[15px]',
             hasError &&
-            'border-red-500 bg-red-50 focus:border-red-500 focus:ring-red-200',
+              'border-red-500 bg-red-50 focus:border-red-500 focus:ring-red-200',
             hasError && !error?.toLowerCase().includes('required') && 'bg-red-100',
             className,
           )}

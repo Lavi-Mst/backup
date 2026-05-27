@@ -13,6 +13,6 @@ export interface ButtonPropsI extends ButtonHTMLAttributes<HTMLButtonElement> {
   iconClassName?: string
   buttonText?: string
   isActive?: boolean
-  classNameIconOnly?: string
   radius?: 'default' | 'pill'
+  hideTextOnMobile?: boolean
 }

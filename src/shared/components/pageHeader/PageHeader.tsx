@@ -61,13 +61,15 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
     <div className={clsx('flex  flex-col gap-3 bg-white py-6 pb-5', className)}>
       {/* ROW 1 → TITLE */}
       <div className="flex items-center gap-2 sm:justify-between">
-        <div className="flex items-center gap-0 leading-none">
+        <div className="flex items-center gap-2 leading-none">
           {showBackButton && (
             <Button
               size="sm"
               iconOnly
               icon={leftArrow}
+              iconClassName="w-6 h-6"
               onClick={() => handleBackButton?.()}
+              className="mb-5"
             />
           )}
           <div className="flex flex-col gap-1">
@@ -84,7 +86,7 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
                       {item.href && !isLast ? (
                         <button
                           onClick={() => (window.location.href = item.href!)}
-                          className="hover:text-gray-600 transition text-red-600"
+                          className="hover:text-gray-600 transition text-black/50"
                         >
                           {item.label}
                         </button>

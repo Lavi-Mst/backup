@@ -16,6 +16,7 @@ export { default as archive } from './svg/archive.svg'
 export { default as filter } from './svg/filter.svg'
 export { default as info } from './svg/info.svg'
 export { default as menu } from './svg/menu.svg'
+export { default as backArrow } from './svg/backArrow.svg'
 
 // SVG Components
 export { default as ArrowIcon } from './svgComponents/ArrowSvg'

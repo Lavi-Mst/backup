@@ -6,9 +6,9 @@ import ButtonSpinner from './ButtonSpinner'
 const Primary =
   'bg-primary text-white flex items-center justify-center  gap-[10px] font-semibold transition-all duration-200 focus:outline-none active:scale-[0.98]'
 const Secondary =
-  'bg-white border border-primary text-primary flex items-center justify-center  gap-[10px] font-semibold transition-all duration-200 focus:outline-none active:scale-[0.98]s'
+  'bg-white border border-primary text-primary flex items-center justify-center  gap-[5px] font-semibold transition-all duration-200 focus:outline-none active:scale-[0.98]s'
 const Nav =
-  'flex items-center gap-[5px] px-[10px] py-[10px]  text-sm font-medium transition-all duration-200'
+  'flex items-center gap-[8px] px-[8px] py-[10px]  text-sm font-medium transition-all duration-200'
 const Filter =
   'bg-white text-black/80 border border-gray-300 flex items-center justify-center  gap-[5px] font-semibold'
 
@@ -37,13 +37,13 @@ const Button: React.FC<ButtonPropsI> = ({
   btnStyle = 'Primary',
   fullWidth,
   className,
-  classNameIconOnly,
   icon,
   iconPosition = 'left',
   iconOnly = false,
   iconClassName,
   isActive = false,
   radius = 'default',
+  hideTextOnMobile = false,
   ...props
 }) => {
   const isDisabled = disabled || isLoading
@@ -51,6 +51,7 @@ const Button: React.FC<ButtonPropsI> = ({
     default: 'rounded-[8px]',
     pill: 'rounded-[53px]',
   }
+  const isMobileIconOnly = hideTextOnMobile && !!icon
 
   const renderIcon = () => {
     if (!icon) return null
@@ -87,6 +88,8 @@ const Button: React.FC<ButtonPropsI> = ({
           : iconOnly
             ? iconOnlyStyles[size]
             : sizeStyles[size],
+        isMobileIconOnly &&
+          'max-sm:w-[44px] max-sm:h-[44px] max-sm:px-0 max-sm:justify-center max-sm:gap-0',
 
         isDisabled ? disabledStyles : activeStyles,
         fullWidth && !iconOnly && 'w-full',
@@ -103,16 +106,16 @@ const Button: React.FC<ButtonPropsI> = ({
         {!iconOnly && !isLoading && icon && iconPosition === 'left' && renderIcon()}
 
         {/* Text */}
-        <span
-          className={clsx(
-            'whitespace-nowrap transition-all duration-300',
-            iconOnly
-              ? `opacity-0 w-0 overflow-hidden ${classNameIconOnly || ''}`
-              : 'opacity-100 w-auto',
-          )}
-        >
-          {buttonText}
-        </span>
+        {!iconOnly && buttonText && (
+          <span
+            className={clsx(
+              'whitespace-nowrap transition-all duration-200',
+              hideTextOnMobile && 'max-sm:hidden',
+            )}
+          >
+            {buttonText}
+          </span>
+        )}
 
         {/* Icon Right */}
         {!iconOnly && !isLoading && icon && iconPosition === 'right' && renderIcon()}

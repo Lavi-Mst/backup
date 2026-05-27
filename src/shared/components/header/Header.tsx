@@ -15,9 +15,10 @@ import { useEffect, useRef, useState } from 'react'
 
 interface HeaderProps {
   toggleMobileMenu: () => void
+  OpenSideBarOpen: () => void
 }
 
-const Header = ({ toggleMobileMenu }: HeaderProps) => {
+const Header = ({ toggleMobileMenu,OpenSideBarOpen }: HeaderProps) => {
   const [hovered, setHovered] = useState<string | null>(null)
   const { isOpen, toggle, closeModal } = useOpen()
   const dropdownRef = useRef<HTMLDivElement | null>(null)
@@ -100,7 +101,7 @@ const Header = ({ toggleMobileMenu }: HeaderProps) => {
   }
 
   return (
-    <header className="fixed top-0 w-full z-50 h-[72px]  bg-slate-300 flex items-center justify-between px-3">
+    <header className="fixed top-0 w-full  h-[72px]  bg-slate-200 flex items-center justify-between px-3">
       {/* LEFT */}
       <div className="flex items-center relative">
 
@@ -111,6 +112,7 @@ const Header = ({ toggleMobileMenu }: HeaderProps) => {
           onClick={(e) => {
             e.stopPropagation()
             toggleMobileMenu()
+            OpenSideBarOpen()
           }}
           className="p-0 h-[50px] w-[50px]  rounded-lg flex items-center justify-center"
           icon={
@@ -130,7 +132,7 @@ const Header = ({ toggleMobileMenu }: HeaderProps) => {
 
 
       {/* RIGHT */}
-      <div ref={wrapperRef} className="relative flex items-center gap-3">
+      <div ref={wrapperRef} className="relative  flex items-center gap-3">
         <button onClick={toggle} className="flex items-center gap-3">
           {user?.image ? (
             <img
@@ -153,7 +155,7 @@ const Header = ({ toggleMobileMenu }: HeaderProps) => {
         {isOpen && (
           <div
             ref={dropdownRef}
-            className="absolute right-0 top-[53px]  rounded-[16px] border border-gray-200  shadow-lg p-[10px] z-50"
+            className="absolute right-0 top-[53px]  bg-white rounded-[16px] border border-gray-200  shadow-lg p-[10px] z-50"
           >
             {dropdownItems?.map((item) => {
               const Icon = item.icon

@@ -16,7 +16,6 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
   filterOptions,
   onApplyFilter,
 }) => {
-  console.log('Selcted Filters in ActionsBtn: ', selectedFilters)
   return (
     <>
       {showFilter && (
@@ -33,12 +32,13 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
             icon={filter}
             radius="pill"
             fullWidth={fullWidth}
-            iconClassName={clsx('!w-3.5 !h-3.5')}
+            // iconClassName={clsx('!w-3.5 !h-3.5')}
+            hideTextOnMobile
           />
 
           {showFilterDropdown && (
             <div
-              className="absolute right-0 mt-2 z-50"
+              className="absolute left-0 mt-2 z-50"
               onClick={(e) => e.stopPropagation()}
             >
               <FilterDropdown
@@ -101,6 +101,7 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
             disabled={btn?.disabled}
             fullWidth={fullWidth}
             radius="pill"
+            hideTextOnMobile
           />
         )
       })}

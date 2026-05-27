@@ -18,7 +18,7 @@ const GeneralOfficeInformation = ({
   const { isValid, isSubmitting } = useFormikContext<FormValues>()
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 px-14">
       {/* Header */}
       
         <h2 className="text-[24px] font-semibold text-black">

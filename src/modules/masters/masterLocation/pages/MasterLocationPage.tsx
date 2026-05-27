@@ -1,10 +1,16 @@
 import { archive, pencilEdit } from '@/assets'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import { useTableQuery } from '@/shared/hooks/useTableQuery'
+import Box from '@/shared/ui/box/Box'
 import Button from '@/shared/ui/button/Button'
+import Loader from '@/shared/ui/loader/Loader'
+import Pagination from '@/shared/ui/pagination/Pagination'
 import Table from '@/shared/ui/table/Table'
 import type { Column } from '@/shared/ui/table/table.types'
 import { useNavigate } from 'react-router-dom'
+import { useAppSelector } from '@/shared/hooks/hook'
+import InfoCard from '@/shared/ui/box/InfoCard'
+import { Building2, MapPin, Plus } from 'lucide-react'
 
 interface LocationI {
   id: number
@@ -59,6 +65,10 @@ const locations: LocationI[] = [
 ]
 
 const MasterLocationPage = () => {
+  const navigate = useNavigate()
+  const { query, setSearch, setFilters, setLimit, setPage } = useTableQuery()
+  const { loading, hasFetched, locationList } =
+    useAppSelector((state) => state.masterLocation) || {}
   const columns: Column<LocationI>[] = [
     {
       header: 'Location Name',
@@ -121,10 +131,8 @@ const MasterLocationPage = () => {
     },
   ]
 
-  const navigate = useNavigate()
-  const { query, setSearch, setFilters } = useTableQuery()
   return (
-    <div className="min-h-[90vh] flex flex-col">
+    <div className="min-h-[86vh] flex flex-col">
       <PageHeader
         title="Master Location"
         breadcrumbs={[
@@ -144,10 +152,57 @@ const MasterLocationPage = () => {
             label: 'Add Location',
             onClick: () => navigate('/master-location/add'),
             // disabled: !hasAddAccess,
+            icon: <Plus size={16} />,
           },
         ]}
       />
-      <Table columns={columns} data={locations} />
+      {loading ? (
+        <Loader />
+      ) : hasFetched && !locationList ? (
+        <p>Data not found</p>
+      ) : (
+        <>
+          <Table columns={columns} data={locations} />
+          {/* <Box data={locations || []} columns={columns} /> */}
+          <Box
+            data={locations}
+            renderCard={(item) => (
+              <InfoCard
+                title={item.locationName}
+                description={item.description}
+                fields={[
+                  // {
+                  //   value: item.facilityType,
+                  //   icon: <Building2 size={16} />,
+                  // },
+                  {
+                    value: item.address,
+                    icon: <MapPin size={16} />,
+                  },
+                ]}
+                actions={[
+                  {
+                    icon: pencilEdit,
+                    onClick: () => alert('Edit'),
+                  },
+                  {
+                    icon: archive,
+                    onClick: () => alert('Archive'),
+                  },
+                ]}
+              />
+            )}
+          />
+
+          <Pagination
+            currentPage={query.page}
+            totalPages={locationList?.pagination?.totalPages || 1}
+            onPageChange={setPage}
+            limit={query.limit}
+            onLimitChange={setLimit}
+          />
+        </>
+      )}
     </div>
   )
 }

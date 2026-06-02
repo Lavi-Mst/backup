@@ -14,17 +14,12 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
   const location = useLocation()
   const { hasModuleAccess } = usePermission()
   const filteredItems = sidebarItems.filter((item) => {
-    const parentAccess = item.permissions
-      ? hasModuleAccess(item.permissions)
-      : false
+    const parentAccess = item.permissions ? hasModuleAccess(item.permissions) : false
 
-    const childAccess = item.children?.some((child) =>
-      hasModuleAccess(child.permissions)
-    )
+    const childAccess = item.children?.some((child) => hasModuleAccess(child.permissions))
 
     return parentAccess || childAccess
   })
-
 
   return (
     <>
@@ -33,17 +28,15 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
       )}
       <aside className="hidden md:block absolute left-0 top-0  h-screen w-[76px] bg-slate-200">
         <nav className="mt-[100px] flex flex-col items-center gap-4">
-          {filteredItems?.map((item) => {
+          {filteredItems?.map((item, i) => {
             const Icon = item.icon
             const isHovered = hovered === item.key
             const isActive =
               item.children?.length > 0
-                ? item.children.some(
-                  (child) =>location.pathname.startsWith(child.path),
-                )
+                ? item.children.some((child) => location.pathname.startsWith(child.path))
                 : location.pathname === item.path ||
-                location.pathname.startsWith(item.path)
-          
+                  location.pathname.startsWith(item.path)
+
             return (
               <div
                 key={item.key}
@@ -61,7 +54,8 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                       'bg-primary': isActive,
                       'hover:bg-[#F1F5F9]': !isActive,
                     },
-                  )}>
+                  )}
+                >
                   <Icon
                     width={18}
                     height={18}
@@ -69,36 +63,38 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                   />
                 </button>
                 {isHovered &&
-                  (item.children?.length > 0 ? (
+                  (item?.children?.length > 0 ? (
                     <div className="absolute left-12 top-1/2 z-10 ">
                       <div className="w-[166px] overflow-hidden rounded-3xl border bg-[#F8F8F8]  ">
-
                         <div className="flex items-center justify-center  bg-slate-200  gap-2 border-b  p-3">
                           {item.label}
                         </div>
 
                         <div className="flex flex-col gap-1 p-2">
-                          {item.children.map((child: any, index: number) => {
-                            const isChildActive = location.pathname === child.path
+                          {item?.children
+                            .filter((child) => hasModuleAccess(child.permissions))
+                            .map((child: any, index: number) => {
+                              const isChildActive = location.pathname === child.path
 
-                            return (
-                              <button
-                                key={index}
-                                onClick={() => navigate(child.path)}
-                                className={clsx(
-                                  'w-full rounded-full p-3 text-left text-xs font-medium transition-all duration-200',
-                                  {
-                                    'border border-primary bg-white text-primary shadow-sm':
-                                      isChildActive,
+                              return (
+                                <button
+                                  key={index}
+                                  onClick={() => navigate(child.path)}
+                                  className={clsx(
+                                    'w-full rounded-full p-3 text-left text-xs font-medium transition-all duration-200',
+                                    {
+                                      'border border-primary bg-white text-primary shadow-sm':
+                                        isChildActive,
 
-                                    'text-[#111827] hover:bg-white hover:shadow-sm':
-                                      !isChildActive,
-                                  },
-                                )}>
-                                {child.label}
-                              </button>
-                            )
-                          })}
+                                      'text-[#111827] hover:bg-white hover:shadow-sm':
+                                        !isChildActive,
+                                    },
+                                  )}
+                                >
+                                  {child.label}
+                                </button>
+                              )
+                            })}
                         </div>
                       </div>
                     </div>
@@ -136,8 +132,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
             <nav className="grid grid-cols-2 gap-4 overflow-y-auto pr-1">
               {filteredItems?.map((item) => {
                 const Icon = item.icon
-                const isActive =  location.pathname.startsWith(item.path)
-          
+                const isActive = location.pathname.startsWith(item.path)
 
                 return (
                   <button

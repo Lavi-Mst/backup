@@ -14,6 +14,7 @@ const MobileMenu = ({ isOpen, close }: MobileMenuProps) => {
   const navigate = useNavigate()
   const menuRef = useRef<HTMLDivElement | null>(null)
 
+
   const filteredItems = sidebarItems?.filter((item) => item.permissions)
 
   useEffect(() => {

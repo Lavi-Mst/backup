@@ -8,23 +8,41 @@ export interface MasterLocationStateI {
 export interface FormValues {
   // step 1
   taxId: string
-  phoneNumber: string
-  extension: string
-  timeZone: string
+  phoneNo: string
+  ext: string
   startTime: string
   endTime: string
-  location: string
   description: string
+
+  // step 2 
+  facilityId: string
+  facilityNpiNumber: string
+  facilityName: string
+  facilityAddress: string
+  facilityAddressApt: string
+  facilityCountryId: string
+  facilityCity: string
+  facilityStateId: string
+  facilityZipCode: string
 }
 
 export const initialValues: FormValues = {
   // step 1
   taxId: '',
-  phoneNumber: '',
-  extension: '',
-  timeZone: '',
+  phoneNo: '',
+  ext: '',
   startTime: '',
   endTime: '',
-  location: '',
   description: '',
+
+  facilityId: "",
+  facilityNpiNumber: "",
+  facilityName: "",
+  facilityAddress: "",
+  facilityAddressApt: "",
+  facilityCountryId: "",
+  facilityCity: "",
+  facilityStateId: "",
+  facilityZipCode: "",
+
 }

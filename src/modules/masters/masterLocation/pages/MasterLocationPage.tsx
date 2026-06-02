@@ -19,7 +19,7 @@ interface LocationI {
   id: number
   locationName: string
   description: string
-  facilityType: string
+  facilityId: string
   address: string
 }
 
@@ -34,105 +34,105 @@ const locations: LocationI[] = [
     id: 1,
     locationName: 'Downtown Medical Center',
     description: 'Multi-speciality healthcare facility with emergency services.',
-    facilityType: 'Hospital',
+    facilityId: 'Hospital',
     address: '221B Baker Street, New York, USA',
   },
   {
     id: 2,
     locationName: 'Green Valley Residency',
     description: 'Premium residential apartments with modern amenities.',
-    facilityType: 'Residential',
+    facilityId: 'Residential',
     address: '45 Palm Avenue, California, USA',
   },
   {
     id: 3,
     locationName: 'Tech Park Hub',
     description: 'Corporate office space for IT and startup companies.',
-    facilityType: 'Commercial',
+    facilityId: 'Commercial',
     address: 'Sector 18, Noida, India',
   },
   {
     id: 4,
     locationName: 'Sunrise Shopping Mall',
     description: 'Large shopping complex with entertainment zone.',
-    facilityType: 'Retail',
+    facilityId: 'Retail',
     address: 'MG Road, Bengaluru, India',
   },
   {
     id: 5,
     locationName: 'Blue Ocean Resort',
     description: 'Luxury beachfront resort with spa and dining.',
-    facilityType: 'Hospitality',
+    facilityId: 'Hospitality',
     address: 'Goa Beach Road, Goa, India',
   },
   {
     id: 1,
     locationName: 'Downtown Medical Center',
     description: 'Multi-speciality healthcare facility with emergency services.',
-    facilityType: 'Hospital',
+    facilityId: 'Hospital',
     address: '221B Baker Street, New York, USA',
   },
   {
     id: 2,
     locationName: 'Green Valley Residency',
     description: 'Premium residential apartments with modern amenities.',
-    facilityType: 'Residential',
+    facilityId: 'Residential',
     address: '45 Palm Avenue, California, USA',
   },
   {
     id: 3,
     locationName: 'Tech Park Hub',
     description: 'Corporate office space for IT and startup companies.',
-    facilityType: 'Commercial',
+    facilityId: 'Commercial',
     address: 'Sector 18, Noida, India',
   },
   {
     id: 4,
     locationName: 'Sunrise Shopping Mall',
     description: 'Large shopping complex with entertainment zone.',
-    facilityType: 'Retail',
+    facilityId: 'Retail',
     address: 'MG Road, Bengaluru, India',
   },
   {
     id: 5,
     locationName: 'Blue Ocean Resort',
     description: 'Luxury beachfront resort with spa and dining.',
-    facilityType: 'Hospitality',
+    facilityId: 'Hospitality',
     address: 'Goa Beach Road, Goa, India',
   },
   {
     id: 1,
     locationName: 'Downtown Medical Center',
     description: 'Multi-speciality healthcare facility with emergency services.',
-    facilityType: 'Hospital',
+    facilityId: 'Hospital',
     address: '221B Baker Street, New York, USA',
   },
   {
     id: 2,
     locationName: 'Green Valley Residency',
     description: 'Premium residential apartments with modern amenities.',
-    facilityType: 'Residential',
+    facilityId: 'Residential',
     address: '45 Palm Avenue, California, USA',
   },
   {
     id: 3,
     locationName: 'Tech Park Hub',
     description: 'Corporate office space for IT and startup companies.',
-    facilityType: 'Commercial',
+    facilityId: 'Commercial',
     address: 'Sector 18, Noida, India',
   },
   {
     id: 4,
     locationName: 'Sunrise Shopping Mall',
     description: 'Large shopping complex with entertainment zone.',
-    facilityType: 'Retail',
+    facilityId: 'Retail',
     address: 'MG Road, Bengaluru, India',
   },
   {
     id: 5,
     locationName: 'Blue Ocean Resort',
     description: 'Luxury beachfront resort with spa and dining.',
-    facilityType: 'Hospitality',
+    facilityId: 'Hospitality',
     address: 'Goa Beach Road, Goa, India',
   },
 ]
@@ -163,10 +163,10 @@ const MasterLocationPage = () => {
     },
     {
       header: 'Facility Type',
-      accessor: 'facilityType',
+      accessor: 'facilityId',
       render: (row) => (
         <p className="text-sm text-black/70 max-w-[300px] truncate m-0">
-          {row.facilityType}
+          {row.facilityId}
         </p>
       ),
     },
@@ -243,7 +243,7 @@ const MasterLocationPage = () => {
                 description={item.description}
                 fields={[
                   {
-                    value: item.facilityType,
+                    value: item.facilityId,
                     icon: <Building2 size={16} />,
                   },
                   {

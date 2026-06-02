@@ -25,6 +25,8 @@ export interface PageHeaderPropsI {
   title: string
   breadcrumbs?: BreadcrumbItemI[]
   titleClassName?: string
+  isToolTip?:boolean
+  tooltipText?:string
 
   showSearch?: boolean
   searchValue?: string

@@ -8,16 +8,19 @@ import Input from '@/shared/ui/input/Input'
 import { leftArrow } from '@/assets'
 
 import ActionsBtn from './ActionsBtn'
+import TooltipText from '../tooltip/TooltipText'
 const PageHeader: React.FC<PageHeaderPropsI> = ({
   title,
   breadcrumbs,
   titleClassName = '',
   showSearch = false,
   searchValue = '',
+  isToolTip = false,
   onSearchChange,
   showFilter = false,
   showBackButton = false,
   handleBackButton,
+  tooltipText,
   filterOptions = [],
   onApplyFilter,
   actions = [],
@@ -73,9 +76,17 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
             />
           )}
           <div className="flex flex-col gap-1">
+            <div className='flex gap-2 '>
             <h1 className={clsx('font-medium text-black m-0', titleClassName)}>
               {title}
             </h1>
+            {
+              
+              isToolTip && (
+                <TooltipText text={tooltipText} hidden={false} className={"mb-1"}/>
+              )
+            }
+            </div>
             {!!breadcrumbs?.length && (
               <div className="flex items-center flex-wrap text-xs text-black/50 gap-1 cursor-pointer">
                 {breadcrumbs.map((item, index) => {

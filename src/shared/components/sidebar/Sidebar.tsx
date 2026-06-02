@@ -28,7 +28,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
       )}
       <aside className="hidden md:block absolute left-0 top-0  h-screen w-[76px] bg-slate-200">
         <nav className="mt-[100px] flex flex-col items-center gap-4">
-          {filteredItems?.map((item, i) => {
+          {filteredItems?.map((item) => {
             const Icon = item.icon
             const isHovered = hovered === item.key
             const isActive =
@@ -63,7 +63,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                   />
                 </button>
                 {isHovered &&
-                  (item?.children?.length > 0 ? (
+                  (item.children?.length > 0 ? (
                     <div className="absolute left-12 top-1/2 z-10 ">
                       <div className="w-[166px] overflow-hidden rounded-3xl border bg-[#F8F8F8]  ">
                         <div className="flex items-center justify-center  bg-slate-200  gap-2 border-b  p-3">

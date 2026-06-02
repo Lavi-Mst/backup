@@ -2,12 +2,13 @@ import { useState, useEffect, type ReactNode } from 'react'
 import clsx from 'clsx'
 
 import { ChevronDown, ChevronUp } from 'lucide-react'
+import type { IconPropsI } from '@/shared/types/svg.type'
 
 
 interface Step {
   id: string
   label: string
-  icons: React.ComponentType<any>
+  icons: React.ComponentType<IconPropsI>
 }
 interface Props {
   currentStep: number

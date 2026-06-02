@@ -110,6 +110,7 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
           iconOnly
           onClick={(e) => {
             e.stopPropagation()
+            // alert("dwdde")
             toggleMobileMenu()
             OpenSideBarOpen()
           }}

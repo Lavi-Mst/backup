@@ -1,12 +1,15 @@
 import { Info } from 'lucide-react'
 
 interface TooltipTextProps {
-  text: string
+  text?: string
+  hidden?:boolean
+  className?:string
 }
 
-const TooltipText = ({ text }: TooltipTextProps) => {
+const TooltipText = ({ text ,hidden=true ,className}: TooltipTextProps) => {
+
   return (
-    <div className="flex items-center gap-2 overflow-visible">
+    <div className={`flex items-center gap-2 overflow-visible  ${className}`}>
       {/* Info Icon */}
       <div className="relative group flex items-center isolate">
         <Info size={14} className="text-primary cursor-pointer shrink-0" />
@@ -38,13 +41,13 @@ const TooltipText = ({ text }: TooltipTextProps) => {
         > */}
         <div
           className="
-             invisible opacity-0
+             invisible opacity-0  z-[9999]
              group-hover:visible group-hover:opacity-100
              transition-all duration-200
-             fixed z-[9999]
+             fixed mt-20 
              bg-black text-white text-sm
              rounded-xl px-4 py-3
-             shadow-xl
+             shadow-xl2
              min-w-[260px]
              max-w-[340px] 
              whitespace-normal break-words
@@ -62,9 +65,12 @@ const TooltipText = ({ text }: TooltipTextProps) => {
           {text}
         </div>
       </div>
+      {
+        hidden && (
+          <p className="text-sm text-black/70 truncate m-0 max-w-[250px]">{text}</p>
 
-      {/* Truncated Text */}
-      <p className="text-sm text-black/70 truncate m-0 max-w-[250px]">{text}</p>
+        )
+      }
     </div>
   )
 }

@@ -5,8 +5,17 @@ export interface SidebarItem {
   label: string
   key: string
   icon: React.FC<{ width: number; height: number; fill: string; className?: string }>
-  path: string
-  permissions: ModuleType
+  path?: string
+  permissions?: ModuleType
+  children?: 
+    {
+      label: string
+      key: string
+      icon: React.FC<{ width: number; height: number; fill: string; className?: string }>
+      path: string
+      permissions: ModuleType
+    }[]
+  
 }
 
 export const sidebarItems: SidebarItem[] = [
@@ -18,10 +27,24 @@ export const sidebarItems: SidebarItem[] = [
     permissions: PERMISSIONS.DASHBOARD.module,
   },
   {
-    label: 'Master Location',
-    key: 'master-location',
+    label: 'Masters',
+    key: 'master',
     icon: DashboardIcon,
-    path: '/master-location',
-    permissions: PERMISSIONS.MASTER_LOCATION.module,
+    children: [{
+      label: 'Masters Location',
+      key: 'master',
+      icon: DashboardIcon,
+      path: '/master-location',
+      permissions: PERMISSIONS.MASTER_LOCATION.module,
+    },
+    {
+      label: 'Masters User',
+      key: 'master',
+      icon: DashboardIcon,
+      path: '/master-user',
+      permissions: PERMISSIONS.MASTER_LOCATION.module,
+    },
+  ],
   },
+  
 ]

@@ -1,9 +1,10 @@
+import type { IconPropsI } from '@/shared/types/svg.type'
 import clsx from 'clsx'
 
 interface Step {
   id: string
   label: string
-  icons: React.ComponentType<any>
+  icons: React.ComponentType<IconPropsI>
 }
 
 interface Props {
@@ -39,12 +40,12 @@ const StepItem = ({
   const canNavigate = index <= currentStep || Boolean(id)
 
   return (
-    <div className="relative flex items-start  gap-3 pb-8 " >
+    <div className="relative flex items-start  gap-3 pb-6  " >
       {/* Connector Line */}
       {index !== totalSteps - 1 && (
         <div
           className={clsx(
-            'absolute left-[14px] top-[30px] h-[calc(100%-8px)] border-l-2 border-dashed',
+            'absolute left-4 top-8 h-[calc(100%-8px)] border-l-2 border-dashed',
             {
               'border-primary/50': isCompleted,
               'border-primary': isCurrent,
@@ -64,7 +65,7 @@ const StepItem = ({
       >
         <div
           className={clsx(
-            'w-[30px] h-[30px] rounded-lg flex items-center justify-center border transition',
+            'w-8 h-8 rounded-lg flex items-center justify-center border transition',
             {
               'bg-primary border-primary': isCurrent,
               'bg-white border-primary': isCompleted,
@@ -99,7 +100,7 @@ const StepItem = ({
       <div
         onClick={() => canNavigate && onStepChange(index)}
         className={clsx(
-          'flex-1 min-w-0 pt-[4px] text-[13px] leading-[16px] break-words',
+          'flex-1 min-w-0 pt-1 text-xs leading-sm break-words',
           canNavigate ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
           {
             'text-black font-semibold': isCurrent,
@@ -120,8 +121,8 @@ const SidebarStepper = ({
   steps = [],
 }: Props) => {
   return (
-    <div className="w-[261px] h-[214px] bg-white p-4 rounded-[20px] mt-[2px]  border overflow-hidden">
-      <div className="h-full overflow-y-auto no-scrollbar pr-1 px-2">
+    <div className="w-[261px] h-full rounded-3xl  border overflow-hidden">
+      <div className="h-full overflow-y-auto no-scrollbar p-4">
         {steps.map((step, index) => (
           <StepItem
             key={step.id}

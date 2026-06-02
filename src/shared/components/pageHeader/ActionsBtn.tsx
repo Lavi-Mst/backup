@@ -24,9 +24,9 @@ const ActionsBtn: React.FC<ActionBtnI> = ({
             buttonText="Filter"
             size="sm"
             onClick={handleToggleFilter}
-            btnStyle={selectedFilters?.length ? 'Secondary' : 'Filter'}
+            btnStyle="Filter"
             className={clsx(
-              'h-[44px] text-sm gap-1',
+              'h-[44px] text-sm gap-1 text-black/80',
               selectedFilters?.length && 'border-primary',
             )}
             icon={filter}

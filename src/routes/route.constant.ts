@@ -61,4 +61,31 @@ export const ROUTES = {
       action: PERMISSIONS.MASTER_LOCATION.screens.EDIT.actions.VIEW.key,
     },
   },
+  MASTER_THERAPY: {
+    path: '/master-therapy',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_THERAPY.module,
+      screen: PERMISSIONS.MASTER_THERAPY.screens.LIST.key,
+      action: PERMISSIONS.MASTER_THERAPY.screens.LIST.actions.VIEW.key,
+    },
+  },
+  MASTER_THERAPY_ADD: {
+    path: '/master-therapy/add',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_THERAPY.module,
+      screen: PERMISSIONS.MASTER_THERAPY.screens.ADD.key,
+      action: PERMISSIONS.MASTER_THERAPY.screens.ADD.actions.VIEW.key,
+    },
+  },
+  MASTER_THERAPY_UPDATE: {
+    path: '/master-therapy/update/:id',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_THERAPY.module,
+      screen: PERMISSIONS.MASTER_THERAPY.screens.EDIT.key,
+      action: PERMISSIONS.MASTER_THERAPY.screens.EDIT.actions.VIEW.key,
+    },
+  },
 } as const

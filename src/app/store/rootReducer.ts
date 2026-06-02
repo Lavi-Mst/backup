@@ -6,6 +6,7 @@ import { storage } from './storage'
 import AuthReducer from '@modules/auth/features/auth.slice'
 import DashboardReducer from '@modules/dashboard/features/dashboard.slice'
 import MasterLocationReducer from '@modules/masters/masterLocation/features/masterLocation.slice'
+import MasterTherapyReducer from '@/modules/masters/masterTherapy/features/masterTherapy.slice'
 
 const encrypt = encryptTransform({
   secretKey: ENV.SECRET_KEY ?? 'agency-pfp-key',
@@ -26,6 +27,7 @@ const rootReducer = combineReducers({
   auth: persisted,
   dashboard: DashboardReducer,
   masterLocation: MasterLocationReducer,
+  masterTherapy: MasterTherapyReducer,
 })
 
 export default rootReducer

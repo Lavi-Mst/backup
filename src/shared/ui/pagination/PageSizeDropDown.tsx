@@ -37,7 +37,7 @@ const PageSizeDropdown = ({ limit, onChange }: PageSizeDropdownProps) => {
 
       {/* Dropdown (UPWARD) */}
       {open && (
-        <div className="absolute bottom-full mb-1 w-full bg-white border rounded-md shadow-md z-10">
+        <div className="absolute bottom-full mb-1 w-full bg-white border rounded-xl shadow-md z-10 overflow-hidden py-0">
           {options?.map((opt) => (
             <div
               key={opt}
@@ -46,7 +46,7 @@ const PageSizeDropdown = ({ limit, onChange }: PageSizeDropdownProps) => {
                 setOpen(false)
               }}
               className={`
-                px-3 py-2 text-xs cursor-pointer hover:bg-gray-100
+                px-2 py-1 text-xs cursor-pointer hover:bg-gray-100 rounded-3xl
                 ${limit === opt ? 'bg-primary/10 text-primary' : ''}
               `}
             >

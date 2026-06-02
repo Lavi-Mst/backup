@@ -30,7 +30,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         <main className="pt-[72px] flex-1 overflow-hidden">
           <div className="bg-white h-full md:rounded-tl-[43px] overflow-hidden flex flex-col">
             {/* Scroll Area */}
-            <div className="flex-1 overflow-y-auto md:px-5">
+            <div className="flex-1 overflow-y-auto px-3 md:px-5">
               <div className="min-h-full flex flex-col">
                 <div className="flex-1">{children}</div>
 

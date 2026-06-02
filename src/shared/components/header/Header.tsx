@@ -178,9 +178,8 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
                     btnStyle="Nav"
                     onClick={item.onClick}
                     fullWidth
-                    className={
-                      item.key === 'logout' ? 'text-red-500 hover:text-red-500' : ''
-                    }
+                    radius="pill"
+                    className={item.key === 'logout' ? 'hover:text-red-500 pl-3' : 'pl-3'}
                   />
                 </div>
               )

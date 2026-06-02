@@ -6,6 +6,7 @@ const envSchema = yup.object({
   VITE_SECRET: yup.string().required(),
   VITE_API_VERSION: yup.string().required(),
   VITE_AGENCY_NAME: yup.string().required(),
+  VITE_LOCATION_API_KEY: yup.string().required(),
 })
 
 const env = {
@@ -14,6 +15,7 @@ const env = {
   VITE_SECRET: import.meta.env.VITE_ENCRYPTION_SECRET_KEY,
   VITE_API_VERSION: import.meta.env.VITE_API_VERSION,
   VITE_AGENCY_NAME: import.meta.env.VITE_AGENCY_NAME,
+  VITE_LOCATION_API_KEY: import.meta.env.VITE_GOOGLE_LOCATION_API_KEY,
 }
 
 try {
@@ -45,4 +47,5 @@ export const ENV = {
   SECRET_KEY: env.VITE_SECRET,
   API_VERSION: env.VITE_API_VERSION,
   AGENCY_NAME: env.VITE_AGENCY_NAME,
+  LOCATION_KEY: env.VITE_LOCATION_API_KEY,
 }

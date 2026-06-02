@@ -44,7 +44,7 @@ const Pagination = ({
   }
 
   return (
-    <div className="flex gap-3 p-3 items-center w-full bg-white  justify-center xs:justify-between  border rounded-3xl mt-4">
+    <div className="flex gap-3 px-[10px] py-2 items-center w-full bg-white  justify-center xs:justify-between  border rounded-3xl mt-auto">
       <div className="flex items-center gap-2">
         <div className="flex items-center gap-1.5">
           <button
@@ -55,7 +55,7 @@ const Pagination = ({
             <ChevronLeft size={16} />
           </button>
 
-          <span className="text-sm font-medium border rounded-3xl px-2  xs:hidden h-[24px]">
+          <span className="text-xs font-medium border rounded-3xl px-2 py-1  xs:hidden h-[24px]">
             <span className="text-green-600">{currentPage} </span> / {totalPages}
           </span>
           <div className="hidden xs:flex items-center gap-1.5">
@@ -100,7 +100,7 @@ const Pagination = ({
         <PageSizeDropdown limit={limit} onChange={onLimitChange} />
 
         <div className="flex items-center gap-1">
-          <span className="text-sm hidden sm:inline">Go to page</span>
+          <span className="text-xs hidden sm:inline">Go to page</span>
 
           <input
             type="text"
@@ -108,7 +108,7 @@ const Pagination = ({
             pattern="[0-9]*"
             maxLength={String(totalPages).length}
             placeholder="Page"
-            className="w-[54px] h-[24px] border rounded-3xl px-2 py-1 text-sm"
+            className="w-[54px] h-[24px] border rounded-3xl px-2 py-1 text-xs"
             onChange={(e) => {
               e.target.value = e.target.value.replace(/[^0-9]/g, '')
             }}

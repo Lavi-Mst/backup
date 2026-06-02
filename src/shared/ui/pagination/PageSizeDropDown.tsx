@@ -29,7 +29,7 @@ const PageSizeDropdown = ({ limit, onChange }: PageSizeDropdownProps) => {
       {/* Trigger */}
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-2 border rounded-3xl px-1 py-1 text-sm bg-white hover:border-gray-400 w-[98px] h-[24px]"
+        className="flex items-center gap-2 border rounded-3xl pl-2 py-1 text-xs bg-white hover:border-gray-400 w-[93px] h-[24px]"
       >
         {limit} / page
         <ChevronDown size={14} />
@@ -46,7 +46,7 @@ const PageSizeDropdown = ({ limit, onChange }: PageSizeDropdownProps) => {
                 setOpen(false)
               }}
               className={`
-                px-3 py-2 text-sm cursor-pointer hover:bg-gray-100
+                px-3 py-2 text-xs cursor-pointer hover:bg-gray-100
                 ${limit === opt ? 'bg-primary/10 text-primary' : ''}
               `}
             >

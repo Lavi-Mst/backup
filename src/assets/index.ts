@@ -20,3 +20,6 @@ export { default as backArrow } from './svg/backArrow.svg'
 
 // SVG Components
 export { default as ArrowIcon } from './svgComponents/ArrowSvg'
+export { default as BillingProviderIcon } from './svgComponents/BillingProviderSvg'
+export { default as FacilityIcon } from './svgComponents/FacilitySvg'
+export { default as GeneralInfoIcon } from './svgComponents/GeneralInfoSvg'

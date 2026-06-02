@@ -65,6 +65,7 @@ const locations: LocationI[] = [
     facilityId: 'Hospitality',
     address: 'Goa Beach Road, Goa, India',
   },
+<<<<<<< HEAD
   {
     id: 1,
     locationName: 'Downtown Medical Center',
@@ -135,6 +136,8 @@ const locations: LocationI[] = [
     facilityId: 'Hospitality',
     address: 'Goa Beach Road, Goa, India',
   },
+=======
+>>>>>>> bf9cddae9702721f0eba13d6b3ec3288b45be337
 ]
 
 const MasterLocationPage = () => {

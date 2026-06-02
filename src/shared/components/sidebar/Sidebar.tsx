@@ -32,7 +32,6 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
         <div onClick={toggleSidebar} className="fixed inset-0 z-40 bg-black/30" />
       )}
       <aside className="hidden md:block absolute left-0 top-0  h-screen w-[76px] bg-slate-200">
-        {/* desktop side bar */}
         <nav className="mt-[100px] flex flex-col items-center gap-4">
           {filteredItems?.map((item) => {
             const Icon = item.icon

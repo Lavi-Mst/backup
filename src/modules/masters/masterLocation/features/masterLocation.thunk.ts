@@ -2,7 +2,9 @@ import { apiClient } from '@/shared/services/apiClient.service'
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { MASTER_LOCATION_API } from '../constants/api.constant'
 import { buildQueryParams } from '@/shared/utils/cleanPayload'
-import type { ApiResponseI } from '@/shared/types/api.type'
+import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
+import type { AxiosError } from 'axios'
+import axios from 'axios'
 
 export const getAllLocationsThunk = createAsyncThunk<any, any>(
   'getAllLocationsThunk/get',
@@ -14,8 +16,12 @@ export const getAllLocationsThunk = createAsyncThunk<any, any>(
         ${queryParams}`,
       )
       return response.data
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data)
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        const err = error as AxiosError<ApiErrorI>
+        return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
+      }
+      return rejectWithValue({ message: 'Unexpected error occurred' })
     }
   },
 )

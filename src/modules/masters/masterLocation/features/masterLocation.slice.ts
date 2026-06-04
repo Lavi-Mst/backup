@@ -25,9 +25,11 @@ const masterLocationSlice = createSlice({
       })
       .addMatcher(isAnyOf(getAllLocationsThunk.fulfilled), (state) => {
         state.loading = false
+        state.hasFetched = true
       })
       .addMatcher(isAnyOf(getAllLocationsThunk.rejected), (state, action) => {
         state.loading = false
+        state.hasFetched = true
         state.error = action.error?.message ?? 'failed.'
       })
   },

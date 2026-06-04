@@ -5,23 +5,30 @@ import { buildQueryParams } from '@/shared/utils/cleanPayload'
 import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
 import type { AxiosError } from 'axios'
 import axios from 'axios'
+import type {
+  GetLocationListPayload,
+  LocationListResponse,
+} from '../types/masterLocation.type'
 
-export const getAllLocationsThunk = createAsyncThunk<any, any>(
-  'getAllLocationsThunk/get',
-  async (payload, { rejectWithValue }) => {
-    try {
-      const queryParams = buildQueryParams(payload)
-      const response = await apiClient.get<ApiResponseI<any>, any>(
-        `${MASTER_LOCATION_API.GET_ALL_LOCATIONS}?
+export const getAllLocationsThunk = createAsyncThunk<
+  ApiResponseI<LocationListResponse>,
+  GetLocationListPayload
+>('getAllLocationsThunk/get', async (payload, { rejectWithValue }) => {
+  try {
+    const queryParams = buildQueryParams(payload)
+    const response = await apiClient.get<
+      ApiResponseI<LocationListResponse>,
+      GetLocationListPayload
+    >(
+      `${MASTER_LOCATION_API.GET_ALL_LOCATIONS}?
         ${queryParams}`,
-      )
-      return response.data
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        const err = error as AxiosError<ApiErrorI>
-        return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
-      }
-      return rejectWithValue({ message: 'Unexpected error occurred' })
+    )
+    return response.data
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      const err = error as AxiosError<ApiErrorI>
+      return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
     }
-  },
-)
+    return rejectWithValue({ message: 'Unexpected error occurred' })
+  }
+})

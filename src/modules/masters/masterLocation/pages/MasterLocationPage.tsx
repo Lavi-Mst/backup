@@ -17,57 +17,12 @@ import TooltipText from '@/shared/components/tooltip/TooltipText'
 import { useEffect } from 'react'
 import { getAllLocationsThunk } from '../features/masterLocation.thunk'
 import { useDebounce } from '@/shared/hooks/useDebounce'
-
-interface LocationI {
-  id: number
-  locationName: string
-  description: string
-  facilityId: string
-  address: string
-}
+import type { LocationListI } from '../types/masterLocation.type'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
   { label: 'Inactive', value: 'inactive', group: 'status' },
   { label: 'Archive', value: 'archive' },
-]
-
-const locations: LocationI[] = [
-  {
-    id: 1,
-    locationName: 'Downtown Medical Center',
-    description: 'Multi-speciality healthcare facility with emergency services.',
-    facilityId: 'Hospital',
-    address: '221B Baker Street, New York, USA',
-  },
-  {
-    id: 2,
-    locationName: 'Green Valley Residency',
-    description: 'Premium residential apartments with modern amenities.',
-    facilityId: 'Residential',
-    address: '45 Palm Avenue, California, USA',
-  },
-  {
-    id: 3,
-    locationName: 'Tech Park Hub',
-    description: 'Corporate office space for IT and startup companies.',
-    facilityId: 'Commercial',
-    address: 'Sector 18, Noida, India',
-  },
-  {
-    id: 4,
-    locationName: 'Sunrise Shopping Mall',
-    description: 'Large shopping complex with entertainment zone.',
-    facilityId: 'Retail',
-    address: 'MG Road, Bengaluru, India',
-  },
-  {
-    id: 5,
-    locationName: 'Blue Ocean Resort',
-    description: 'Luxury beachfront resort with spa and dining.',
-    facilityId: 'Hospitality',
-    address: 'Goa Beach Road, Goa, India',
-  },
 ]
 
 const MasterLocationPage = () => {
@@ -101,12 +56,12 @@ const MasterLocationPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, query.page, query.filters, query.limit])
 
-  const columns: Column<LocationI>[] = [
+  const columns: Column<LocationListI>[] = [
     {
       header: 'Location Name',
-      accessor: 'locationName',
+      accessor: 'name',
       sortable: true,
-      render: (row) => <p className="text-black m-0">{row.locationName}</p>,
+      render: (row) => <p className="text-black m-0">{row.name}</p>,
     },
     {
       header: 'Description',
@@ -124,8 +79,8 @@ const MasterLocationPage = () => {
     },
     {
       header: 'Address',
-      accessor: 'address',
-      render: (row) => <TooltipText text={row.address} />,
+      accessor: 'facilityAddress',
+      render: (row) => <TooltipText text={row.facilityAddress} />,
     },
     {
       header: 'Action',
@@ -186,20 +141,20 @@ const MasterLocationPage = () => {
         <p>Data not found</p>
       ) : (
         <>
-          <Table columns={columns} data={locations} />
+          <Table columns={columns} data={locationList?.data || []} />
           <Box
-            data={locations}
+            data={locationList?.data || []}
             renderCard={(item) => (
               <InfoCard
-                title={item.locationName}
-                description={item.description}
+                title={item?.name}
+                description={item?.description}
                 fields={[
                   {
-                    value: item.facilityId,
+                    value: item?.facilityId,
                     icon: <Building2 size={16} />,
                   },
                   {
-                    value: item.address,
+                    value: item?.facilityAddress,
                     icon: <MapPin size={16} />,
                   },
                 ]}
@@ -219,7 +174,7 @@ const MasterLocationPage = () => {
 
           <Pagination
             currentPage={query.page}
-            totalPages={locationList?.pagination?.totalPages || 10}
+            totalPages={locationList?.pagination?.totalPages || 1}
             onPageChange={setPage}
             limit={query.limit}
             onLimitChange={setLimit}

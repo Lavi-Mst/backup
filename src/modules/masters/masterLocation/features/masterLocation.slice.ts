@@ -16,7 +16,7 @@ const masterLocationSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(getAllLocationsThunk.fulfilled, (state, action) => {
-        state.locationList = action.payload
+        state.locationList = action.payload?.data
       })
 
       .addMatcher(isAnyOf(getAllLocationsThunk.pending), (state) => {

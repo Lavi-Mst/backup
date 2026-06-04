@@ -12,7 +12,7 @@ export const getAllLocationsThunk = createAsyncThunk<any, any>(
     try {
       const queryParams = buildQueryParams(payload)
       const response = await apiClient.get<ApiResponseI<any>, any>(
-        `${MASTER_LOCATION_API.GET_ALL_LOCATIONS},
+        `${MASTER_LOCATION_API.GET_ALL_LOCATIONS}?
         ${queryParams}`,
       )
       return response.data

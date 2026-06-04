@@ -8,12 +8,15 @@ import Pagination from '@/shared/ui/pagination/Pagination'
 import Table from '@/shared/ui/table/Table'
 import type { Column } from '@/shared/ui/table/table.types'
 import { useNavigate } from 'react-router-dom'
-import { useAppSelector } from '@/shared/hooks/hook'
+import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import InfoCard from '@/shared/ui/card/InfoCard'
 import { Building2, MapPin, Plus } from 'lucide-react'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
 import { useOpen } from '@/shared/hooks/useOpen'
 import TooltipText from '@/shared/components/tooltip/TooltipText'
+import { useEffect } from 'react'
+import { getAllLocationsThunk } from '../features/masterLocation.thunk'
+import { useDebounce } from '@/shared/hooks/useDebounce'
 
 interface LocationI {
   id: number
@@ -69,7 +72,9 @@ const locations: LocationI[] = [
 
 const MasterLocationPage = () => {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
   const { query, setSearch, setFilters, setLimit, setPage } = useTableQuery()
+  const debouncedSearch = useDebounce(query.search, 500)
   const { loading, hasFetched, locationList } =
     useAppSelector((state) => state.masterLocation) || {}
 
@@ -78,6 +83,23 @@ const MasterLocationPage = () => {
     openModal: openConfirmationModal,
     closeModal: closeConfirmationModal,
   } = useOpen()
+
+  useEffect(() => {
+    const isActive = query.filters?.includes('active')
+      ? true
+      : query.filters?.includes('inactive')
+        ? false
+        : undefined
+    dispatch(
+      getAllLocationsThunk({
+        page: query.page,
+        limit: query.limit,
+        search: debouncedSearch,
+        ...(isActive !== undefined && { isActive }),
+      }),
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch, query.page, query.filters, query.limit])
 
   const columns: Column<LocationI>[] = [
     {

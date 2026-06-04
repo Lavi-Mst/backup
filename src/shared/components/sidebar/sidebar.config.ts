@@ -1,19 +1,19 @@
 import DashboardIcon from '@/assets/svgComponents/DashboardSvg'
 import { PERMISSIONS, type ModuleType } from '@/shared/constants/permissions'
 
-export interface SidebarItem {
+interface BaseSidebarItem {
   label: string
   key: string
   icon: React.FC<{ width: number; height: number; fill: string; className?: string }>
+}
+interface SidebarChildItem extends BaseSidebarItem {
+  path: string
+  permissions: ModuleType
+}
+export interface SidebarItem extends BaseSidebarItem {
   path?: string
   permissions?: ModuleType
-  children?: {
-    label: string
-    key: string
-    icon: React.FC<{ width: number; height: number; fill: string; className?: string }>
-    path: string
-    permissions: ModuleType
-  }[]
+  children?: SidebarChildItem[]
 }
 
 export const sidebarItems: SidebarItem[] = [

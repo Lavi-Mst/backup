@@ -1,5 +1,6 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice, isAnyOf } from '@reduxjs/toolkit'
 import type { MasterLocationStateI } from '../types/masterLocation.type'
+import { getAllLocationsThunk } from './masterLocation.thunk'
 
 const initialState: MasterLocationStateI = {
   locationList: null,
@@ -12,24 +13,24 @@ const masterLocationSlice = createSlice({
   name: 'masterLocation',
   initialState,
   reducers: {},
-  // extraReducers: (builder) => {
-  //   builder
-  //     .addCase(masterLocationThunk.fulfilled, (state, action) => {
-  //       state.data = action.payload
-  //     })
+  extraReducers: (builder) => {
+    builder
+      .addCase(getAllLocationsThunk.fulfilled, (state, action) => {
+        state.locationList = action.payload
+      })
 
-  //     .addMatcher(isAnyOf(masterLocationThunk.pending), (state) => {
-  //       state.loading = true
-  //       state.error = null
-  //     })
-  //     .addMatcher(isAnyOf(masterLocationThunk.fulfilled), (state) => {
-  //       state.loading = false
-  //     })
-  //     .addMatcher(isAnyOf(masterLocationThunk.rejected), (state, action) => {
-  //       state.loading = false
-  //       state.error = action.error?.message ?? 'failed.'
-  //     })
-  // },
+      .addMatcher(isAnyOf(getAllLocationsThunk.pending), (state) => {
+        state.loading = true
+        state.error = null
+      })
+      .addMatcher(isAnyOf(getAllLocationsThunk.fulfilled), (state) => {
+        state.loading = false
+      })
+      .addMatcher(isAnyOf(getAllLocationsThunk.rejected), (state, action) => {
+        state.loading = false
+        state.error = action.error?.message ?? 'failed.'
+      })
+  },
 })
 
 export default masterLocationSlice.reducer

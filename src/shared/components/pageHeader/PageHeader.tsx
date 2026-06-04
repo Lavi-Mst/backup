@@ -43,11 +43,8 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node
-
       const clickedInsideDesktop = desktopFilterRef.current?.contains(target) ?? false
-
       const clickedInsideMobile = mobileFilterRef.current?.contains(target) ?? false
-
       if (!clickedInsideDesktop && !clickedInsideMobile) {
         closeFilterDropdown()
       }
@@ -76,16 +73,13 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
             />
           )}
           <div className="flex flex-col gap-1">
-            <div className='flex gap-2 '>
-            <h1 className={clsx('font-medium text-black m-0', titleClassName)}>
-              {title}
-            </h1>
-            {
-              
-              isToolTip && (
-                <TooltipText text={tooltipText} hidden={false} className={"mb-1"}/>
-              )
-            }
+            <div className="flex gap-2 ">
+              <h1 className={clsx('font-medium text-black m-0', titleClassName)}>
+                {title}
+              </h1>
+              {isToolTip && (
+                <TooltipText text={tooltipText} hidden={false} className={'mb-1'} />
+              )}
             </div>
             {!!breadcrumbs?.length && (
               <div className="flex items-center flex-wrap text-xs text-black/50 gap-1 cursor-pointer">

@@ -176,7 +176,7 @@ const MasterLocationPage = () => {
       />
       {loading ? (
         <Loader />
-      ) : hasFetched && !locationList ? (
+      ) : hasFetched && !locationList?.data?.length ? (
         <p>Data not found</p>
       ) : (
         <>

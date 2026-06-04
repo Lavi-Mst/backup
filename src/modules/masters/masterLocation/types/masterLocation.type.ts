@@ -18,6 +18,7 @@ export interface LocationListI {
   description: string
   facilityId: string
   facilityAddress: string
+  isArchived: boolean
 }
 
 export interface FormValues {

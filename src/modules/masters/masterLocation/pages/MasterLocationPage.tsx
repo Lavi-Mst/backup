@@ -14,15 +14,19 @@ import { Building2, MapPin, Plus } from 'lucide-react'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
 import { useOpen } from '@/shared/hooks/useOpen'
 import TooltipText from '@/shared/components/tooltip/TooltipText'
-import { useEffect } from 'react'
-import { getAllLocationsThunk } from '../features/masterLocation.thunk'
+import { useEffect, useState } from 'react'
+import {
+  archiveUnarchiveLocationThunk,
+  getAllLocationsThunk,
+} from '../features/masterLocation.thunk'
 import { useDebounce } from '@/shared/hooks/useDebounce'
 import type { LocationListI } from '../types/masterLocation.type'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
   { label: 'Inactive', value: 'inactive', group: 'status' },
-  { label: 'Archive', value: 'archive' },
+  { label: 'Archive', value: 'archive', group: 'archive' },
+  { label: 'UnArchive', value: 'unarchive', group: 'archive' },
 ]
 
 const MasterLocationPage = () => {
@@ -32,6 +36,10 @@ const MasterLocationPage = () => {
   const debouncedSearch = useDebounce(query.search, 500)
   const { loading, hasFetched, locationList } =
     useAppSelector((state) => state.masterLocation) || {}
+  const [archiveData, setArchiveData] = useState<{
+    id: string
+    isArchived: boolean
+  } | null>(null)
 
   const {
     isOpen: isConfirmationModalOpen,
@@ -39,20 +47,32 @@ const MasterLocationPage = () => {
     closeModal: closeConfirmationModal,
   } = useOpen()
 
-  useEffect(() => {
+  const getLocations = async () => {
     const isActive = query.filters?.includes('active')
       ? true
       : query.filters?.includes('inactive')
         ? false
         : undefined
+
+    const isArchived = query.filters?.includes('archive')
+      ? true
+      : query.filters?.includes('unarchive')
+        ? false
+        : undefined
+
     dispatch(
       getAllLocationsThunk({
         page: query.page,
         limit: query.limit,
         search: debouncedSearch,
         ...(isActive !== undefined && { isActive }),
+        ...(isArchived !== undefined && { isArchived }),
       }),
     )
+  }
+
+  useEffect(() => {
+    getLocations()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, query.page, query.filters, query.limit])
 
@@ -87,7 +107,7 @@ const MasterLocationPage = () => {
       accessor: 'id',
       className: 'text-right',
       headerClassName: 'text-right',
-      render: () => (
+      render: (row) => (
         <div className="flex justify-end gap-0">
           <Button
             iconOnly
@@ -103,12 +123,31 @@ const MasterLocationPage = () => {
             size="sm"
             className="w-0 h-0"
             icon={archive}
-            onClick={openConfirmationModal}
+            onClick={() => {
+              handleOpenArchiveModal(row.id, row?.isArchived)
+            }}
           />
         </div>
       ),
     },
   ]
+
+  const handleOpenArchiveModal = (id: string, isArchived: boolean) => {
+    setArchiveData({ id, isArchived })
+    openConfirmationModal()
+  }
+
+  const handleArchiveToggle = async (id: string) => {
+    const res = await dispatch(
+      archiveUnarchiveLocationThunk({ id, isArchived: !archiveData?.isArchived }),
+    ).unwrap()
+
+    if (res?.statusCode === 200) {
+      closeConfirmationModal()
+      setArchiveData(null)
+      getLocations()
+    }
+  }
 
   return (
     <div className="min-h-[87vh]  flex flex-col">
@@ -165,7 +204,7 @@ const MasterLocationPage = () => {
                   },
                   {
                     icon: archive,
-                    onClick: openConfirmationModal,
+                    onClick: () => handleOpenArchiveModal(item.id, item.isArchived),
                   },
                 ]}
               />
@@ -183,13 +222,17 @@ const MasterLocationPage = () => {
       )}
       <ConfirmationModal
         isOpen={isConfirmationModalOpen}
-        closeModal={closeConfirmationModal}
-        onConfirm={() => {
-          alert('Archive confirmed')
+        closeModal={() => {
+          setArchiveData(null)
           closeConfirmationModal()
         }}
-        text="Are you sure you want to archive this location?"
-        title="Archive Location"
+        onConfirm={() => {
+          if (archiveData) {
+            handleArchiveToggle(archiveData.id)
+          }
+        }}
+        text={`Are you sure you want to ${archiveData?.isArchived ? 'unarchive' : 'archive'} this location?`}
+        title={` ${archiveData?.isArchived ? 'Unarchive' : 'Archive'} Location`}
         showCloseIcon={false}
         confirmText="Yes"
         cancelText="No"

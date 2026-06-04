@@ -46,25 +46,28 @@ const InfoCard: React.FC<InfoCardPropsI> = ({
         {/* Fields */}
         {!!fields.length && (
           <div className="mt-3 flex flex-col gap-2">
-            {fields?.map((field, index) => (
-              <div
-                key={index}
-                className={clsx(
-                  'flex items-start gap-2 text-xs text-black/60',
-                  field.className,
-                )}
-              >
-                {field.icon && <span className="mt-[2px] shrink-0">{field.icon}</span>}
-
-                <div className="min-w-0">
-                  {field.label && (
-                    <span className="font-medium mr-1">{field.label}:</span>
+            {fields?.map((field, index) => {
+              const showIcon = field.icon && (field.label ? true : !!field.value)
+              return (
+                <div
+                  key={index}
+                  className={clsx(
+                    'flex items-start gap-2 text-xs text-black/60',
+                    field.className,
                   )}
+                >
+                  {showIcon && <span className="mt-[2px] shrink-0">{field.icon}</span>}
 
-                  <span className="break-words">{field.value}</span>
+                  <div className="min-w-0">
+                    {field.label && (
+                      <span className="font-medium mr-1">{field.label}:</span>
+                    )}
+
+                    <span className="break-words">{field.value}</span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         )}
 

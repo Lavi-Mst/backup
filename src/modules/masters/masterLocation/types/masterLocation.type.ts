@@ -1,8 +1,23 @@
+import type { PaginationI } from '@/shared/types/api.type'
+
 export interface MasterLocationStateI {
-  locationList: any
+  locationList: LocationListResponse | null
   loading: boolean
   hasFetched: boolean
   error: string | null
+}
+
+export interface LocationListResponse {
+  pagination: PaginationI
+  data: LocationListI[]
+}
+
+export interface LocationListI {
+  id: string
+  name: string
+  description: string
+  facilityId: string
+  facilityAddress: string
 }
 
 export interface FormValues {
@@ -14,7 +29,7 @@ export interface FormValues {
   endTime: string
   description: string
 
-  // step 2 
+  // step 2
   facilityId: string
   facilityNpiNumber: string
   facilityName: string
@@ -35,14 +50,20 @@ export const initialValues: FormValues = {
   endTime: '',
   description: '',
 
-  facilityId: "",
-  facilityNpiNumber: "",
-  facilityName: "",
-  facilityAddress: "",
-  facilityAddressApt: "",
-  facilityCountryId: "",
-  facilityCity: "",
-  facilityStateId: "",
-  facilityZipCode: "",
+  facilityId: '',
+  facilityNpiNumber: '',
+  facilityName: '',
+  facilityAddress: '',
+  facilityAddressApt: '',
+  facilityCountryId: '',
+  facilityCity: '',
+  facilityStateId: '',
+  facilityZipCode: '',
+}
 
+export type GetLocationListPayload = {
+  page: number
+  limit: number
+  search?: string
+  isActive?: boolean
 }

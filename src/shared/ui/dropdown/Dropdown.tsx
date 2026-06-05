@@ -18,6 +18,7 @@ const Dropdown = <T extends Record<string, unknown>>(props: DropdownProps<T>) =>
     searchValue,
     onSearch,
     disabled,
+    Required,
     className,
     labelKey = 'label' as Extract<keyof T, string>,
     valueKey = 'value' as Extract<keyof T, string>,
@@ -123,7 +124,14 @@ const Dropdown = <T extends Record<string, unknown>>(props: DropdownProps<T>) =>
 
   return (
     <div ref={containerRef} className="w-full  flex flex-col gap-1 relative">
-      {label && <label className="text-sm font-medium">{label}</label>}
+      <div className='flex gap-1'>
+        {label && <label className="text-sm font-medium">{label}</label>}
+         {Required && (
+            <span className="text-red-500 text-sm font-bold  mt-[1px] ">*</span>
+          )}
+
+      </div>
+      
 
       <div
         onClick={() => !disabled && toggle()}
@@ -145,7 +153,7 @@ const Dropdown = <T extends Record<string, unknown>>(props: DropdownProps<T>) =>
               value={currentSearch}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search..."
-              className="w-full px-3 py-2 border-b outline-none text-sm"
+              className="w-full px-3  py-2 border-b outline-none text-sm"
             />
           )}
 

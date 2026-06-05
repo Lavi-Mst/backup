@@ -4,7 +4,7 @@ import GeneralOfficeInformation from './addLocation/components/GeneralOfficeInfo
 import useMediaQuery from '@/shared/hooks/useMediaQuery'
 import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
 import { steps } from '../constants/steps.constant'
-import {  useState } from 'react'
+import { useEffect, useState } from 'react'
 import { decryptId } from '@/shared/utils/crypto'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch } from '@/shared/hooks/hook'
@@ -14,6 +14,10 @@ import { stepFields, stepSchemas } from '../validation/LocationSchema'
 import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
 import { cleanPayload } from '@/shared/utils/cleanPayload'
 import FacilityServiceLocationInformation from './addLocation/components/FacilityServiceLocationInformation'
+import useAddressSearch from '@/shared/hooks/useAddressSearch'
+import BillingProviderInformation from './addLocation/components/BillingProviderInformation'
+import { locationCreateUpdateThunk, locationGetById } from '../features/masterLocation.thunk'
+import { mapApiToForm } from './addLocation/utils/mapApiToForm'
 
 type StepApi = (
   values: Partial<FormValues>,
@@ -23,6 +27,7 @@ const AddUpdateLocation = () => {
   const { id } = useParams<{ id?: string }>()
   const [step, setStep] = useState(0)
   const navigate = useNavigate()
+
   const dispatch = useAppDispatch()
   const DEFAULT_ID = '00000000-0000-0000-0000-000000000000'
   const locationParamsId = id ? decryptId(id) : undefined
@@ -30,18 +35,19 @@ const AddUpdateLocation = () => {
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
 
-  // // fetching data
-  // useEffect(() => {
-  //   const fetchLocation = async () => {
-  //     if (!locationParamsId) return
-  //     // const res = await dispatch(agencyGetById({ id: locationParamsId })).unwrap()
-  //     const mapped = mapApiToForm(res.data)
-  //     setFormInitialValues(mapped)
-  //     setlocationId(res.data.id)
-  //   }
-  //   fetchLocation()
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [])
+  // fetching data
+  useEffect(() => {
+    const fetchLocation = async () => {
+      if (!locationParamsId) return
+      const res = await dispatch(locationGetById({ id: locationParamsId })).unwrap()
+      const mapped = mapApiToForm(res.data)
+      setFormInitialValues(mapped)
+      setlocationId(res.data.id)
+    }
+    fetchLocation()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
 
 
   const stepApis: StepApi[] = [
@@ -54,15 +60,74 @@ const AddUpdateLocation = () => {
         description: values.description,
         endTime: values.endTime,
         ext: values.ext,
+        name: values.name,
         phoneNo: values.phoneNo,
         startTime: values.startTime,
+        
       })
-      console.log(payload)
-      console.log(formik)
+      await updateLocationAndForm(payload, formik, 1)
+    },
+    async (values, formik) => {
     
-      // await updateLocationAndForm(payload, formik, 1)
-    },]
+      const payload = cleanPayload({
+        id: locationId,
+        facilityId: values.facilityId,
+        facilityNpiNumber: values.facilityNpiNumber,
+        facilityName: values.facilityName,
+        facilityAddress: values.facilityAddress,
+        facilityAddressApt: values.facilityAddressApt,
+        facilityCountryId: values.facilityCountryId,
+        facilityCity: values.facilityCity,
+        facilityStateId: values.facilityStateId,
+        facilityZipCode: values.facilityZipCode,
+      })
+      await updateLocationAndForm(payload, formik, 3)
+    },
+    async (values, formik) => {
+      
+      const payload = cleanPayload({
+        id: locationId,
+        taxonomyCodeId: values.taxonomyCodeId,
+        billingProviderTaxonomyCode: values.billingProviderTaxonomyCode || null,
+        billingNpiNumber: values.billingNpiNumber,
+        billingAddress: values.billingAddress,
+        billingAddressApt: values.billingAddressApt,
+        billingCountryId: values.billingCountryId,
+        billingCity: values.billingCity,
+        billingStateId: values.billingStateId,
+        billingZipCode: values.billingZipCode,
+      })
+      await updateLocationAndForm(payload, formik, 3)
+    },
+  ]
+   const handleBack = () => {
+    navigate('/master-location')
+  }
+  
+  const updateLocationAndForm = async (
+    payload: Partial<FormValues> & { id: string },
+    formik: FormikProps<FormValues>,
+    nextStep?: number,
+  ) => {
+    const res = await dispatch(locationCreateUpdateThunk(payload)).unwrap()
+    if (res?.statusCode === 200) {
+      const agency = res?.data?.agency
+      setlocationId(res?.data?.id)
+      setFormInitialValues((prev) => ({
+        ...prev,
+        ...mapApiToForm(agency, formik.values),
+      }))
 
+
+      if (nextStep !== undefined) {
+        if (nextStep === 3) {
+          handleBack()
+        } else {
+          setStep(nextStep)
+        }
+      }
+    }
+  }
   const handlePrev = () => {
     if (step > 0) {
       setStep((prev) => prev - 1)
@@ -76,11 +141,13 @@ const AddUpdateLocation = () => {
       onSubmit={() => { }}
     >
       {(formik) => {
-  
-
+        console.log(formik.values)
+        console.log(formik.errors)
+        const { showList, fetchAddressList, setFlag, setShowList } = useAddressSearch({ searchValue: formik.values.facilityAddress, delay: 1000 })
         const handleNext = async () => {
           const errors = await formik.validateForm()
           const currentFields = stepFields[step]
+          
           const hasErrors = currentFields.some(
             (field) => !!errors[field as keyof FormValues],
           )
@@ -105,10 +172,15 @@ const AddUpdateLocation = () => {
         const renderStep = () => {
           switch (step) {
             case 0:
-              return <FacilityServiceLocationInformation onNext={handleNext} onPrev={handlePrev} />
-              case 1:
-              return <GeneralOfficeInformation onNext={handleNext}  />
-          }
+              return <GeneralOfficeInformation onNext={handleNext} />
+            case 1:
+              return <FacilityServiceLocationInformation onNext={handleNext} onPrev={handlePrev} setShowList={setShowList} setFlag={setFlag} fetchAddressList={fetchAddressList} showList={showList} />
+            case 2:
+              return <BillingProviderInformation onNext={handleNext} onPrev={handlePrev} setShowList={setShowList} setFlag={setFlag} fetchAddressList={fetchAddressList} showList={showList} />
+          
+            default:
+              return null
+            }
         }
 
         return (
@@ -134,7 +206,6 @@ const AddUpdateLocation = () => {
                 />
               )}
 
-
               <div className="flex-1 overflow-y-auto">
                 {isMobile ? (
                   <MobileStepper
@@ -146,7 +217,7 @@ const AddUpdateLocation = () => {
                     {renderStep()}
                   </MobileStepper>
                 ) : (
-                  <div className=" h-[70vh] w-full overflow-y-auto">
+                  <div className=" h-[75vh] w-full overflow-y-auto">
                     {renderStep()}
                   </div>
                 )}

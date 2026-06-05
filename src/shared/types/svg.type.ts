@@ -3,4 +3,5 @@ export interface IconPropsI {
   height?: number
   fill?: string
   className?: string
+  stroke?: string
 }

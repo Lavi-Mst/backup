@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import { useOpen } from '@/shared/hooks/useOpen'
 import Button from '@/shared/ui/button/Button'
@@ -27,6 +27,7 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
   className,
   selectedFilters,
 }) => {
+  const [isSearchFocused, setIsSearchFocused] = useState(false)
   const desktopFilterRef = useRef<HTMLDivElement | null>(null)
   const mobileFilterRef = useRef<HTMLDivElement | null>(null)
 
@@ -118,11 +119,30 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
           )}
         >
           {/* Desktop Search */}
-          {showSearch && (
+          {/* {showSearch && (
             <div className="hidden md:block w-[320px] md:w-[240px] lg:w-[380px] min-w-[260px]">
               <Input
                 value={searchValue}
                 onChange={(e) => onSearchChange?.(e.target.value)}
+                placeholder="Search"
+                className="h-[44px] w-full !rounded-[32px] !bg-gray-100 !text-black/80 !border-gray-100 placeholder:!text-black/80"
+                inputStartIcon={<Search size={14} className="text-black/80" />}
+              />
+            </div>
+          )} */}
+
+          {showSearch && (
+            <div
+              className={clsx(
+                'hidden md:block transition-all duration-300 ease-in-out',
+                isSearchFocused ? 'w-[280px] lg:w-[380px]' : 'w-[200px] lg:w-[200px]',
+              )}
+            >
+              <Input
+                value={searchValue}
+                onChange={(e) => onSearchChange?.(e.target.value)}
+                onFocus={() => setIsSearchFocused(true)}
+                onBlur={() => setIsSearchFocused(false)}
                 placeholder="Search"
                 className="h-[44px] w-full !rounded-[32px] !bg-gray-100 !text-black/80 !border-gray-100 placeholder:!text-black/80"
                 inputStartIcon={<Search size={14} className="text-black/80" />}

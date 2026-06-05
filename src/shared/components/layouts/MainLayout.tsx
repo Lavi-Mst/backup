@@ -8,7 +8,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isSideBarOpen, setSideBarOpen] = useState(false)
   return (
-    <div className="bg-slate-200 h-screen overflow-hidden">
+    <div className="bg-[#F7F7F7] h-screen overflow-hidden">
       <Sidebar
         isSideBarOpen={isSideBarOpen}
         toggleSidebar={() => setSideBarOpen((prev) => !prev)}

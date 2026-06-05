@@ -6,107 +6,126 @@ const convertToMinutes = (time: string) => {
 };
 export const stepSchemas = [
   Yup.object({
-  description: Yup.string()
-    .trim()
-    .max(LENGTH_CONSTANT.LIMIT.DESCRIPTION, "Description is invalid"),
+    description: Yup.string()
+      .trim()
+      .max(LENGTH_CONSTANT.LIMIT.DESCRIPTION, ""),
 
 
-  ext: Yup.string()
-    .matches(/^\d*$/, "Extension is invalid"),
+    ext: Yup.string()
+      .matches(/^\d*$/, "Extension is invalid")
+      .max(LENGTH_CONSTANT.LIMIT.EXT, ""),
 
-  phoneNo: Yup.string()
-    .required("Phone number is required")
-    .matches(/^[0-9]{10,15}$/, "Phone number is invalid"),
+    name: Yup.string().required("Please enter location name"),
 
-  startTime: Yup.string()
-    .required("Start time is required"),
+    phoneNo: Yup.string()
+      .required("Please enter phone numbed")
+      .matches(/^[0-9]{10,15}$/, "Phone number is invalid"),
 
-  endTime: Yup.string()
-    .required("End time is required")
-    .test(
-      "is-after-start",
-      "End time must be after start time",
-      function (value) {
-        const { startTime } = this.parent;
+    startTime: Yup.string()
+      .required("Start time is required"),
 
-        if (!startTime || !value) return true;
+    endTime: Yup.string()
+      .required("End time is required")
+      .test(
+        "is-after-start",
+        "End time must be after start time",
+        function (value) {
+          const { startTime } = this.parent;
 
-        return (
-          convertToMinutes(value) >
-          convertToMinutes(startTime)
-        );
-      }
-    )
-    .test(
-      "minimum-gap",
-      "Minimum 30 minutes required",
-      function (value) {
-        const { startTime } = this.parent;
+          if (!startTime || !value) return true;
 
-        if (!startTime || !value) return true;
+          return (
+            convertToMinutes(value) >
+            convertToMinutes(startTime)
+          );
+        }
+      )
+      .test(
+        "minimum-gap",
+        "Minimum 30 minutes required",
+        function (value) {
+          const { startTime } = this.parent;
 
-        const diff =
-          convertToMinutes(value) -
-          convertToMinutes(startTime);
+          if (!startTime || !value) return true;
 
-        return diff >= 30;
-      }
+          const diff =
+            convertToMinutes(value) -
+            convertToMinutes(startTime);
+
+          return diff >= 30;
+        }
+      ),
+
+    taxId: Yup.string()
+      .matches(
+        /^[0-9-]+$/,
+        "Tax ID is invalid"
+      )
+      .max(LENGTH_CONSTANT.LIMIT.TAX_ID, "Tax ID is invalid")
+      .required("Please enter billing tax id"),
+
+
+  }),
+
+  Yup.object({
+    facilityId: Yup.string().required("Facility is required"),
+
+    facilityNpiNumber: Yup.string().required(
+      "Facility NPI Number is required"
     ),
 
-  taxId: Yup.string()
-    .matches(
-      /^[A-Za-z0-9-]+$/,
-      "Tax ID is invalid"
-    )
-    .max(30, "Tax ID is invalid"),
+    facilityName: Yup.string().required(
+      "Facility Name is required"
+    ),
 
+    facilityAddress: Yup.string().required(
+      "Facility Address is required"
+    ),
 
-}),
+    facilityAddressApt: Yup.string(),
 
-Yup.object({
-  facilityId: Yup.string().required("Facility is required"),
+    facilityCountryId: Yup.string().required(
+      "Country is required"
+    ),
 
-  facilityNpiNumber: Yup.string().required(
-    "Facility NPI Number is required"
-  ),
+    facilityCity: Yup.string().required(
+      "City is required"
+    ),
 
-  facilityName: Yup.string().required(
-    "Facility Name is required"
-  ),
+    facilityStateId: Yup.string().required(
+      "State is required"
+    ),
 
-  facilityAddress: Yup.string().required(
-    "Facility Address is required"
-  ),
+    facilityZipCode: Yup.string().required(
+      "Zip Code is required"
+    ),
+  }),
+  Yup.object().shape({
+    taxonomyCodeId: Yup.string()
+      .required('Taxonomy Code ID is required'),
 
-  facilityAddressApt: Yup.string().required(
-    "Apartment/Suite is required"
-  ),
+    billingProviderTaxonomyCode: Yup.string()
+      .required('Billing Provider Taxonomy Code is required'),
 
-  facilityCountryId: Yup.string().required(
-    "Country is required"
-  ),
-
-  facilityCity: Yup.string().required(
-    "City is required"
-  ),
-
-  facilityStateId: Yup.string().required(
-    "State is required"
-  ),
-
-  facilityZipCode: Yup.string().required(
-    "Zip Code is required"
-  ),
-})]
+    billingNpiNumber: Yup.string().nullable(),
+    billingProviderName: Yup.string().nullable(),
+    billingAddress: Yup.string().nullable(),
+    billingAddressApt: Yup.string().nullable(),
+    billingCountryId: Yup.string().nullable(),
+    billingStateId: Yup.string().nullable(),
+    billingCity: Yup.string().nullable(),
+    billingZipCode: Yup.string().nullable(),
+  })]
 export const stepFields = [
-  ['facilityId', 'facilityNpiNumber', 'facilityName', 'facilityAddress', 'facilityAddressApt', 'facilityCountryId', 'facilityCity', 'facilityStateId', 'facilityZipCode']
-  ,[
+  [
     'endTime',
     'description',
     'ext',
     'phoneNo',
     'startTime',
+    'name',
     'taxId',
   ],
-  []
+  ['facilityId', 'facilityNpiNumber', 'facilityName', 'facilityAddress', 'facilityAddressApt', 'facilityCountryId', 'facilityCity', 'facilityStateId', 'facilityZipCode'],
+  ['taxonomyCodeId', 'billingProviderTaxonomyCode', 'billingNpiNumber', 'billingProviderName', 'billingAddress', 'billingAddressApt', 'billingCountryId', 'billingStateId', 'billingCity', 'billingZipCode']
 ]

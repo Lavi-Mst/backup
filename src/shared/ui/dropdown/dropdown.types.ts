@@ -4,6 +4,7 @@ export type BaseDropdownProps<T extends Record<string, unknown>> = {
   label?: string
   placeholder?: string
   error?: string
+  Required?:boolean
 
   labelKey?: Extract<keyof T, string>
   valueKey?: Extract<keyof T, string>

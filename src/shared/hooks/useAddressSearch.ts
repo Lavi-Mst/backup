@@ -1,92 +1,60 @@
-import { useEffect, useState } from "react"
-import { useDebounce } from "./useDebounce"
+import { useEffect, useRef, useState } from "react";
+import { useDebounce } from "./useDebounce";
+import { useAppDispatch } from "./hook";
+import { fetchPlaceSuggestions } from "@/modules/masters/masterLocation/features/masterLocation.thunk";
+import type { Suggestion, UseAddressSearchProps } from "@/modules/masters/masterLocation/types/masterLocation.type";
 
 
-interface useAddressSearchProp {
-    searchValue: string
-    delay: number
-}
-interface PlacePredictionItem {
-    placePrediction: PlacePrediction;
-}
+const useAddressSearch = ({
+  searchValue,
+  delay,
+}: UseAddressSearchProps) => {
+  const debounceSearch = useDebounce(searchValue, delay);
 
-const dummyAddresses: PlacePrediction[] = [
-    {
-        place: "New York, NY, USA",
-        placeId: "place_1",
-        text: {
-            text: "New York, NY, USA",
-            matches: [{ endOffset: 3 }],
-        },
-        structuredFormat: {
-            mainText: {
-                text: "New York",
-                matches: [{ endOffset: 3 }],
-            },
-            secondaryText: {
-                text: "NY, USA",
-            },
-        },
-        types: ["locality"],
-    },
-    {
-        place: "Los Angeles, CA, USA",
-        placeId: "place_2",
-        text: {
-            text: "Los Angeles, CA, USA",
-            matches: [{ endOffset: 3 }],
-        },
-        structuredFormat: {
-            mainText: {
-                text: "Los Angeles",
-                matches: [{ endOffset: 3 }],
-            },
-            secondaryText: {
-                text: "CA, USA",
-            },
-        },
-        types: ["locality"],
-    },
-];
-export interface PlacePrediction {
-    place: string;
-    placeId: string;
-    text: {
-        text: string;
-        matches: Match[];
+  const [showList, setShowList] = useState(false);
+  const [flag, setFlag] = useState(true);
+  const lastSearchRef = useRef<string>("");
+  const dispatch = useAppDispatch();
+
+  const [fetchAddressList, setFetchAddressList] = useState<Suggestion[]>([]);
+
+  useEffect(() => {
+    const searchLocation = async () => {
+      if (!debounceSearch || !flag) {
+        setShowList(false);
+        return;
+      }
+      if (lastSearchRef.current === debounceSearch) {
+      return;
+    }
+
+    lastSearchRef.current = debounceSearch;
+
+      try {
+        const data = await dispatch(
+          fetchPlaceSuggestions({searchText:debounceSearch})
+        ).unwrap();
+        console.log(data)
+
+        setFetchAddressList(data.suggestions ?? []);
+        setShowList(true);
+      } catch (error) {
+        console.error(error);
+        setFetchAddressList([]);
+        setShowList(false);
+      }
     };
-    structuredFormat: {
-        mainText: {
-            text: string;
-            matches: Match[];
-        };
-        secondaryText: {
-            text: string;
-        };
-    };
-    types: string[];
-}
 
-export interface Match {
-    endOffset: number;
-}
+    searchLocation();
+  }, [debounceSearch, flag, dispatch]);
 
-const useAddressSearch = ({ searchValue, delay }: useAddressSearchProp) => {
-    const debounceSearch = useDebounce(searchValue, delay)
-    const [showList, setShowList] = useState<boolean>(false);
+  return {
+    debounceSearch,
+    fetchAddressList,
+    showList,
+    setShowList,
+    setFlag,
+  };
+};
 
-    const [fetchAddressList, setFetchAddressList] = useState<unknown>([])
-    useEffect(() => {
-        const searchLocation = async () => {
-            if (!debounceSearch) return setShowList(false)
-            setFetchAddressList(dummyAddresses);
-            setShowList(true);
-        };
-
-        searchLocation();
-    }, [debounceSearch]);
-
-    return { debounceSearch, fetchAddressList, showList }
-}
-
-export default useAddressSearch
+export default useAddressSearch;

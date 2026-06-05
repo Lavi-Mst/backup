@@ -21,31 +21,34 @@ const GeneralOfficeInformation = ({
     <div className="space-y-5 md:px-14">
       <div className='flex gap-2 items-center'>
         <PageHeader
-        title='General Office Information'
-        tooltipText=''
+          title='General Office Information'
+          tooltipText=''
+          className='text-2xl'
         />
-       
+
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <FormikFormInput
           name="taxId"
           label="Tax ID"
-          toolTip={"sadwdw"}
+          toolTip={"#(Professional)"}
+          filterType="number"
           Required
           trim
-          maxLength={LENGTH_CONSTANT.LIMIT.MAX_NAME}
+          maxLength={LENGTH_CONSTANT.LIMIT.TAX_ID}
           className="h-8 !rounded-3xl"
-          placeholder="Enter"
+          placeholder="Tax ID"
         />
 
         <FormikFormInput
           name="phoneNo"
           label="Phone Number"
           trim
+          Required
           filterType="number"
           maxLength={LENGTH_CONSTANT.LIMIT.PHONE}
           className="h-8 !rounded-3xl"
-          placeholder="Enter"
+          placeholder="Phone Number"
         />
         <FormikFormInput
           name="ext"
@@ -54,7 +57,7 @@ const GeneralOfficeInformation = ({
           filterType="number"
           maxLength={10}
           className="h-8 w-full !rounded-3xl"
-          placeholder="Enter"
+          placeholder="Ext."
         />
       </div>
 
@@ -62,18 +65,29 @@ const GeneralOfficeInformation = ({
       {/* Start & End Time */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <CustomTimePicker
-            name="startTime"
-            label="Start Time"
-            className="h-8"
-            placeholder="Select Time"
+          name="startTime"
+          label="Start Time"
+          className="h-8"
+          placeholder="Select Start Time"
           
-        />
+          />
         <CustomTimePicker
           name="endTime"
           label="End Time"
-          className="h-[33px]"
+          placeholder="Select End Time"
+          className="h-8"
         />
       </div>
+
+       <FormikFormInput
+          name="name"
+          label="Location Name"
+          toolTip={"(Used for internal purposes only.Will not be displayed on claim)"}
+          trimStart 
+          Required
+          className="h-8 w-full !rounded-3xl"
+          placeholder="Location Name"
+        />
 
       {/* Description */}
 

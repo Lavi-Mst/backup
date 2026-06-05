@@ -29,6 +29,7 @@ export interface FormValues {
   startTime: string
   endTime: string
   description: string
+  name:string
 
   // step 2
   facilityId: string
@@ -40,27 +41,93 @@ export interface FormValues {
   facilityCity: string
   facilityStateId: string
   facilityZipCode: string
+
+  // step 3 
+  taxonomyCodeId:string
+  billingProviderTaxonomyCode?:string
+  billingNpiNumber:string
+  billingProviderName:string
+  billingAddress:string
+  billingAddressApt:string
+  billingCountryId:string
+  billingStateId:string
+  billingCity:string
+  billingZipCode:string
 }
 
 export const initialValues: FormValues = {
   // step 1
-  taxId: '',
-  phoneNo: '',
-  ext: '',
-  startTime: '',
-  endTime: '',
-  description: '',
+  taxId: "",
+  phoneNo: "",
+  ext: "",
+  startTime: "",
+  endTime: "",
+  description: "",
+  name:"",
 
-  facilityId: '',
-  facilityNpiNumber: '',
-  facilityName: '',
-  facilityAddress: '',
-  facilityAddressApt: '',
-  facilityCountryId: '',
-  facilityCity: '',
-  facilityStateId: '',
-  facilityZipCode: '',
+  facilityId: "",
+  facilityNpiNumber: "",
+  facilityName: "",
+  facilityAddress: "",
+  facilityAddressApt: "",
+  facilityCountryId: "",
+  facilityCity: "",
+  facilityStateId: "",
+  facilityZipCode: "",
+
+  taxonomyCodeId : "",
+  billingProviderTaxonomyCode : "",
+  billingNpiNumber : "",
+  billingProviderName : "",
+  billingAddress : "",
+  billingAddressApt : "",
+  billingCountryId : "",
+  billingStateId : "",
+  billingCity : "",
+  billingZipCode : ""
+
 }
+
+
+export interface PlaceDetailsResponse {
+  formattedAddress: string;
+  location: {
+    latitude: number;
+    longitude: number;
+  };
+  displayName: {
+    text: string;
+    languageCode: string;
+  };
+}
+
+export interface UseAddressSearchProps {
+  searchValue: string;
+  delay: number;
+}
+
+export interface PlaceMatch {
+  endOffset: number;
+}
+
+export interface PlaceText {
+  text: string;
+  matches: PlaceMatch[];
+}
+
+export interface PlacePrediction {
+  placeId: string;
+  text: PlaceText;
+}
+
+export interface Suggestion {
+  placePrediction: PlacePrediction;
+}
+
+export interface PlacesAutocompleteResponse {
+  suggestions: Suggestion[];
+}
+
 
 export type GetLocationListPayload = {
   page: number

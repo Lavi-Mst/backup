@@ -101,7 +101,7 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
   }
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-40 h-[72px] bg-slate-200 flex items-center justify-between px-3">
+    <header className="fixed top-0 right-0 left-0 z-40 h-16   flex items-center justify-between px-3">
       {/* LEFT */}
       <div className="flex items-center relative">
         {/* Mobile Menu Button */}
@@ -110,19 +110,18 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
           iconOnly
           onClick={(e) => {
             e.stopPropagation()
-            // alert("dwdde")
             toggleMobileMenu()
             OpenSideBarOpen()
           }}
           className="p-0 h-[50px] w-[50px]  rounded-lg flex items-center justify-center"
           icon={
-            <img src={menu} alt="menu" className="h-[40px] w-[40px] object-contain" />
+            <img src={menu} alt="menu" className="h-10 w-10 object-contain" />
           }
           size="sm"
         />
       </div>
       {/* LOGO Mobile view */}
-      <img src={ppsLogo} className="w-[123px] h-[30px]  ml-3" />
+      <img src={ppsLogo} className="" />
 
       {/* RIGHT */}
       <div ref={wrapperRef} className="relative  flex items-center gap-3">
@@ -131,10 +130,10 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
             <img
               src={user?.image}
               alt={fullName}
-              className="w-8 h-8 rounded-[8px] object-cover"
+              className="w-8 h-8 rounded-xl object-cover"
             />
           ) : (
-            <div className="w-8 h-8 rounded-[8px] bg-primary text-white text-xs font-semibold flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-primary text-white text-xs font-semibold flex items-center justify-center">
               {initials}
             </div>
           )}
@@ -148,7 +147,7 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
         {isOpen && (
           <div
             ref={dropdownRef}
-            className="absolute right-0 top-[53px]  bg-white rounded-[16px] border border-gray-200  shadow-lg p-[10px] z-50"
+            className="absolute right-0 top-14 bg-white rounded-2xl border border-gray-200  shadow-lg p-2 z-50"
           >
             {dropdownItems?.map((item) => {
               const Icon = item.icon

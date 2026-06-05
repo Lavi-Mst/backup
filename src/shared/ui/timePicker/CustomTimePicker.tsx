@@ -61,6 +61,7 @@ const CustomTimePicker = ({
   label,
   placeholder = "Select Time",
   className,
+
 }: Props) => {
   const [field, meta] = useField(name);
   const { setFieldValue, setFieldTouched } =
@@ -110,26 +111,33 @@ const CustomTimePicker = ({
     };
   }, []);
 
+
+  const handleOk = () => {
+    if (
+      !selectedHour ||
+      !selectedMinute ||
+      !selectedPeriod
+    ) {
+      return;
+    }
+
+    const finalTime = to24Hour(
+      selectedHour,
+      selectedMinute,
+      selectedPeriod
+    );
+
+    setFieldValue(name, finalTime);
+    setFieldTouched(name, true);
+    setOpen(false);
+  };
   const handleSelect = (
     type: "hour" | "minute" | "period",
     value: string
   ) => {
-    let hour = selectedHour;
-    let minute = selectedMinute;
-    let period = selectedPeriod;
-
-    if (type === "hour") hour = value;
-    if (type === "minute") minute = value;
-    if (type === "period") period = value;
-
-    setSelectedHour(hour);
-    setSelectedMinute(minute);
-    setSelectedPeriod(period);
-
-    const finalTime = to24Hour(hour, minute, period);
-
-    setFieldValue(name, finalTime);
-    setFieldTouched(name, true);
+    if (type === "hour") setSelectedHour(value);
+    if (type === "minute") setSelectedMinute(value);
+    if (type === "period") setSelectedPeriod(value);
   };
 
   const displayValue = parsed
@@ -152,7 +160,7 @@ const CustomTimePicker = ({
           `flex h-10 w-full items-center justify-between
           rounded-2xl border 
           bg-white px-4
-          text-sm font-medium
+          text-xs font-medium
           transition-all duration-200`,
           open &&
           "border-black ring-[#0F766E]/10",
@@ -190,7 +198,7 @@ const CustomTimePicker = ({
           "
         >
           {/* HOURS */}
-          <div className="w-24 border-r border-gray-100">
+          <div className="w-24 border-r relative border-gray-100">
             <div className="border-b bg-gray-50 py-3 text-center text-xs font-semibold tracking-wide text-gray-500">
               HOURS
             </div>
@@ -231,7 +239,7 @@ const CustomTimePicker = ({
                 <button
                   type="button"
                   key={minute}
-                  onClick={() => 
+                  onClick={() =>
                     handleSelect("minute", minute)
                   }
                   className={clsx(
@@ -252,27 +260,25 @@ const CustomTimePicker = ({
           </div>
 
           {/* AM PM */}
-          <div className="w-20">
+          <div className="w-20 flex flex-col">
             <div className="border-b bg-gray-50 py-3 text-center text-xs font-semibold tracking-wide text-gray-500">
               PERIOD
             </div>
 
-            <div className="flex h-full flex-col gap-3 p-3">
+            <div className="flex flex-col gap-3 p-3">
               {periods.map((period) => (
                 <button
                   type="button"
                   key={period}
-                  onClick={() =>
-                    handleSelect("period", period)
-                  }
+                  onClick={() => handleSelect("period", period)}
                   className={clsx(
                     `
-                    flex h-8 items-center justify-center
-                    rounded-xl text-sm font-semibold
-                    transition-all duration-150
-                  `,
+          flex h-8 items-center justify-center
+          rounded-xl text-sm font-semibold
+          transition-all duration-150
+        `,
                     selectedPeriod === period
-                      ? "bg-primary text-white "
+                      ? "bg-primary text-white"
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   )}
                 >
@@ -281,8 +287,26 @@ const CustomTimePicker = ({
               ))}
             </div>
           </div>
+          <div className="mt-auto flex p-2 bg-white bottom-0 justify-between gap-2 absolute w-full border-t z-20">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-md border px-4 py-2 text-gray-700"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="button"
+              onClick={handleOk}
+              className="rounded-md bg-primary px-4 py-2 text-white"
+            >
+              OK
+            </button>
+          </div>
         </div>
       )}
+
 
       {/* ERROR */}
       {meta.touched && meta.error && (

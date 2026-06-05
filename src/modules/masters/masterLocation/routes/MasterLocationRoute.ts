@@ -13,4 +13,8 @@ export const masterLocationRoutes = [
     ...ROUTES.MASTER_LOCATION_ADD,
     element: AddUpdateLocation,
   },
+  {
+    ...ROUTES.MASTER_LOCATION_UPDATE,
+    element: AddUpdateLocation,
+  },
 ]

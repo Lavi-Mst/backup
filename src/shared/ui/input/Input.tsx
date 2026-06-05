@@ -46,7 +46,7 @@ const Input: React.FC<InputPropsI> = ({
           {
             toolTip && (
 
-              <TooltipText text={toolTip} hidden={false} className='z-50' />
+              <TooltipText text={toolTip} hidden={false} className='z-10' />
             )
           }
 
@@ -66,7 +66,7 @@ const Input: React.FC<InputPropsI> = ({
           maxLength={maxLength}
           aria-describedby={hasError ? `${inputId}-error` : undefined}
           className={clsx(
-            'w-full rounded-lg border py-[12px] text-sm outline-none transition-all',
+            'w-full rounded-lg border py-[12px] text-xs h-8 outline-none transition-all',
             'border-gray-300 bg-white',
             'focus:border-black focus:ring-1 focus:ring-black/20',
             inputStartIcon ? 'pl-9 pr-3' : 'px-[15px]',

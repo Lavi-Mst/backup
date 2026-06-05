@@ -21,6 +21,7 @@ import {
 } from '../features/masterLocation.thunk'
 import { useDebounce } from '@/shared/hooks/useDebounce'
 import type { LocationListI } from '../types/masterLocation.type'
+import { encryptId } from '@/shared/utils/crypto'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -114,9 +115,9 @@ const MasterLocationPage = () => {
             size="sm"
             className="w-0 h-0"
             icon={pencilEdit}
-            onClick={() => {
-              alert('Edit clicked')
-            }}
+
+            onClick={() => navigate(`/master-location/update/${encryptId(row?.id)}`)}
+
           />
           <Button
             iconOnly

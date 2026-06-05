@@ -3,27 +3,40 @@ import Button from "@/shared/ui/button/Button"
 import FormikFormInput from "@/shared/ui/form/FormikFormInput"
 import FormikFormSelect from "@/shared/ui/form/FormikFormSelect"
 import { useFormikContext } from "formik"
-import type { FormValues } from "../../../types/masterLocation.type"
-import { useState } from "react"
+import type { FormValues, Suggestion } from "../../../types/masterLocation.type"
+import { memo, useState } from "react"
 import PageHeader from "@/shared/components/pageHeader/PageHeader"
-import useAddressSearch from "@/shared/hooks/useAddressSearch"
-
+import { useAppDispatch } from "@/shared/hooks/hook"
+import { fetchLocationById } from "../../../features/masterLocation.thunk"
 interface FacilityServiceLocationInformationProps {
     onNext: () => void
     onPrev: () => void
+    setShowList: (arg: boolean) => void
+    setFlag: (arg: boolean) => void
+    fetchAddressList: Suggestion[]
+    showList: boolean
 }
 
 const FacilityServiceLocationInformation = ({
     onNext,
     onPrev,
+    setShowList,
+    setFlag,
+    fetchAddressList,
+    showList
 }: FacilityServiceLocationInformationProps) => {
     const [facilityTypes, setFacilityTypes] = useState([{ name: "aaa", id: "1111" }]);
-    const { isValid, isSubmitting, values } = useFormikContext<FormValues>()
-    const { showList, fetchAddressList } = useAddressSearch({ searchValue: values.facilityAddress, delay: 1000 })
-    console.log("dfd",showList)
-
+    const dispatch = useAppDispatch()
+    const { isValid, isSubmitting, setFieldValue } = useFormikContext<FormValues>()
+    const handleSetSearchPlace = async (value) => {
+        const res = await dispatch(fetchLocationById({ placeId: value?.placePrediction?.placeId })).unwrap()
+        setFieldValue("facilityAddress", res.formattedAddress)
+        setFieldValue("facilityZipCode", res.displayName.text)
+        setFlag(false)
+        setShowList(false)
+    }
     return (
-        <div className="space-y-3 md:px-14">
+        <div className=" relative space-y-3 md:px-14">
             <div className="flex items-center gap-2">
                 <PageHeader
                     title=' Facility Service Location Information / Box 32'
@@ -31,11 +44,13 @@ const FacilityServiceLocationInformation = ({
                     tooltipText=""
                 />
             </div>
+           
             {/* Facility Type + NPI */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="  grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <FormikFormSelect
                     name="facilityId"
                     label="Facility type"
+                    Required
                     placeholder="Select"
                     className="h-10 !rounded-full"
                     options={facilityTypes?.map((item: any) => ({
@@ -48,6 +63,7 @@ const FacilityServiceLocationInformation = ({
                     name="facilityNpiNumber"
                     label="Facility NPI Number"
                     trim
+                    Required
                     filterType="number"
                     maxLength={10}
                     className="h-10 !rounded-full"
@@ -60,31 +76,34 @@ const FacilityServiceLocationInformation = ({
                 name="facilityName"
                 label="Facility Name"
                 trim
+                Required
+                toolTip={"(Name of Business)"}
                 maxLength={LENGTH_CONSTANT.LIMIT.MAX_NAME}
                 className="h-10 !rounded-full"
                 placeholder="Enter"
             />
 
             {/* Location */}
+
+
             <FormikFormInput
                 name="facilityAddress"
                 label="Location"
                 trim
+                Required
                 maxLength={LENGTH_CONSTANT.LIMIT.MAX_ADDRESS}
                 className="h-10 !rounded-full"
                 placeholder="Enter"
             />
             {showList && (
-                <div className="absolute z-10 overflow-y-auto rounded-md border bg-white shadow-lg">
-                    {fetchAddressList.map((item, index) => (
+                <div className="absolute z-10 rounded-md border bg-white shadow-lg">
+                    {fetchAddressList?.map((item, index) => (
                         <button
                             key={index}
                             type="button"
                             className="w-full border-b px-4 py-3 text-left hover:bg-gray-100 last:border-b-0"
-                            onClick={() => {
-                                // setFieldValue("facilityAddress", item.address);
-                            }}>
-                            <div className="font-medium">{item.address}</div>
+                            onClick={() => handleSetSearchPlace(item)}>
+                            {item.placePrediction.text.text}
 
                         </button>
                     ))}
@@ -92,8 +111,9 @@ const FacilityServiceLocationInformation = ({
             )}
 
 
+
             {/* Apt + Country */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className=" grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <FormikFormInput
                     name="facilityAddressApt"
                     label="Apt/Unit"
@@ -106,6 +126,7 @@ const FacilityServiceLocationInformation = ({
                 <FormikFormSelect
                     name="facilityCountryId"
                     label="Country"
+                    Required
                     placeholder="Select"
                     className="h-10 !rounded-full"
                     options={[
@@ -121,6 +142,7 @@ const FacilityServiceLocationInformation = ({
                     name="facilityCity"
                     label="City"
                     trim
+                    Required
                     maxLength={100}
                     className="h-10 !rounded-full"
                     placeholder="Enter"
@@ -130,6 +152,7 @@ const FacilityServiceLocationInformation = ({
                     name="facilityStateId"
                     label="State"
                     placeholder="Select"
+                    Required
                     className="h-10 !rounded-full"
                     options={[
                         { label: "California", value: "CA" },
@@ -142,6 +165,7 @@ const FacilityServiceLocationInformation = ({
                     name="facilityZipCode"
                     label="ZIP Code"
                     trim
+                    Required
                     filterType="number"
                     maxLength={10}
                     className="h-10 !rounded-full"
@@ -173,4 +197,4 @@ const FacilityServiceLocationInformation = ({
     )
 }
 
-export default FacilityServiceLocationInformation
+export default memo(FacilityServiceLocationInformation)

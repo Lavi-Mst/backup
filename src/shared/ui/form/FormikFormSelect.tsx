@@ -11,6 +11,7 @@ interface FormikFormSelectProps {
   label?: string
   className?: string
   options: Option[]
+  Required?:boolean
   placeholder?: string
 }
 

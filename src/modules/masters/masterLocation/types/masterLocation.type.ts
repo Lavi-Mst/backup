@@ -91,6 +91,7 @@ export const initialValues: FormValues = {
 
 export interface PlaceDetailsResponse {
   formattedAddress: string;
+  addressComponents:NestedAddress[]
   location: {
     latitude: number;
     longitude: number;
@@ -101,9 +102,17 @@ export interface PlaceDetailsResponse {
   };
 }
 
+interface NestedAddress {
+languageCode:string
+longText:string
+types:string[]
+}
+
 export interface UseAddressSearchProps {
   searchValue: string;
+
   delay: number;
+
 }
 
 export interface PlaceMatch {

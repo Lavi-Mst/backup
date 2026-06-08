@@ -4,16 +4,23 @@ import Input from '@/shared/ui/input/Input'
 type Props = {
   name: string
   label?: string
+   onChange?: (value: string) => void
 } & Omit<React.ComponentProps<typeof Input>, 'value' | 'onChange'>
-const FormikFormInput = ({ name, ...props }: Props) => {
+const FormikFormInput = ({ name,onChange, ...props }: Props) => {
   const [field, meta, helpers] = useField(name)
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    helpers.setValue(value)
+    onChange?.(value)
+  }
 
   return (
     <Input
       {...props}
       name={field.name}
       value={field.value ?? ''}
-      onChange={(e) => helpers.setValue(e.target.value)}
+       onChange={handleChange}
       onBlur={() => helpers.setTouched(true)}
       error={meta.touched && meta.error ? meta.error : ''}
     />

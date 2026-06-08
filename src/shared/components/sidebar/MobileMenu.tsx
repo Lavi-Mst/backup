@@ -24,7 +24,6 @@ const MobileMenu = ({ isOpen, close }: MobileMenuProps) => {
 
     return parentAccess || childAccess
   })
-  console.log(filteredItems)
 
   useEffect(() => {
     if (!isOpen) return

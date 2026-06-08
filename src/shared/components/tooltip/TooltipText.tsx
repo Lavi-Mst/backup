@@ -40,7 +40,7 @@ const TooltipText = ({ text, hidden = true, className }: TooltipTextProps) => {
         > */}
         <div
           className="
-             invisible opacity-0  z-[9999]
+             invisible opacity-0 
              group-hover:visible group-hover:opacity-100
              transition-all duration-200
              fixed mt-20 
@@ -57,7 +57,7 @@ const TooltipText = ({ text, hidden = true, className }: TooltipTextProps) => {
             className="
               absolute -top-2 left-4
               w-4 h-4
-              bg-slate-700 rotate-45
+              bg-slate-700 rotate-45 
             "
           />
 
@@ -65,7 +65,7 @@ const TooltipText = ({ text, hidden = true, className }: TooltipTextProps) => {
         </div>
       </div>
       {hidden && (
-        <p className="text-sm text-black truncate m-0  w-full z-10">{text} hi</p>
+        <p className="text-sm text-black truncate m-0  w-full ">{text}</p>
       )}
     </div>
   )

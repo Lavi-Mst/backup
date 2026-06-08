@@ -4,37 +4,111 @@ import FormikFormInput from "@/shared/ui/form/FormikFormInput"
 import FormikFormSelect from "@/shared/ui/form/FormikFormSelect"
 import { useFormikContext } from "formik"
 import type { FormValues, Suggestion } from "../../../types/masterLocation.type"
-import { memo, useState } from "react"
+import { memo, useEffect, useState } from "react"
 import PageHeader from "@/shared/components/pageHeader/PageHeader"
-import { useAppDispatch } from "@/shared/hooks/hook"
-import { fetchLocationById } from "../../../features/masterLocation.thunk"
+
+
+export const US_STATES = [
+    { id: 1, code: "AL", name: "Alabama" },
+    { id: 2, code: "AK", name: "Alaska" },
+    { id: 3, code: "AZ", name: "Arizona" },
+    { id: 4, code: "AR", name: "Arkansas" },
+    { id: 5, code: "CA", name: "California" },
+    { id: 6, code: "CO", name: "Colorado" },
+    { id: 7, code: "CT", name: "Connecticut" },
+    { id: 8, code: "DE", name: "Delaware" },
+    { id: 9, code: "FL", name: "Florida" },
+    { id: 10, code: "GA", name: "Georgia" },
+    { id: 11, code: "HI", name: "Hawaii" },
+    { id: 12, code: "ID", name: "Idaho" },
+    { id: 13, code: "IL", name: "Illinois" },
+    { id: 14, code: "IN", name: "Indiana" },
+    { id: 15, code: "IA", name: "Iowa" },
+    { id: 16, code: "KS", name: "Kansas" },
+    { id: 17, code: "KY", name: "Kentucky" },
+    { id: 18, code: "LA", name: "Louisiana" },
+    { id: 19, code: "ME", name: "Maine" },
+    { id: 20, code: "MD", name: "Maryland" },
+    { id: 21, code: "MA", name: "Massachusetts" },
+    { id: 22, code: "MI", name: "Michigan" },
+    { id: 23, code: "MN", name: "Minnesota" },
+    { id: 24, code: "MS", name: "Mississippi" },
+    { id: 25, code: "MO", name: "Missouri" },
+    { id: 26, code: "MT", name: "Montana" },
+    { id: 27, code: "NE", name: "Nebraska" },
+    { id: 28, code: "NV", name: "Nevada" },
+    { id: 29, code: "NH", name: "New Hampshire" },
+    { id: 30, code: "NJ", name: "New Jersey" },
+    { id: 31, code: "NM", name: "New Mexico" },
+    { id: 32, code: "NY", name: "New York" },
+    { id: 33, code: "NC", name: "North Carolina" },
+    { id: 34, code: "ND", name: "North Dakota" },
+    { id: 35, code: "OH", name: "Ohio" },
+    { id: 36, code: "OK", name: "Oklahoma" },
+    { id: 37, code: "OR", name: "Oregon" },
+    { id: 38, code: "PA", name: "Pennsylvania" },
+    { id: 39, code: "RI", name: "Rhode Island" },
+    { id: 40, code: "SC", name: "South Carolina" },
+    { id: 41, code: "SD", name: "South Dakota" },
+    { id: 42, code: "TN", name: "Tennessee" },
+    { id: 43, code: "TX", name: "Texas" },
+    { id: 44, code: "UT", name: "Utah" },
+    { id: 45, code: "VT", name: "Vermont" },
+    { id: 46, code: "VA", name: "Virginia" },
+    { id: 47, code: "WA", name: "Washington" },
+    { id: 48, code: "WV", name: "West Virginia" },
+    { id: 49, code: "WI", name: "Wisconsin" },
+    { id: 50, code: "WY", name: "Wyoming" }
+];
+
 interface FacilityServiceLocationInformationProps {
     onNext: () => void
     onPrev: () => void
-    setShowList: (arg: boolean) => void
-    setFlag: (arg: boolean) => void
     fetchAddressList: Suggestion[]
     showList: boolean
+    onSelectPlace: (item: Suggestion) => Promise<void>;
+    setLocationSearchTerm: (arg: string) => void
+    formateData: any
 }
 
 const FacilityServiceLocationInformation = ({
     onNext,
     onPrev,
-    setShowList,
-    setFlag,
     fetchAddressList,
-    showList
+    showList,
+    onSelectPlace,
+    formateData,
+
+    setLocationSearchTerm
 }: FacilityServiceLocationInformationProps) => {
+   
     const [facilityTypes, setFacilityTypes] = useState([{ name: "aaa", id: "1111" }]);
-    const dispatch = useAppDispatch()
     const { isValid, isSubmitting, setFieldValue } = useFormikContext<FormValues>()
-    const handleSetSearchPlace = async (value) => {
-        const res = await dispatch(fetchLocationById({ placeId: value?.placePrediction?.placeId })).unwrap()
-        setFieldValue("facilityAddress", res.formattedAddress)
-        setFieldValue("facilityZipCode", res.displayName.text)
-        setFlag(false)
-        setShowList(false)
-    }
+    useEffect(() => {
+        if (!formateData) return
+        setFieldValue("facilityZipCode", formateData?.postal_code);
+
+        const mappedData = US_STATES.find(
+            state =>
+                state.name.toLowerCase() ===
+                formateData?.administrative_area_level_1?.toLowerCase() ||
+                state.code.toLowerCase() ===
+                formateData?.administrative_area_level_1?.toLowerCase()
+        );
+        setFieldValue(
+            "facilityCountryId",
+            formateData?.political
+        );
+        setFieldValue(
+            "facilityStateId", mappedData?.id
+        );
+        setFieldValue(
+            "facilityCity",
+            formateData?.locality
+        );
+
+
+    }, [formateData])
     return (
         <div className=" relative space-y-3 md:px-14">
             <div className="flex items-center gap-2">
@@ -44,15 +118,15 @@ const FacilityServiceLocationInformation = ({
                     tooltipText=""
                 />
             </div>
-           
+
             {/* Facility Type + NPI */}
-            <div className="  grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <FormikFormSelect
                     name="facilityId"
                     label="Facility type"
                     Required
                     placeholder="Select"
-                    className="h-10 !rounded-full"
+                    className="h-8 !rounded-full"
                     options={facilityTypes?.map((item: any) => ({
                         label: item.name,
                         value: item.id,
@@ -66,11 +140,10 @@ const FacilityServiceLocationInformation = ({
                     Required
                     filterType="number"
                     maxLength={10}
-                    className="h-10 !rounded-full"
+                    className="h-8 !rounded-full"
                     placeholder="Enter"
                 />
             </div>
-
             {/* Facility Name */}
             <FormikFormInput
                 name="facilityName"
@@ -79,7 +152,7 @@ const FacilityServiceLocationInformation = ({
                 Required
                 toolTip={"(Name of Business)"}
                 maxLength={LENGTH_CONSTANT.LIMIT.MAX_NAME}
-                className="h-10 !rounded-full"
+                className="h-8 !rounded-full"
                 placeholder="Enter"
             />
 
@@ -92,17 +165,18 @@ const FacilityServiceLocationInformation = ({
                 trim
                 Required
                 maxLength={LENGTH_CONSTANT.LIMIT.MAX_ADDRESS}
-                className="h-10 !rounded-full"
+                className="h-8 !rounded-full"
                 placeholder="Enter"
+                onChange={(value) => setLocationSearchTerm(value)}
             />
             {showList && (
-                <div className="absolute z-10 rounded-md border bg-white shadow-lg">
+                <div className="absolute z-40 rounded-md border bg-white shadow-lg">
                     {fetchAddressList?.map((item, index) => (
                         <button
                             key={index}
                             type="button"
                             className="w-full border-b px-4 py-3 text-left hover:bg-gray-100 last:border-b-0"
-                            onClick={() => handleSetSearchPlace(item)}>
+                            onClick={() => onSelectPlace(item)}>
                             {item.placePrediction.text.text}
 
                         </button>
@@ -119,7 +193,7 @@ const FacilityServiceLocationInformation = ({
                     label="Apt/Unit"
                     trim
                     maxLength={100}
-                    className="h-10 !rounded-full"
+                    className="h-8 !rounded-full"
                     placeholder="Enter"
                 />
 
@@ -128,12 +202,13 @@ const FacilityServiceLocationInformation = ({
                     label="Country"
                     Required
                     placeholder="Select"
-                    className="h-10 !rounded-full"
-                    options={[
-                        { label: "United States", value: "US" },
-                        { label: "Canada", value: "CA" },
-                    ]}
+                    className="h-8 !rounded-full"
+                    options={US_STATES?.map((state: any) => ({
+                        label: state.name,
+                        value: state.id,
+                    })) || []}
                 />
+
             </div>
 
             {/* City + State + ZIP */}
@@ -144,7 +219,7 @@ const FacilityServiceLocationInformation = ({
                     trim
                     Required
                     maxLength={100}
-                    className="h-10 !rounded-full"
+                    className="h-8 !rounded-full"
                     placeholder="Enter"
                 />
 
@@ -153,12 +228,11 @@ const FacilityServiceLocationInformation = ({
                     label="State"
                     placeholder="Select"
                     Required
-                    className="h-10 !rounded-full"
-                    options={[
-                        { label: "California", value: "CA" },
-                        { label: "Texas", value: "TX" },
-                        { label: "Florida", value: "FL" },
-                    ]}
+                    className="h-8 !rounded-full"
+                    options={US_STATES?.map((state: any) => ({
+                        label: state.name,
+                        value: state.id,
+                    })) || []}
                 />
 
                 <FormikFormInput
@@ -168,7 +242,7 @@ const FacilityServiceLocationInformation = ({
                     Required
                     filterType="number"
                     maxLength={10}
-                    className="h-10 !rounded-full"
+                    className="h-8 !rounded-full"
                     placeholder="Enter"
                 />
             </div>
@@ -180,7 +254,7 @@ const FacilityServiceLocationInformation = ({
                     disabled={!isValid && isSubmitting}
                     type="button"
                     btnStyle="Secondary"
-                    className="h-10 w-full md:w-[120px]"
+                    className="h-8 w-full md:w-[120px]"
                     buttonText="Previous"
                 />
 
@@ -189,7 +263,7 @@ const FacilityServiceLocationInformation = ({
                     disabled={!isValid && isSubmitting}
                     type="button"
                     btnStyle="Primary"
-                    className="h-10 w-full md:w-[100px]"
+                    className="h-8 w-full md:w-[100px]"
                     buttonText="Next"
                 />
             </div>
@@ -197,4 +271,4 @@ const FacilityServiceLocationInformation = ({
     )
 }
 
-export default memo(FacilityServiceLocationInformation)
+export default memo(FacilityServiceLocationInformation) 

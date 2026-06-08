@@ -7,20 +7,22 @@ import type { Suggestion, UseAddressSearchProps } from "@/modules/masters/master
 
 const useAddressSearch = ({
   searchValue,
-  delay,
+  delay
 }: UseAddressSearchProps) => {
   const debounceSearch = useDebounce(searchValue, delay);
 
   const [showList, setShowList] = useState(false);
-  const [flag, setFlag] = useState(true);
   const lastSearchRef = useRef<string>("");
   const dispatch = useAppDispatch();
+
 
   const [fetchAddressList, setFetchAddressList] = useState<Suggestion[]>([]);
 
   useEffect(() => {
+      
     const searchLocation = async () => {
-      if (!debounceSearch || !flag) {
+
+      if (!debounceSearch) {
         setShowList(false);
         return;
       }
@@ -34,8 +36,6 @@ const useAddressSearch = ({
         const data = await dispatch(
           fetchPlaceSuggestions({searchText:debounceSearch})
         ).unwrap();
-        console.log(data)
-
         setFetchAddressList(data.suggestions ?? []);
         setShowList(true);
       } catch (error) {
@@ -46,14 +46,14 @@ const useAddressSearch = ({
     };
 
     searchLocation();
-  }, [debounceSearch, flag, dispatch]);
+  }, [debounceSearch, dispatch,searchValue]);
 
   return {
     debounceSearch,
     fetchAddressList,
     showList,
     setShowList,
-    setFlag,
+    
   };
 };
 

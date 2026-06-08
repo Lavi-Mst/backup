@@ -16,8 +16,10 @@ import { cleanPayload } from '@/shared/utils/cleanPayload'
 import FacilityServiceLocationInformation from './addLocation/components/FacilityServiceLocationInformation'
 import useAddressSearch from '@/shared/hooks/useAddressSearch'
 import BillingProviderInformation from './addLocation/components/BillingProviderInformation'
-import { locationCreateUpdateThunk, locationGetById } from '../features/masterLocation.thunk'
+import { fetchLocationById, locationCreateUpdateThunk, locationGetById } from '../features/masterLocation.thunk'
 import { mapApiToForm } from './addLocation/utils/mapApiToForm'
+import formatLocationData from '@/shared/utils/formatLocationData'
+
 
 type StepApi = (
   values: Partial<FormValues>,
@@ -27,6 +29,8 @@ const AddUpdateLocation = () => {
   const { id } = useParams<{ id?: string }>()
   const [step, setStep] = useState(0)
   const navigate = useNavigate()
+  const [formateData, setFormateData] = useState({})
+
 
   const dispatch = useAppDispatch()
   const DEFAULT_ID = '00000000-0000-0000-0000-000000000000'
@@ -34,6 +38,7 @@ const AddUpdateLocation = () => {
   const [locationId, setlocationId] = useState(locationParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
+  const [locationSearchTerm, setLocationSearchTerm] = useState("")
 
   // fetching data
   useEffect(() => {
@@ -53,7 +58,7 @@ const AddUpdateLocation = () => {
   const stepApis: StepApi[] = [
     //step1: GeneralOfficeInformation
     async (values, formik) => {
-      
+
       const payload = cleanPayload({
         id: locationId,
         taxId: values.taxId,
@@ -63,12 +68,14 @@ const AddUpdateLocation = () => {
         name: values.name,
         phoneNo: values.phoneNo,
         startTime: values.startTime,
-        
+
       })
       await updateLocationAndForm(payload, formik, 1)
     },
     async (values, formik) => {
-    
+  
+      console.log(values,"form 2")
+
       const payload = cleanPayload({
         id: locationId,
         facilityId: values.facilityId,
@@ -84,7 +91,7 @@ const AddUpdateLocation = () => {
       await updateLocationAndForm(payload, formik, 3)
     },
     async (values, formik) => {
-      
+
       const payload = cleanPayload({
         id: locationId,
         taxonomyCodeId: values.taxonomyCodeId,
@@ -100,10 +107,10 @@ const AddUpdateLocation = () => {
       await updateLocationAndForm(payload, formik, 3)
     },
   ]
-   const handleBack = () => {
+  const handleBack = () => {
     navigate('/master-location')
   }
-  
+
   const updateLocationAndForm = async (
     payload: Partial<FormValues> & { id: string },
     formik: FormikProps<FormValues>,
@@ -143,11 +150,23 @@ const AddUpdateLocation = () => {
       {(formik) => {
         console.log(formik.values)
         console.log(formik.errors)
-        const { showList, fetchAddressList, setFlag, setShowList } = useAddressSearch({ searchValue: formik.values.facilityAddress, delay: 1000 })
+
+        const { showList, fetchAddressList, setShowList } = useAddressSearch({ searchValue: locationSearchTerm, delay: 1000 })
+        const handleSetSearchPlace = async (item) => {
+          const res = await dispatch(
+            fetchLocationById({
+              placeId: item?.placePrediction?.placeId,
+            })
+          ).unwrap();
+          const formattedData = formatLocationData({ data:res}) 
+          setFormateData(formattedData)
+          setShowList(false);
+          formik.setFieldValue("facilityAddress", res?.displayName?.text);
+        };
         const handleNext = async () => {
           const errors = await formik.validateForm()
           const currentFields = stepFields[step]
-          
+
           const hasErrors = currentFields.some(
             (field) => !!errors[field as keyof FormValues],
           )
@@ -173,14 +192,13 @@ const AddUpdateLocation = () => {
           switch (step) {
             case 0:
               return <GeneralOfficeInformation onNext={handleNext} />
-            case 1:
-              return <FacilityServiceLocationInformation onNext={handleNext} onPrev={handlePrev} setShowList={setShowList} setFlag={setFlag} fetchAddressList={fetchAddressList} showList={showList} />
+              case 1:
+                return <FacilityServiceLocationInformation onNext={handleNext} onPrev={handlePrev} setLocationSearchTerm={setLocationSearchTerm} fetchAddressList={fetchAddressList}  onSelectPlace={handleSetSearchPlace} showList={showList} formateData={formateData} />
             case 2:
-              return <BillingProviderInformation onNext={handleNext} onPrev={handlePrev} setShowList={setShowList} setFlag={setFlag} fetchAddressList={fetchAddressList} showList={showList} />
-          
+              return <BillingProviderInformation onNext={handleNext} onPrev={handlePrev} setLocationSearchTerm={setLocationSearchTerm} fetchAddressList={fetchAddressList}  onSelectPlace={handleSetSearchPlace} showList={showList} formateData={formateData}/>
             default:
               return null
-            }
+          }
         }
 
         return (

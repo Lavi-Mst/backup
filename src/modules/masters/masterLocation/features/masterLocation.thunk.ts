@@ -161,6 +161,7 @@ export const fetchLocationById = createAsyncThunk<
       }
 
       const data = await response.json() as PlaceDetailsResponse;
+    
       return data;
     } catch (error) {
       return rejectWithValue(

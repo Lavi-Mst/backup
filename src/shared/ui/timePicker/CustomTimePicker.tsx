@@ -190,7 +190,7 @@ const CustomTimePicker = ({
       {open && (
         <div
           className="
-            absolute z-50 mt-3
+            absolute z-30 mt-3
             flex overflow-hidden
             rounded-3xl border border-gray-200
             bg-white 

@@ -12,9 +12,8 @@ import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import InfoCard from '@/shared/ui/card/InfoCard'
 import { Building2, MapPin, Plus } from 'lucide-react'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
-import { useOpen } from '@/shared/hooks/useOpen'
 import TooltipText from '@/shared/components/tooltip/TooltipText'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import {
   archiveUnarchiveLocationThunk,
   getAllLocationsThunk,
@@ -22,6 +21,7 @@ import {
 import { useDebounce } from '@/shared/hooks/useDebounce'
 import type { LocationListI } from '../types/masterLocation.type'
 import { encryptId } from '@/shared/utils/crypto'
+import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -37,16 +37,6 @@ const MasterLocationPage = () => {
   const debouncedSearch = useDebounce(query.search, 500)
   const { loading, hasFetched, locationList } =
     useAppSelector((state) => state.masterLocation) || {}
-  const [archiveData, setArchiveData] = useState<{
-    id: string
-    isArchived: boolean
-  } | null>(null)
-
-  const {
-    isOpen: isConfirmationModalOpen,
-    openModal: openConfirmationModal,
-    closeModal: closeConfirmationModal,
-  } = useOpen()
 
   const getLocations = async () => {
     const isActive = query.filters?.includes('active')
@@ -71,6 +61,12 @@ const MasterLocationPage = () => {
       }),
     )
   }
+
+  const { archiveData, isOpen, closeModal, openArchiveModal, handleArchiveToggle } =
+    useArchiveAction({
+      archiveThunk: archiveUnarchiveLocationThunk,
+      onSuccess: getLocations,
+    })
 
   useEffect(() => {
     getLocations()
@@ -115,9 +111,7 @@ const MasterLocationPage = () => {
             size="sm"
             className="w-0 h-0"
             icon={pencilEdit}
-
             onClick={() => navigate(`/master-location/update/${encryptId(row?.id)}`)}
-
           />
           <Button
             iconOnly
@@ -125,30 +119,13 @@ const MasterLocationPage = () => {
             className="w-0 h-0"
             icon={archive}
             onClick={() => {
-              handleOpenArchiveModal(row.id, row?.isArchived)
+              openArchiveModal(row.id, row?.isArchived)
             }}
           />
         </div>
       ),
     },
   ]
-
-  const handleOpenArchiveModal = (id: string, isArchived: boolean) => {
-    setArchiveData({ id, isArchived })
-    openConfirmationModal()
-  }
-
-  const handleArchiveToggle = async (id: string) => {
-    const res = await dispatch(
-      archiveUnarchiveLocationThunk({ id, isArchived: !archiveData?.isArchived }),
-    ).unwrap()
-
-    if (res?.statusCode === 200) {
-      closeConfirmationModal()
-      setArchiveData(null)
-      getLocations()
-    }
-  }
 
   return (
     <div className="min-h-[87vh]  flex flex-col">
@@ -205,7 +182,7 @@ const MasterLocationPage = () => {
                   },
                   {
                     icon: archive,
-                    onClick: () => handleOpenArchiveModal(item.id, item.isArchived),
+                    onClick: () => openArchiveModal(item.id, item.isArchived),
                   },
                 ]}
               />
@@ -222,14 +199,11 @@ const MasterLocationPage = () => {
         </>
       )}
       <ConfirmationModal
-        isOpen={isConfirmationModalOpen}
-        closeModal={() => {
-          setArchiveData(null)
-          closeConfirmationModal()
-        }}
+        isOpen={isOpen}
+        closeModal={closeModal}
         onConfirm={() => {
           if (archiveData) {
-            handleArchiveToggle(archiveData.id)
+            handleArchiveToggle()
           }
         }}
         text={`Are you sure you want to ${archiveData?.isArchived ? 'unarchive' : 'archive'} this location?`}

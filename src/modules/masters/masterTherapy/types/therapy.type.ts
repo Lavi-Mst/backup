@@ -13,6 +13,7 @@ export interface FormValues {
   isActive:boolean
   description:string
   name:string
+  taxonomyCodeLabel?:string
 }
 
 
@@ -23,4 +24,5 @@ export const initialValues: FormValues = {
   isActive:true,
   description:"",
   name:"",
+  taxonomyCodeLabel:""
 }

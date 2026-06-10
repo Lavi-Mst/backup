@@ -10,9 +10,6 @@ import { getAllDropDownListThunk } from "../../masterLocation/features/masterLoc
 import FormikFormSelect from "@/shared/ui/form/FormikFormSelect"
 import FormikFormTextarea from "@/shared/ui/form/FormikFormTextarea"
 
-
-
-
 interface TherapyInformationProps {
     onNext?: () => void
 }
@@ -64,6 +61,21 @@ const TherapyInformation = ({
                         setFieldValue("taxonomyCodeLabel", option.label);
                     }}
                 />
+                {values?.taxonomyCodeLabel?.trim().toLowerCase() === "other" && (
+                    <div className="md:col-span-2">
+                        <FormikFormInput
+                            name="taxonomyCodeOther"
+                            label="Billing Provider Taxonomy Code"
+                            trim
+                            Required
+                            filterType="number"
+                            maxLength={10}
+                            className="h-10 !rounded-full"
+                            placeholder="Enter"
+                        />
+                    </div>
+                )}
+
 
                 {/* Description */}
                 <div className="md:col-span-2">
@@ -89,26 +101,12 @@ const TherapyInformation = ({
                     </label>
                 </div>
 
-                {/* Other Taxonomy */}
-                {values?.taxonomyCodeOther?.trim().toLowerCase() === "other" && (
-                    <div className="md:col-span-2">
-                        <FormikFormInput
-                            name="taxonomyCodeOther"
-                            label="Billing Provider Taxonomy Code"
-                            trim
-                            Required
-                            filterType="number"
-                            maxLength={10}
-                            className="h-10 !rounded-full"
-                            placeholder="Enter"
-                        />
-                    </div>
-                )}
             </div>
 
             {/* Submit Button */}
             <div className="flex justify-end">
                 <Button
+                    onClick={onNext}
                     type="submit"
                     btnStyle="Primary"
                     className="h-12 w-28 !rounded-3xl"

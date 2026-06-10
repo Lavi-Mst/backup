@@ -94,7 +94,7 @@ const MasterLocationPage = () => {
       accessor: 'facilityId',
       render: (row) => (
         <p className="text-sm text-black/70 max-w-[300px] truncate m-0">
-          {row.facilityId}
+          {row.facilityName}
         </p>
       ),
     },
@@ -190,7 +190,7 @@ const MasterLocationPage = () => {
                 description={item?.description}
                 fields={[
                   {
-                    value: item?.facilityId,
+                    value: item?.facilityName,
                     icon: <Building2 size={16} />,
                   },
                   {
@@ -201,7 +201,7 @@ const MasterLocationPage = () => {
                 actions={[
                   {
                     icon: pencilEdit,
-                    onClick: () => alert('Edit'),
+                    onClick:() => navigate(`/master-location/update/${encryptId(item?.id)}`),
                   },
                   {
                     icon: archive,

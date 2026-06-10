@@ -12,7 +12,7 @@ const useAddressSearch = ({
   const debounceSearch = useDebounce(searchValue, delay);
 
   const [showList, setShowList] = useState(false);
-  const lastSearchRef = useRef<string>("");
+  
   const dispatch = useAppDispatch();
 
 
@@ -26,11 +26,9 @@ const useAddressSearch = ({
         setShowList(false);
         return;
       }
-      if (lastSearchRef.current === debounceSearch) {
-      return;
-    }
+      
 
-    lastSearchRef.current = debounceSearch;
+  
 
       try {
         const data = await dispatch(

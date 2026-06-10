@@ -5,6 +5,36 @@ export interface MasterLocationStateI {
   loading: boolean
   hasFetched: boolean
   error: string | null
+  dropdownList: dropDownListData | null
+}
+
+interface dropDownListData {
+  taxonomyCode: TaxonomyCode[],
+  facility: Facility[],
+  country: Country[]
+  state: State[]
+}
+
+interface TaxonomyCode {
+  id: string,
+  code: string,
+  title: string
+}
+interface Facility {
+  id: string,
+  code: string,
+  title: string
+}
+interface Country {
+  id: string,
+  code: string,
+  title: string
+}
+interface State {
+  id: string,
+  code: string,
+  title: string,
+  countryId:string
 }
 
 export interface LocationListResponse {
@@ -17,6 +47,7 @@ export interface LocationListI {
   name: string
   description: string
   facilityId: string
+  facilityName:string
   facilityAddress: string
   isArchived: boolean
 }
@@ -29,7 +60,7 @@ export interface FormValues {
   startTime: string
   endTime: string
   description: string
-  name:string
+  name: string
 
   // step 2
   facilityId: string
@@ -43,16 +74,17 @@ export interface FormValues {
   facilityZipCode: string
 
   // step 3 
-  taxonomyCodeId:string
-  billingProviderTaxonomyCode?:string
-  billingNpiNumber:string
-  billingProviderName:string
-  billingAddress:string
-  billingAddressApt:string
-  billingCountryId:string
-  billingStateId:string
-  billingCity:string
-  billingZipCode:string
+  taxonomyCodeId: string
+  billingProviderTaxonomyCode?: string
+  billingNpiNumber: string
+  billingProviderName: string
+  billingAddress: string
+  billingAddressApt: string
+  billingCountryId: string
+  billingStateId: string
+  billingCity: string
+  billingZipCode: string
+  billingCodeLabel?: string
 }
 
 export const initialValues: FormValues = {
@@ -63,7 +95,7 @@ export const initialValues: FormValues = {
   startTime: "",
   endTime: "",
   description: "",
-  name:"",
+  name: "",
 
   facilityId: "",
   facilityNpiNumber: "",
@@ -75,23 +107,24 @@ export const initialValues: FormValues = {
   facilityStateId: "",
   facilityZipCode: "",
 
-  taxonomyCodeId : "",
-  billingProviderTaxonomyCode : "",
-  billingNpiNumber : "",
-  billingProviderName : "",
-  billingAddress : "",
-  billingAddressApt : "",
-  billingCountryId : "",
-  billingStateId : "",
-  billingCity : "",
-  billingZipCode : ""
+  taxonomyCodeId: "",
+  billingProviderTaxonomyCode: "",
+  billingNpiNumber: "",
+  billingProviderName: "",
+  billingAddress: "",
+  billingAddressApt: "",
+  billingCountryId: "",
+  billingStateId: "",
+  billingCity: "",
+  billingZipCode: "",
+  billingCodeLabel: ""
 
 }
 
 
 export interface PlaceDetailsResponse {
   formattedAddress: string;
-  addressComponents:NestedAddress[]
+  addressComponents: NestedAddress[]
   location: {
     latitude: number;
     longitude: number;
@@ -103,9 +136,9 @@ export interface PlaceDetailsResponse {
 }
 
 interface NestedAddress {
-languageCode:string
-longText:string
-types:string[]
+  languageCode: string
+  longText: string
+  types: string[]
 }
 
 export interface UseAddressSearchProps {

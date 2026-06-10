@@ -7,8 +7,8 @@ import { steps } from '../constants/steps.constant'
 import { useEffect, useState } from 'react'
 import { decryptId } from '@/shared/utils/crypto'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useAppDispatch } from '@/shared/hooks/hook'
-import { initialValues, type FormValues } from '../types/masterLocation.type'
+import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
+import { initialValues, type FormValues, type Suggestion } from '../types/masterLocation.type'
 import { Formik, type FormikProps } from 'formik'
 import { stepFields, stepSchemas } from '../validation/LocationSchema'
 import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
@@ -29,16 +29,17 @@ const AddUpdateLocation = () => {
   const { id } = useParams<{ id?: string }>()
   const [step, setStep] = useState(0)
   const navigate = useNavigate()
-  const [formateData, setFormateData] = useState({})
 
 
   const dispatch = useAppDispatch()
   const DEFAULT_ID = '00000000-0000-0000-0000-000000000000'
   const locationParamsId = id ? decryptId(id) : undefined
-  const [locationId, setlocationId] = useState(locationParamsId || DEFAULT_ID)
+  const [locationId, setLocationId] = useState(locationParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
   const [locationSearchTerm, setLocationSearchTerm] = useState("")
+  const { state, country } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+
 
   // fetching data
   useEffect(() => {
@@ -47,7 +48,7 @@ const AddUpdateLocation = () => {
       const res = await dispatch(locationGetById({ id: locationParamsId })).unwrap()
       const mapped = mapApiToForm(res.data)
       setFormInitialValues(mapped)
-      setlocationId(res.data.id)
+      setLocationId(res.data.id)
     }
     fetchLocation()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -73,8 +74,6 @@ const AddUpdateLocation = () => {
       await updateLocationAndForm(payload, formik, 1)
     },
     async (values, formik) => {
-  
-      console.log(values,"form 2")
 
       const payload = cleanPayload({
         id: locationId,
@@ -88,14 +87,15 @@ const AddUpdateLocation = () => {
         facilityStateId: values.facilityStateId,
         facilityZipCode: values.facilityZipCode,
       })
-      await updateLocationAndForm(payload, formik, 3)
+      await updateLocationAndForm(payload, formik, 2)
     },
     async (values, formik) => {
+      console.log(values)
 
       const payload = cleanPayload({
         id: locationId,
         taxonomyCodeId: values.taxonomyCodeId,
-        billingProviderTaxonomyCode: values.billingProviderTaxonomyCode || null,
+        billingProviderTaxonomyCode: values.billingProviderTaxonomyCode,
         billingNpiNumber: values.billingNpiNumber,
         billingAddress: values.billingAddress,
         billingAddressApt: values.billingAddressApt,
@@ -119,7 +119,7 @@ const AddUpdateLocation = () => {
     const res = await dispatch(locationCreateUpdateThunk(payload)).unwrap()
     if (res?.statusCode === 200) {
       const agency = res?.data?.agency
-      setlocationId(res?.data?.id)
+      setLocationId(res?.data?.id)
       setFormInitialValues((prev) => ({
         ...prev,
         ...mapApiToForm(agency, formik.values),
@@ -152,16 +152,64 @@ const AddUpdateLocation = () => {
         console.log(formik.errors)
 
         const { showList, fetchAddressList, setShowList } = useAddressSearch({ searchValue: locationSearchTerm, delay: 1000 })
-        const handleSetSearchPlace = async (item) => {
-          const res = await dispatch(
-            fetchLocationById({
-              placeId: item?.placePrediction?.placeId,
-            })
-          ).unwrap();
-          const formattedData = formatLocationData({ data:res}) 
-          setFormateData(formattedData)
-          setShowList(false);
-          formik.setFieldValue("facilityAddress", res?.displayName?.text);
+        const handleSetSearchPlace = async ({
+          item,
+          type,
+        }: {
+          item: Suggestion;
+          type: "facility" | "taxonomy";
+        }) => {
+          try {
+            const res = await dispatch(
+              fetchLocationById({
+                placeId: item?.placePrediction?.placeId,
+              })
+            ).unwrap();
+
+            const formattedData = formatLocationData({ data: res });
+            setShowList(false);
+            debugger
+
+            const stateData = state?.find(
+              s =>
+                s.title.toLowerCase() ===
+                formattedData?.administrative_area_level_1?.toLowerCase() ||
+                s.code.toLowerCase() ===
+                formattedData?.administrative_area_level_1?.toLowerCase()
+            );
+
+            const countryData = country?.find(
+              c =>
+                c.title.toLowerCase() ===
+                formattedData?.political?.toLowerCase() ||
+                c.code.toLowerCase() ===
+                formattedData?.political?.toLowerCase()
+            );
+
+            const address = res?.displayName?.text;
+            const city = formattedData?.locality;
+            const zipCode = formattedData?.postal_code;
+            const stateId = stateData?.id;
+            const countryId = countryData?.id;
+
+            if (type === "facility") {
+              formik.setFieldValue("facilityAddress", address);
+              formik.setFieldValue("facilityZipCode", zipCode);
+              formik.setFieldValue("facilityCountryId", countryId);
+              formik.setFieldValue("facilityStateId", stateId);
+              formik.setFieldValue("facilityCity", city);
+            }
+
+            if (type === "taxonomy") {
+              formik.setFieldValue("billingAddress", address);
+              formik.setFieldValue("billingZipCode", zipCode);
+              formik.setFieldValue("billingCountryId", countryId);
+              formik.setFieldValue("billingStateId", stateId);
+              formik.setFieldValue("billingCity", city);
+            }
+          } catch (error) {
+            console.error("Failed to fetch location:", error);
+          }
         };
         const handleNext = async () => {
           const errors = await formik.validateForm()
@@ -192,10 +240,10 @@ const AddUpdateLocation = () => {
           switch (step) {
             case 0:
               return <GeneralOfficeInformation onNext={handleNext} />
-              case 1:
-                return <FacilityServiceLocationInformation onNext={handleNext} onPrev={handlePrev} setLocationSearchTerm={setLocationSearchTerm} fetchAddressList={fetchAddressList}  onSelectPlace={handleSetSearchPlace} showList={showList} formateData={formateData} />
+            case 1:
+              return <FacilityServiceLocationInformation onNext={handleNext} onPrev={handlePrev} setLocationSearchTerm={setLocationSearchTerm} fetchAddressList={fetchAddressList} onSelectPlace={handleSetSearchPlace} showList={showList} />
             case 2:
-              return <BillingProviderInformation onNext={handleNext} onPrev={handlePrev} setLocationSearchTerm={setLocationSearchTerm} fetchAddressList={fetchAddressList}  onSelectPlace={handleSetSearchPlace} showList={showList} formateData={formateData}/>
+              return <BillingProviderInformation onNext={handleNext} onPrev={handlePrev} setLocationSearchTerm={setLocationSearchTerm} fetchAddressList={fetchAddressList} onSelectPlace={handleSetSearchPlace} showList={showList} />
             default:
               return null
           }

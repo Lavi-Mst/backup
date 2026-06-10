@@ -1,12 +1,16 @@
 import { createSlice, isAnyOf } from '@reduxjs/toolkit'
 import type { MasterLocationStateI } from '../types/masterLocation.type'
-import { getAllLocationsThunk } from './masterLocation.thunk'
+import { getAllDropDownListThunk, getAllLocationsThunk,  } from './masterLocation.thunk'
+
+
 
 const initialState: MasterLocationStateI = {
   locationList: null,
   loading: false,
   hasFetched: false,
   error: null,
+  dropdownList: null,
+
 }
 
 const masterLocationSlice = createSlice({
@@ -18,7 +22,10 @@ const masterLocationSlice = createSlice({
       .addCase(getAllLocationsThunk.fulfilled, (state, action) => {
         state.locationList = action.payload?.data
       })
-
+      .addCase(getAllDropDownListThunk.fulfilled, (state, action) => {
+        state.dropdownList = action.payload?.data
+      })
+     
       .addMatcher(isAnyOf(getAllLocationsThunk.pending), (state) => {
         state.loading = true
         state.error = null

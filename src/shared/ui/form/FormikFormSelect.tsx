@@ -11,12 +11,14 @@ interface FormikFormSelectProps {
   label?: string
   className?: string
   options: Option[]
-  Required?:boolean
+  Required?: boolean
   placeholder?: string
+  onChange?: (option: Option | null) => void;
 }
 
-const FormikFormSelect = ({ name, options, ...props }: FormikFormSelectProps) => {
+const FormikFormSelect = ({ name, options,onChange, ...props }: FormikFormSelectProps) => {
   const [field, meta, helpers] = useField<string | boolean>(name)
+
 
   const selectedOption = options.find((option) => option.value === field.value) ?? null
 
@@ -25,7 +27,10 @@ const FormikFormSelect = ({ name, options, ...props }: FormikFormSelectProps) =>
       {...props}
       options={options}
       value={selectedOption}
-      onChange={(option) => helpers.setValue(option?.value ?? '')}
+      onChange={(option) => {
+        helpers.setValue(option?.value ?? '')
+        onChange?.(option);
+      }}
       error={meta.touched ? meta.error : undefined}
     />
   )

@@ -25,7 +25,6 @@ const GeneralOfficeInformation = ({
           tooltipText=''
           className='text-2xl'
         />
-
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <FormikFormInput
@@ -39,7 +38,6 @@ const GeneralOfficeInformation = ({
           className="h-8 !rounded-3xl"
           placeholder="Tax ID"
         />
-
         <FormikFormInput
           name="phoneNo"
           label="Phone Number"
@@ -55,14 +53,11 @@ const GeneralOfficeInformation = ({
           label="Ext."
           trim
           filterType="number"
-          maxLength={10}
+          maxLength={LENGTH_CONSTANT.LIMIT.EXT}
           className="h-8 w-full !rounded-3xl"
           placeholder="Ext."
-        />
+          />
       </div>
-
-
-      {/* Start & End Time */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <CustomTimePicker
           name="startTime"
@@ -76,21 +71,18 @@ const GeneralOfficeInformation = ({
           label="End Time"
           placeholder="Select End Time"
           className="h-8"
-        />
+          />
       </div>
-
        <FormikFormInput
           name="name"
           label="Location Name"
           toolTip={"(Used for internal purposes only.Will not be displayed on claim)"}
+          maxLength={LENGTH_CONSTANT.LIMIT.MAX_ADDRESS}
           trimStart 
           Required
           className="h-8 w-full !rounded-3xl"
           placeholder="Location Name"
         />
-
-      {/* Description */}
-
       <FormikFormTextarea
         name="description"
         label="Description"
@@ -99,8 +91,6 @@ const GeneralOfficeInformation = ({
         placeholder="Enter description..."
         rows={3}
       />
-
-      {/* Button */}
       <div className="flex items-center justify-end pt-4">
         <Button
           onClick={onNext}

@@ -1,5 +1,9 @@
 import { LENGTH_CONSTANT } from "@/shared/constants/length_constant";
+
 import * as Yup from "yup";
+
+
+
 const convertToMinutes = (time: string) => {
   const [hours, minutes] = time.split(":").map(Number);
   return hours * 60 + minutes;
@@ -21,11 +25,10 @@ export const stepSchemas = [
       .required("Please enter phone numbed")
       .matches(/^[0-9]{10,15}$/, "Phone number is invalid"),
 
-    startTime: Yup.string()
-      .required("Start time is required"),
+    startTime: Yup.string(),
 
     endTime: Yup.string()
-      .required("End time is required")
+     
       .test(
         "is-after-start",
         "End time must be after start time",
@@ -100,12 +103,24 @@ export const stepSchemas = [
       "Zip Code is required"
     ),
   }),
+
+
   Yup.object().shape({
     taxonomyCodeId: Yup.string()
       .required('Taxonomy Code ID is required'),
+    billingCodeLabel: Yup.string(),
 
-    billingProviderTaxonomyCode: Yup.string()
-      .required('Billing Provider Taxonomy Code is required'),
+    billingProviderTaxonomyCode: Yup.string().when(
+      "billingCodeLabel",
+      {
+        is: (value?: string) =>
+          value?.trim().toLowerCase() === "other",
+        then: (schema) =>
+          schema.required("Billing Provider Taxonomy Code is required"),
+        otherwise: (schema) =>
+          schema.notRequired(),
+      }
+    ),
 
     billingNpiNumber: Yup.string().nullable(),
     billingProviderName: Yup.string().nullable(),

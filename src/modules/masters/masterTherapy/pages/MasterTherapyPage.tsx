@@ -8,71 +8,77 @@ import Pagination from '@/shared/ui/pagination/Pagination'
 import Table from '@/shared/ui/table/Table'
 import type { Column } from '@/shared/ui/table/table.types'
 import { useNavigate } from 'react-router-dom'
-import { useAppSelector } from '@/shared/hooks/hook'
+import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import InfoCard from '@/shared/ui/card/InfoCard'
 import { Plus } from 'lucide-react'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
-import { useOpen } from '@/shared/hooks/useOpen'
 import TooltipText from '@/shared/components/tooltip/TooltipText'
-
-interface TherapyI {
-  id: number
-  therapyName: string
-  description: string
-}
+import {
+  archiveUnarchiveTherapyThunk,
+  getAllTherapiesThunk,
+} from '../features/masterTherapy.thunk'
+import { useDebounce } from '@/shared/hooks/useDebounce'
+import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
+import { useEffect } from 'react'
+import { encryptId } from '@/shared/utils/crypto'
+import type { TherapyListI } from '../types/therapy.type'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
   { label: 'Inactive', value: 'inactive', group: 'status' },
-  { label: 'Archive', value: 'archive' },
-]
-
-const therapies: TherapyI[] = [
-  {
-    id: 1,
-    therapyName: 'Downtown Medical Center',
-    description: 'Multi-speciality healthcare facility with emergency services.',
-  },
-  {
-    id: 2,
-    therapyName: 'Green Valley Residency',
-    description: 'Premium residential apartments with modern amenities.',
-  },
-  {
-    id: 3,
-    therapyName: 'Tech Park Hub',
-    description: 'Corporate office space for IT and startup companies.',
-  },
-  {
-    id: 4,
-    therapyName: 'Sunrise Shopping Mall',
-    description: 'Large shopping complex with entertainment zone.',
-  },
-  {
-    id: 5,
-    therapyName: 'Blue Ocean Resort',
-    description: 'Luxury beachfront resort with spa and dining.',
-  },
+  { label: 'Archive', value: 'archive', group: 'archive' },
+  { label: 'UnArchive', value: 'unarchive', group: 'archive' },
 ]
 
 const MasterTherapyPage = () => {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
   const { query, setSearch, setFilters, setLimit, setPage } = useTableQuery()
+  const debouncedSearch = useDebounce(query.search, 500)
   const { loading, hasFetched, therapyList } =
     useAppSelector((state) => state.masterTherapy) || {}
 
-  const {
-    isOpen: isConfirmationModalOpen,
-    openModal: openConfirmationModal,
-    closeModal: closeConfirmationModal,
-  } = useOpen()
+  const getTherapies = async () => {
+    const isActive = query.filters?.includes('active')
+      ? true
+      : query.filters?.includes('inactive')
+        ? false
+        : undefined
 
-  const columns: Column<TherapyI>[] = [
+    const isArchived = query.filters?.includes('archive')
+      ? true
+      : query.filters?.includes('unarchive')
+        ? false
+        : undefined
+
+    dispatch(
+      getAllTherapiesThunk({
+        page: query.page,
+        limit: query.limit,
+        search: debouncedSearch,
+        ...(isActive !== undefined && { isActive }),
+        ...(isArchived !== undefined && { isArchived }),
+      }),
+    )
+  }
+
+  const { archiveData, isOpen, closeModal, openArchiveModal, handleArchiveToggle } =
+    useArchiveAction({
+      archiveThunk: archiveUnarchiveTherapyThunk,
+      onSuccess: getTherapies,
+    })
+
+  useEffect(() => {
+    getTherapies()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch, query.page, query.filters, query.limit])
+
+  const columns: Column<TherapyListI>[] = [
     {
       header: 'Therapy Name',
-      accessor: 'therapyName',
+      accessor: 'name',
       sortable: true,
-      render: (row) => <p className="text-black m-0">{row.therapyName}</p>,
+      render: (row) => <p className="text-black m-0">{row.name}</p>,
     },
     {
       header: 'Description',
@@ -84,23 +90,23 @@ const MasterTherapyPage = () => {
       accessor: 'id',
       className: 'text-right',
       headerClassName: 'text-right',
-      render: () => (
+      render: (row) => (
         <div className="flex justify-end gap-0">
           <Button
             iconOnly
             size="sm"
             className="w-0 h-0"
             icon={pencilEdit}
-            onClick={() => {
-              alert('Edit clicked')
-            }}
+            onClick={() => navigate(`/master-therapy/update/${encryptId(row?.id)}`)}
           />
           <Button
             iconOnly
             size="sm"
             className="w-0 h-0"
             icon={archive}
-            onClick={openConfirmationModal}
+            onClick={() => {
+              openArchiveModal(row.id, row?.isArchived)
+            }}
           />
         </div>
       ),
@@ -134,25 +140,26 @@ const MasterTherapyPage = () => {
       />
       {loading ? (
         <Loader />
-      ) : hasFetched && !therapyList ? (
+      ) : hasFetched && !therapyList?.data?.length ? (
         <p>Data not found</p>
       ) : (
         <>
-          <Table columns={columns} data={therapies} />
+          <Table columns={columns} data={therapyList?.data || []} />
           <Box
-            data={therapies}
+            data={therapyList?.data || []}
             renderCard={(item) => (
               <InfoCard
-                title={item.therapyName}
-                description={item.description}
+                title={item?.name}
+                description={item?.description}
                 actions={[
                   {
                     icon: pencilEdit,
-                    onClick: () => alert('Edit'),
+                    onClick: () =>
+                      navigate(`/master-therapy/update/${encryptId(item?.id)}`),
                   },
                   {
                     icon: archive,
-                    onClick: openConfirmationModal,
+                    onClick: () => openArchiveModal(item.id, item.isArchived),
                   },
                 ]}
               />
@@ -169,14 +176,15 @@ const MasterTherapyPage = () => {
         </>
       )}
       <ConfirmationModal
-        isOpen={isConfirmationModalOpen}
-        closeModal={closeConfirmationModal}
+        isOpen={isOpen}
+        closeModal={closeModal}
         onConfirm={() => {
-          alert('Archive confirmed')
-          closeConfirmationModal()
+          if (archiveData) {
+            handleArchiveToggle()
+          }
         }}
-        text="Are you sure you want to archive this therapy?"
-        title="Archive Therapy"
+        text={`Are you sure you want to ${archiveData?.isArchived ? 'unarchive' : 'archive'} this therapy?`}
+        title={` ${archiveData?.isArchived ? 'Unarchive' : 'Archive'} therapy`}
         showCloseIcon={false}
         confirmText="Yes"
         cancelText="No"

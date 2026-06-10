@@ -141,15 +141,15 @@ const AddUpdateTherapy = () => {
         return (
           <div className=''>
             <PageHeader
-              title="Add Location"
+              title="Add Therapy"
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
-                { label: 'Master Location', href: '/master-therapy' },
-                { label: 'Add Location', href: '/master-therapy/add' },
+                { label: 'Master Therapy', href: '/master-therapy' },
+                { label: 'Add Therapy', href: '/master-therapy/add' },
               ]}
               showBackButton
-              handleBackButton={() => navigate('/master-location')}
+              handleBackButton={() => navigate('/master-therapy')}
             />
             <div className="flex gap-3">
               {!isMobile && (

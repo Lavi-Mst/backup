@@ -18,7 +18,7 @@ Yup.object().shape({
       }
     ),
 
-    name: Yup.string().nullable(),
+    name: Yup.string().required("Please enter Therapy Name").nullable(),
     description: Yup.string().nullable(),
     isActive: Yup.boolean().nullable(),
     

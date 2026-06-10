@@ -15,7 +15,7 @@ import type {
 
 export const getAllLocationsThunk = createAsyncThunk<
   ApiResponseI<LocationListResponse>,
-  GetLocationListPayload 
+  GetLocationListPayload
 >('getAllLocationsThunk/get', async (payload, { rejectWithValue }) => {
   try {
     const queryParams = buildQueryParams(payload)
@@ -90,13 +90,13 @@ export const locationCreateUpdateThunk = createAsyncThunk<
 
 
 export const fetchPlaceSuggestions = createAsyncThunk<
-  PlacesAutocompleteResponse, 
-  { searchText: string },     
+  PlacesAutocompleteResponse,
+  { searchText: string },
   { rejectValue: string }
 >(
   "places/fetchSuggestions",
-  
-  async ({searchText}, { rejectWithValue }) => {
+
+  async ({ searchText }, { rejectWithValue }) => {
     try {
       const response = await fetch(
         "https://places.googleapis.com/v1/places:autocomplete",
@@ -121,7 +121,7 @@ export const fetchPlaceSuggestions = createAsyncThunk<
 
       const data = await response.json();
 
-      return  data
+      return data
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
         const err = error as AxiosError<ApiErrorI>
@@ -161,7 +161,7 @@ export const fetchLocationById = createAsyncThunk<
       }
 
       const data = await response.json() as PlaceDetailsResponse;
-    
+
       return data;
     } catch (error) {
       return rejectWithValue(
@@ -198,3 +198,34 @@ export const locationGetById = createAsyncThunk<
     })
   }
 })
+
+
+export const getAllDropDownListThunk = createAsyncThunk<
+  ApiResponseI<any>,
+  { fields: string },
+  { rejectValue: ApiErrorI }
+>(
+  'location/getAllDropDownListThunk',
+  async ({ fields }, { rejectWithValue }) => {
+    try {
+      const response = await apiClient.get<ApiResponseI<any>>(
+  `${MASTER_LOCATION_API.GET_ALL_DROP_DOWN_LIST}?fields=${fields}`
+);
+
+      return response.data
+    } catch (error: unknown) {
+      if (axios.isAxiosError(error)) {
+        const err = error as AxiosError<ApiErrorI>
+
+        return rejectWithValue(
+          err.response?.data ?? { message: 'Something went wrong' }
+        )
+      }
+
+      return rejectWithValue({
+        message: 'Unexpected error occurred',
+      })
+    }
+  }
+)
+

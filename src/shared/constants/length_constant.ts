@@ -8,10 +8,13 @@ export const LENGTH_CONSTANT = {
     ROLE_NAME:100,
     MAX_NUMBER: 15,
     MAX_NAME: 100,
+    FACILITY_NAME:200,
     DESCRIPTION: 300,
     MAX_ADDRESS: 150,
+    MAX_CITY:50,
     MAX_APT_UNIT: 150,
     ZIP_CODE: 10,
+    NPI_NO:10,
     PHONE: 10,
     FAX: 15,
     TAX_ID:9,
@@ -20,4 +23,4 @@ export const LENGTH_CONSTANT = {
     MIN_LENGTH :3,
     MAX_IMAGE_SIZE: 5,
   },
-}
+} as const 

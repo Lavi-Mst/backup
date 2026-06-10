@@ -3,7 +3,11 @@ type AnyObject = Record<string, unknown>
 export const cleanPayload = <T extends AnyObject>(obj: T): T => {
   return Object.fromEntries(
     Object.entries(obj).map(([key, value]) => {
-      if (value === '') return [key, undefined]
+      if (typeof value === 'string') {
+        const trimmedValue = value.trim()
+
+        return [key, trimmedValue === '' ? undefined : trimmedValue]
+      }
 
       if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
         return [key, cleanPayload(value as AnyObject)]

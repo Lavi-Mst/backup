@@ -1,17 +1,11 @@
-
-
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
-
-
 import useMediaQuery from '@/shared/hooks/useMediaQuery'
 import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
 import { useEffect, useState } from 'react'
 import { decryptId } from '@/shared/utils/crypto'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch } from '@/shared/hooks/hook'
-
 import { Formik, type FormikProps } from 'formik'
-
 import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
 import { cleanPayload } from '@/shared/utils/cleanPayload'
 import { mapApiToForm } from './utils/mapApiToForm'
@@ -20,8 +14,6 @@ import { initialValues, type FormValues } from '../types/therapy.type'
 import { stepFields, stepSchemas } from '../validation/therapySchema'
 import { steps } from '../constants/steps.constant'
 import { therapyCreateUpdateThunk, therapyGetById } from '../features/masterTherapy.thunk'
-
-
 
 type StepApi = (
   values: Partial<FormValues>,
@@ -49,8 +41,6 @@ const AddUpdateTherapy = () => {
     fetchTherapy()
   }, [])
 
-
-
   const stepApis: StepApi[] = [
     //step1: GeneralOfficeInformation
     async (values, formik) => {
@@ -61,7 +51,7 @@ const AddUpdateTherapy = () => {
         taxonomyCodeOther: values.taxonomyCodeOther,
         name: values.name,
         description: values.description,
-        isActive: values.isActive
+        isActive: values.isActive,
       })
       await updateTherapyAndForm(payload, formik, 3)
     },
@@ -84,7 +74,6 @@ const AddUpdateTherapy = () => {
         ...mapApiToForm(agency, formik.values),
       }))
 
-
       if (nextStep !== undefined) {
         if (nextStep === 3) {
           handleBack()
@@ -99,7 +88,7 @@ const AddUpdateTherapy = () => {
       initialValues={formInitialValues}
       validationSchema={stepSchemas[step]}
       enableReinitialize={true}
-      onSubmit={() => { }}
+      onSubmit={() => {}}
     >
       {(formik) => {
         console.log(formik.values)
@@ -139,17 +128,17 @@ const AddUpdateTherapy = () => {
         }
 
         return (
-          <div className=''>
+          <div className="">
             <PageHeader
-              title="Add Location"
+              title="Add Therapy"
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
-                { label: 'Master Location', href: '/master-therapy' },
-                { label: 'Add Location', href: '/master-therapy/add' },
+                { label: 'Master Therapy', href: '/master-therapy' },
+                { label: 'Add Therapy', href: '/master-therapy/add' },
               ]}
               showBackButton
-              handleBackButton={() => navigate('/master-location')}
+              handleBackButton={() => navigate('/master-therapy')}
             />
             <div className="flex gap-3">
               {!isMobile && (
@@ -172,9 +161,7 @@ const AddUpdateTherapy = () => {
                     {renderStep()}
                   </MobileStepper>
                 ) : (
-                  <div className=" h-[75vh] w-full overflow-y-auto">
-                    {renderStep()}
-                  </div>
+                  <div className=" h-[75vh] w-full overflow-y-auto">{renderStep()}</div>
                 )}
               </div>
             </div>

@@ -1,5 +1,6 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice, isAnyOf } from '@reduxjs/toolkit'
 import type { MasterTherapyStateI } from '../types/therapy.type'
+import { getAllTherapiesThunk } from './masterTherapy.thunk'
 
 const initialState: MasterTherapyStateI = {
   therapyList: null,
@@ -12,24 +13,26 @@ const masterTherapySlice = createSlice({
   name: 'masterTherapy',
   initialState,
   reducers: {},
-  // extraReducers: (builder) => {
-  //   builder
-  //     .addCase(masterTherapyThunk.fulfilled, (state, action) => {
-  //       state.therapyList = action.payload
-  //     })
+  extraReducers: (builder) => {
+    builder
+      .addCase(getAllTherapiesThunk.fulfilled, (state, action) => {
+        state.therapyList = action.payload?.data
+      })
 
-  //     .addMatcher(isAnyOf(masterTherapyThunk.pending), (state) => {
-  //       state.loading = true
-  //       state.error = null
-  //     })
-  //     .addMatcher(isAnyOf(masterTherapyThunk.fulfilled), (state) => {
-  //       state.loading = false
-  //     })
-  //     .addMatcher(isAnyOf(masterTherapyThunk.rejected), (state, action) => {
-  //       state.loading = false
-  //       state.error = action.error?.message ?? 'failed.'
-  //     })
-  // },
+      .addMatcher(isAnyOf(getAllTherapiesThunk.pending), (state) => {
+        state.loading = true
+        state.error = null
+      })
+      .addMatcher(isAnyOf(getAllTherapiesThunk.fulfilled), (state) => {
+        state.loading = false
+        state.hasFetched = true
+      })
+      .addMatcher(isAnyOf(getAllTherapiesThunk.rejected), (state, action) => {
+        state.loading = false
+        state.hasFetched = true
+        state.error = action.error?.message ?? 'failed.'
+      })
+  },
 })
 
 export default masterTherapySlice.reducer

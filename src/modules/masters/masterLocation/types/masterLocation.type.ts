@@ -75,7 +75,7 @@ export interface FormValues {
 
   // step 3 
   taxonomyCodeId: string
-  billingProviderTaxonomyCode?: string
+  billingProviderTaxonomyCode?: string | null
   billingNpiNumber: string
   billingProviderName: string
   billingAddress: string

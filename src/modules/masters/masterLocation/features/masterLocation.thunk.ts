@@ -124,10 +124,9 @@ export const fetchPlaceSuggestions = createAsyncThunk<
       return data
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
-        const err = error as AxiosError<ApiErrorI>
-        return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
+        return rejectWithValue(error.response?.data ?? { message: 'Something went wrong' })
       }
-      return rejectWithValue({ message: 'Unexpected error occurred' })
+     
     }
   }
 );

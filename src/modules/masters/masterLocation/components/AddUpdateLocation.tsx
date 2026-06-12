@@ -38,7 +38,7 @@ const AddUpdateLocation = () => {
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
   const [locationSearchTerm, setLocationSearchTerm] = useState("")
-  const { state, country } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+  const { state, country, taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
 
 
   // fetching data
@@ -48,11 +48,14 @@ const AddUpdateLocation = () => {
       const res = await dispatch(locationGetById({ id: locationParamsId })).unwrap()
       const mapped = mapApiToForm(res.data)
       setFormInitialValues(mapped)
+      const completionStep = res.data.completionStep
+      setStep(completionStep ?? 0)
       setLocationId(res.data.id)
     }
     fetchLocation()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
 
 
 
@@ -69,6 +72,7 @@ const AddUpdateLocation = () => {
         name: values.name,
         phoneNo: values.phoneNo,
         startTime: values.startTime,
+        completionStep: "1"
 
       })
       await updateLocationAndForm(payload, formik, 1)
@@ -86,16 +90,22 @@ const AddUpdateLocation = () => {
         facilityCity: values.facilityCity,
         facilityStateId: values.facilityStateId,
         facilityZipCode: values.facilityZipCode,
+        completionStep: "2"
       })
       await updateLocationAndForm(payload, formik, 2)
     },
     async (values, formik) => {
-      console.log(values)
 
-      const payload = cleanPayload({
+      const existingTaxonomyCode = taxonomyCode?.find(
+        item =>
+          item.id === values?.taxonomyCodeId &&
+          item.code?.toLowerCase().includes("other"))
+      const payload = ({
         id: locationId,
         taxonomyCodeId: values.taxonomyCodeId,
-        billingProviderTaxonomyCode: values.billingProviderTaxonomyCode,
+        billingProviderTaxonomyCode: !!existingTaxonomyCode
+          ? values.billingProviderTaxonomyCode
+          : null,
         billingNpiNumber: values.billingNpiNumber,
         billingAddress: values.billingAddress,
         billingAddressApt: values.billingAddressApt,
@@ -103,7 +113,8 @@ const AddUpdateLocation = () => {
         billingCity: values.billingCity,
         billingStateId: values.billingStateId,
         billingZipCode: values.billingZipCode,
-      })
+
+      });
       await updateLocationAndForm(payload, formik, 3)
     },
   ]
@@ -148,9 +159,7 @@ const AddUpdateLocation = () => {
       onSubmit={() => { }}
     >
       {(formik) => {
-        console.log(formik.values)
-        console.log(formik.errors)
-
+   
         const { showList, fetchAddressList, setShowList } = useAddressSearch({ searchValue: locationSearchTerm, delay: 1000 })
         const handleSetSearchPlace = async ({
           item,
@@ -168,7 +177,7 @@ const AddUpdateLocation = () => {
 
             const formattedData = formatLocationData({ data: res });
             setShowList(false);
-            debugger
+
 
             const stateData = state?.find(
               s =>
@@ -214,6 +223,7 @@ const AddUpdateLocation = () => {
         const handleNext = async () => {
           const errors = await formik.validateForm()
           const currentFields = stepFields[step]
+          
 
           const hasErrors = currentFields.some(
             (field) => !!errors[field as keyof FormValues],

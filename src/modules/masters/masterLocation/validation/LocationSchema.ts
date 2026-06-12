@@ -28,7 +28,7 @@ export const stepSchemas = [
     startTime: Yup.string(),
 
     endTime: Yup.string()
-     
+
       .test(
         "is-after-start",
         "End time must be after start time",
@@ -111,14 +111,16 @@ export const stepSchemas = [
     billingCodeLabel: Yup.string(),
 
     billingProviderTaxonomyCode: Yup.string().when(
-      "billingCodeLabel",
-      {
-        is: (value?: string) =>
-          value?.trim().toLowerCase() === "other",
-        then: (schema) =>
-          schema.required("Billing Provider Taxonomy Code is required"),
-        otherwise: (schema) =>
-          schema.notRequired(),
+      ["billingCodeLabel"],
+      ([billingCodeLabel], schema) => {
+        const isOther =
+          billingCodeLabel?.trim()?.toLowerCase() === "other";
+
+        return isOther
+          ? schema.required(
+            "Billing Provider Taxonomy Code is required"
+          )
+          : schema.notRequired();
       }
     ),
 
@@ -142,5 +144,5 @@ export const stepFields = [
     'taxId',
   ],
   ['facilityId', 'facilityNpiNumber', 'facilityName', 'facilityAddress', 'facilityAddressApt', 'facilityCountryId', 'facilityCity', 'facilityStateId', 'facilityZipCode'],
-  ['taxonomyCodeId', 'billingProviderTaxonomyCode', 'billingNpiNumber', 'billingProviderName', 'billingAddress', 'billingAddressApt', 'billingCountryId', 'billingStateId', 'billingCity', 'billingZipCode']
+  ['taxonomyCodeId', 'billingProviderTaxonomyCode', 'billingNpiNumber', 'billingProviderName', 'billingAddress', 'billingAddressApt', 'billingCountryId', 'billingStateId', 'billingCity', 'billingZipCode', 'billingCodeLabel']
 ]

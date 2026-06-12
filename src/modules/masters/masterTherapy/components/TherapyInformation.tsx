@@ -19,10 +19,21 @@ const TherapyInformation = ({
 }: TherapyInformationProps) => {
     const { isValid, isSubmitting, setFieldValue, values } = useFormikContext<FormValues>()
     const dispatch = useAppDispatch()
+
     const { taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+
+    const existingTaxonomyCode = taxonomyCode?.find(
+        item =>
+            item.id === values?.taxonomyCodeId &&
+            item.code?.toLowerCase().includes("other")
+    );
+
+    const shouldShowTaxonomyField =
+        values?.taxonomyCodeLabel?.trim()?.toLowerCase() === "other" ||
+        !!existingTaxonomyCode;
     useEffect(() => {
         dispatch(getAllDropDownListThunk({ fields: "taxonomyCode" }))
-    }, [dispatch])
+    }, [dispatch,values])
     return (
         <div className="space-y-5 md:px-14">
             <PageHeader
@@ -58,10 +69,12 @@ const TherapyInformation = ({
                         })) || []
                     }
                     onChange={(option: any) => {
+                       
                         setFieldValue("taxonomyCodeLabel", option.label);
                     }}
+                   
                 />
-                {values?.taxonomyCodeLabel?.trim().toLowerCase() === "other" && (
+                {shouldShowTaxonomyField && (
                     <div className="md:col-span-2">
                         <FormikFormInput
                             name="taxonomyCodeOther"

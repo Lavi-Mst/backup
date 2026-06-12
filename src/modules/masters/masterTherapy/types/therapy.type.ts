@@ -21,7 +21,7 @@ export interface TherapyListI {
 
 export interface FormValues {
   taxonomyCodeId: string
-  taxonomyCodeOther?: string
+  taxonomyCodeOther: string|null
   isActive: boolean
   description: string
   name: string
@@ -30,7 +30,7 @@ export interface FormValues {
 
 export const initialValues: FormValues = {
   taxonomyCodeId: '',
-  taxonomyCodeOther: '',
+  taxonomyCodeOther: null,
   isActive: true,
   description: '',
   name: '',

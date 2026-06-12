@@ -33,8 +33,6 @@ const FacilityServiceLocationInformation = ({
     fetchAddressList,
     showList,
     onSelectPlace,
-
-
     setLocationSearchTerm
 }: FacilityServiceLocationInformationProps) => {
 

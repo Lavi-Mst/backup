@@ -8,15 +8,10 @@ import { useEffect } from "react"
 import PageHeader from "@/shared/components/pageHeader/PageHeader"
 import { useAppDispatch, useAppSelector } from "@/shared/hooks/hook"
 import { getAllDropDownListThunk } from "../../../features/masterLocation.thunk"
-
-
-
 type SelectedPlace = {
     item: Suggestion;
     type: "facility" | "taxonomy";
-};
-
-interface BillingProviderInformationProps {
+}; interface BillingProviderInformationProps {
     onNext: () => void
     onPrev: () => void
     fetchAddressList: Suggestion[]
@@ -25,8 +20,6 @@ interface BillingProviderInformationProps {
     setLocationSearchTerm: (arg: string) => void
 
 }
-
-
 const BillingProviderInformation = ({
     onNext,
     onPrev,
@@ -35,13 +28,22 @@ const BillingProviderInformation = ({
     onSelectPlace,
     setLocationSearchTerm
 }: BillingProviderInformationProps) => {
-
     const { isValid, isSubmitting, setFieldValue, values } = useFormikContext<FormValues>()
     const dispatch = useAppDispatch()
     const { country, state, taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+    const existingTaxonomyCode = taxonomyCode?.find(
+        item =>
+            item.id === values?.taxonomyCodeId &&
+            item.code?.toLowerCase().includes("other")
+    );
+
+    const shouldShowTaxonomyField =
+        values?.billingCodeLabel?.trim()?.toLowerCase() === "other" ||
+        !!existingTaxonomyCode;
+
     useEffect(() => {
         dispatch(getAllDropDownListThunk({ fields: "state,country,taxonomyCode" }))
-    }, [dispatch])
+    }, [dispatch, values])
     return (
         <div className=" relative space-y-3 md:px-14">
             <div className="flex items-center gap-2">
@@ -71,7 +73,7 @@ const BillingProviderInformation = ({
                         setFieldValue("billingCodeLabel", option.label);
                     }}
                 />
-                {values?.billingCodeLabel?.trim().toLowerCase() === "other" && (
+                {shouldShowTaxonomyField && (
                     <FormikFormInput
                         name="billingProviderTaxonomyCode"
                         label="Billing Provider Taxonomy Code"
@@ -83,7 +85,6 @@ const BillingProviderInformation = ({
                         placeholder="Enter"
                     />
                 )}
-
                 <FormikFormInput
                     name="billingNpiNumber"
                     label="Billing NPI Number / Box 33a"
@@ -93,7 +94,6 @@ const BillingProviderInformation = ({
                     className="h-8 !rounded-full"
                     placeholder="Enter"
                 />
-
             </div>
             {/* Facility Name */}
             <FormikFormInput
@@ -104,7 +104,6 @@ const BillingProviderInformation = ({
                 className="h-8 !rounded-full"
                 placeholder="Enter"
             />
-
             {/* Location */}
             <FormikFormInput
                 name="billingAddress"
@@ -130,9 +129,6 @@ const BillingProviderInformation = ({
                     ))}
                 </div>
             )}
-
-
-
             {/* Apt + Country */}
             <div className=" grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <FormikFormInput
@@ -154,10 +150,7 @@ const BillingProviderInformation = ({
                         value: state.id,
                     })) || []}
                 />
-
-
             </div>
-
             {/* City + State + ZIP */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 <FormikFormInput
@@ -180,8 +173,6 @@ const BillingProviderInformation = ({
                         value: state.id,
                     })) || []}
                 />
-
-
                 <FormikFormInput
                     name="billingZipCode"
                     label="ZIP Code"
@@ -193,7 +184,6 @@ const BillingProviderInformation = ({
                     placeholder="Enter"
                 />
             </div>
-
             {/* Buttons */}
             <div className="flex items-center justify-between md:justify-end gap-3 pt-6">
                 <Button
@@ -204,7 +194,6 @@ const BillingProviderInformation = ({
                     className="h-8 w-full md:w-[120px]"
                     buttonText="Previous"
                 />
-
                 <Button
                     onClick={onNext}
                     disabled={!isValid && isSubmitting}

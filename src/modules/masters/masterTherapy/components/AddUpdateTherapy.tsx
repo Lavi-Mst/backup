@@ -14,6 +14,7 @@ import { initialValues, type FormValues } from '../types/therapy.type'
 import { stepFields, stepSchemas } from '../validation/therapySchema'
 import { steps } from '../constants/steps.constant'
 import { therapyCreateUpdateThunk, therapyGetById } from '../features/masterTherapy.thunk'
+import { getAllDropDownListThunk } from '../../masterLocation/features/masterLocation.thunk'
 
 type StepApi = (
   values: Partial<FormValues>,
@@ -32,6 +33,7 @@ const AddUpdateTherapy = () => {
   const { taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
 
   useEffect(() => {
+    dispatch(getAllDropDownListThunk({ fields: "taxonomyCode" }))
     const fetchTherapy = async () => {
       if (!therapyParamsId) return
       const res = await dispatch(therapyGetById({ id: therapyParamsId })).unwrap()
@@ -40,7 +42,8 @@ const AddUpdateTherapy = () => {
       setTherapyId(res.data.id)
     }
     fetchTherapy()
-  }, [])
+
+  }, [dispatch])
 
   const stepApis: StepApi[] = [
 
@@ -73,7 +76,7 @@ const AddUpdateTherapy = () => {
   ) => {
     const res = await dispatch(therapyCreateUpdateThunk(payload)).unwrap()
     if (res?.statusCode === 200) {
-      const agency = res?.data?.agency
+      const agency = res?.data
       setTherapyId(res?.data?.id)
       setFormInitialValues((prev) => ({
         ...prev,
@@ -98,7 +101,7 @@ const AddUpdateTherapy = () => {
       onSubmit={() => { }}
     >
       {(formik) => {
-        console.log("errors", formik.errors)
+        // console.log("errors", formik.errors)
      
        
         const handleNext = async () => {

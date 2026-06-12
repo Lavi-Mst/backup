@@ -7,8 +7,11 @@ import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
 import type { AxiosError } from 'axios'
 import axios from 'axios'
 import type {
+
+  dropDownListData,
   GetLocationListPayload,
   LocationListResponse,
+  LocationResponseI,
   PlaceDetailsResponse,
   PlacesAutocompleteResponse,
 } from '../types/masterLocation.type'
@@ -53,28 +56,13 @@ export const archiveUnarchiveLocationThunk = createAsyncThunk<
   }
 })
 
-
-
-// export const masterLocationThunk = createAsyncThunk<any, any>(
-//   'masterLocation/get',
-//   async (payload, { rejectWithValue }) => {
-//     try {
-//       const response = await apiClient.publicPost(MASTER_LOCATION_API.GET, payload)
-//       return response.data
-//     } catch (error: any) {
-//       return rejectWithValue(error.response?.data)
-//     }
-//   },
-// )
-// placesThunk.js
-
 export const locationCreateUpdateThunk = createAsyncThunk<
-  ApiResponseI<any>,
+  ApiResponseI<LocationResponseI>,
   unknown,
   { rejectValue: ApiErrorI }
 >('locationCreateUpdateThunk', async (payload, { rejectWithValue }) => {
   try {
-    const response = await apiClient.post<ApiResponseI<any>, unknown>(
+    const response = await apiClient.post<ApiResponseI<LocationResponseI>, unknown>(
       MASTER_LOCATION_API.CREATE_UPDATE_LOCATIONS,
       payload,
     )
@@ -172,12 +160,12 @@ export const fetchLocationById = createAsyncThunk<
 
 
 export const locationGetById = createAsyncThunk<
-  ApiResponseI<any>,
+  ApiResponseI<LocationResponseI>,
   { id: string },
   { rejectValue: ApiErrorI }
 >('locationGetById', async ({ id }, { rejectWithValue }) => {
   try {
-    const response = await apiClient.get<ApiResponseI<any>>(
+    const response = await apiClient.get<ApiResponseI<LocationResponseI>>(
       `${MASTER_LOCATION_API.GET_LOCATION_BY_ID}/${id}`,
     )
 
@@ -200,14 +188,14 @@ export const locationGetById = createAsyncThunk<
 
 
 export const getAllDropDownListThunk = createAsyncThunk<
-  ApiResponseI<any>,
+  ApiResponseI<dropDownListData>,
   { fields: string },
   { rejectValue: ApiErrorI }
 >(
   'location/getAllDropDownListThunk',
   async ({ fields }, { rejectWithValue }) => {
     try {
-      const response = await apiClient.get<ApiResponseI<any>>(
+      const response = await apiClient.get<ApiResponseI<dropDownListData>>(
   `${MASTER_LOCATION_API.GET_ALL_DROP_DOWN_LIST}?fields=${fields}`
 );
 

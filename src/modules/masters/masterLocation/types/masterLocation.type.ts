@@ -8,7 +8,7 @@ export interface MasterLocationStateI {
   dropdownList: dropDownListData | null
 }
 
-interface dropDownListData {
+export interface dropDownListData {
   taxonomyCode: TaxonomyCode[],
   facility: Facility[],
   country: Country[]
@@ -34,7 +34,7 @@ interface State {
   id: string,
   code: string,
   title: string,
-  countryId:string
+  countryId: string
 }
 
 export interface LocationListResponse {
@@ -47,7 +47,7 @@ export interface LocationListI {
   name: string
   description: string
   facilityId: string
-  facilityName:string
+  facilityName: string
   facilityAddress: string
   isArchived: boolean
 }
@@ -135,7 +135,7 @@ export interface PlaceDetailsResponse {
   };
 }
 
-interface NestedAddress {
+export interface NestedAddress {
   languageCode: string
   longText: string
   types: string[]
@@ -177,3 +177,48 @@ export type GetLocationListPayload = {
   search?: string
   isActive?: boolean
 }
+
+
+export interface LocationResponseI {
+  id: string;
+  name: string;
+  taxId: string;
+  phoneNo: string;
+  ext: string;
+  startTime: string;
+  endTime: string;
+  description: string;
+
+  facilityId: string;
+  facilityName: string;
+  facilityNpiNumber: string;
+  facilityAddress: string;
+  facilityAddressApt: string;
+  facilityCountryId: string;
+  facilityStateId: string;
+  facilityCity: string;
+  facilityZipCode: string;
+
+  taxonomyCodeId: string;
+  billingProviderTaxonomyCode: string;
+  billingNpiNumber: string;
+  billingProviderName: string;
+  billingAddress: string;
+  billingAddressApt: string;
+  billingCountryId: string;
+  billingStateId: string;
+  billingCity: string;
+  billingZipCode: string;
+
+  completionStep: number;
+  totalSteps: number;
+
+  isArchived: boolean;
+
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type SelectOption = {
+  label: string;
+};

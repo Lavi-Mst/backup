@@ -4,10 +4,10 @@ import FormikFormInput from "@/shared/ui/form/FormikFormInput"
 import FormikFormSelect from "@/shared/ui/form/FormikFormSelect"
 import { useFormikContext } from "formik"
 import type { FormValues, Suggestion } from "../../../types/masterLocation.type"
-import { useEffect } from "react"
+
 import PageHeader from "@/shared/components/pageHeader/PageHeader"
-import { useAppDispatch, useAppSelector } from "@/shared/hooks/hook"
-import { getAllDropDownListThunk } from "../../../features/masterLocation.thunk"
+import {  useAppSelector } from "@/shared/hooks/hook"
+import type { SelectOption } from "@/modules/masters/masterTherapy/types/therapy.type"
 type SelectedPlace = {
     item: Suggestion;
     type: "facility" | "taxonomy";
@@ -29,7 +29,7 @@ const BillingProviderInformation = ({
     setLocationSearchTerm
 }: BillingProviderInformationProps) => {
     const { isValid, isSubmitting, setFieldValue, values } = useFormikContext<FormValues>()
-    const dispatch = useAppDispatch()
+
     const { country, state, taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
     const existingTaxonomyCode = taxonomyCode?.find(
         item =>
@@ -41,9 +41,7 @@ const BillingProviderInformation = ({
         values?.billingCodeLabel?.trim()?.toLowerCase() === "other" ||
         !!existingTaxonomyCode;
 
-    useEffect(() => {
-        dispatch(getAllDropDownListThunk({ fields: "state,country,taxonomyCode" }))
-    }, [dispatch, values])
+  
     return (
         <div className=" relative space-y-3 md:px-14">
             <div className="flex items-center gap-2">
@@ -62,15 +60,15 @@ const BillingProviderInformation = ({
                     className="h-8 !rounded-full"
                     Required
                     options={
-                        taxonomyCode?.map((item: any) => ({
+                        taxonomyCode?.map((item: {title:string,id:string,code:string}) => ({
                             label: [item.code, item.title?.replace(/\./g, '')]
                                 .filter(Boolean)
                                 .join('-'),
                             value: item.id,
                         })) || []
                     }
-                    onChange={(option: any) => {
-                        setFieldValue("billingCodeLabel", option.label);
+                    onChange={(option: SelectOption| null ) => {
+                        setFieldValue("billingCodeLabel", option?.label ?? "");
                     }}
                 />
                 {shouldShowTaxonomyField && (
@@ -116,7 +114,7 @@ const BillingProviderInformation = ({
                 onChange={(value) => setLocationSearchTerm(value)}
             />
             {showList && (
-                <div className="absolute z-10 rounded-md border bg-white shadow-lg">
+                <div className="absolute z-50 rounded-md border bg-white shadow-lg">
                     {fetchAddressList?.map((item, index) => (
                         <button
                             key={index}
@@ -145,7 +143,7 @@ const BillingProviderInformation = ({
                     Required
                     placeholder="Select"
                     className="h-8 !rounded-full"
-                    options={country?.map((state: any) => ({
+                    options={country?.map((state: {title:string,id:string}) => ({
                         label: state.title,
                         value: state.id,
                     })) || []}
@@ -168,7 +166,7 @@ const BillingProviderInformation = ({
                     placeholder="Select"
                     Required
                     className="h-8 !rounded-full"
-                    options={state?.map((state: any) => ({
+                    options={state?.map((state: {title:string,id:string}) => ({
                         label: state.title,
                         value: state.id,
                     })) || []}

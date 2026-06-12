@@ -12,6 +12,8 @@ export interface TherapyListResponse {
   data: TherapyListI[]
 }
 
+
+
 export interface TherapyListI {
   id: string
   name: string
@@ -35,4 +37,38 @@ export const initialValues: FormValues = {
   description: '',
   name: '',
   taxonomyCodeLabel: '',
+}
+
+
+export type SelectOption = {
+  label: string;
+};
+
+export interface TherapyI {
+  id: string
+  name: string
+  taxonomyCodeId: string
+  taxonomyCodeOther: string | null
+  description: string | null
+  isActive: boolean
+  isArchived: boolean
+  createdAt: string
+  updatedAt: string
+  taxonomyCode: TaxonomyCodeI
+}
+
+
+export type GetTherapyListPayload = {
+  page: number
+  limit: number
+  search?: string
+  isActive?: boolean
+}
+export interface TaxonomyCodeI {
+  id: string
+  code: string
+  title: string
+  isArchived: boolean
+  createdAt: string
+  updatedAt: string
 }

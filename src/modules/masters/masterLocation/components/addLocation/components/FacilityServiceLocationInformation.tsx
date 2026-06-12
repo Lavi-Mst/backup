@@ -4,10 +4,10 @@ import FormikFormInput from "@/shared/ui/form/FormikFormInput"
 import FormikFormSelect from "@/shared/ui/form/FormikFormSelect"
 import { useFormikContext } from "formik"
 import type { FormValues, Suggestion } from "../../../types/masterLocation.type"
-import { memo, useEffect } from "react"
+import { memo } from "react"
 import PageHeader from "@/shared/components/pageHeader/PageHeader"
-import { useAppDispatch, useAppSelector } from "@/shared/hooks/hook"
-import { getAllDropDownListThunk, } from "../../../features/masterLocation.thunk"
+import {  useAppSelector } from "@/shared/hooks/hook"
+
 
 
 
@@ -36,14 +36,9 @@ const FacilityServiceLocationInformation = ({
     setLocationSearchTerm
 }: FacilityServiceLocationInformationProps) => {
 
-    const dispatch = useAppDispatch()
     const { isValid, isSubmitting } = useFormikContext<FormValues>()
     const { state, country, facility } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
 
-    useEffect(() => {
-        dispatch(getAllDropDownListThunk({ fields: "state,country,facility" }))
-
-    }, [dispatch])
     return (
         <div className=" relative space-y-3 md:px-14">
             <div className="flex items-center gap-2">
@@ -62,7 +57,7 @@ const FacilityServiceLocationInformation = ({
                     Required
                     placeholder="Select Facility type"
                     className="h-8 !rounded-full"
-                    options={facility?.map((item: any) => ({
+                    options={facility?.map((item: {title:string,id:string}) => ({
                         label: item.title,
                         value: item.id,
                     })) || []}
@@ -103,7 +98,7 @@ const FacilityServiceLocationInformation = ({
                 onChange={(value) => setLocationSearchTerm(value)}
             />
             {showList && (
-                <div className="absolute z-40 rounded-md border bg-white shadow-lg">
+                <div className="absolute z-50 rounded-md border bg-white shadow-lg">
                     {fetchAddressList?.map((item, index) => (
                         <button
                             key={index}
@@ -141,7 +136,7 @@ const FacilityServiceLocationInformation = ({
                     Required
                     placeholder="Select Country"
                     className="h-8 !rounded-full"
-                    options={country?.map((state: any) => ({
+                    options={country?.map((state: {title:string,id:string}) => ({
                         label: state.title,
                         value: state.id,
                     })) || []}
@@ -167,7 +162,7 @@ const FacilityServiceLocationInformation = ({
                     placeholder="Select State"
                     Required
                     className="h-8 !rounded-full"
-                    options={state?.map((state: any) => ({
+                    options={state?.map((state: {title:string,id:string}) => ({
                         label: state.title,
                         value: state.id,
                     })) || []}

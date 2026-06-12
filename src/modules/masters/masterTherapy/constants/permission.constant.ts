@@ -24,7 +24,7 @@ export const MASTER_THERAPY_PERMISSION = {
       },
     },
     EDIT: {
-      key: 'Edit Therapy',
+      key: 'Update Therapy',
 
       actions: {
         VIEW: {

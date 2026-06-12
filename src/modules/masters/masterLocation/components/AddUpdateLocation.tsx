@@ -16,7 +16,7 @@ import { cleanPayload } from '@/shared/utils/cleanPayload'
 import FacilityServiceLocationInformation from './addLocation/components/FacilityServiceLocationInformation'
 import useAddressSearch from '@/shared/hooks/useAddressSearch'
 import BillingProviderInformation from './addLocation/components/BillingProviderInformation'
-import { fetchLocationById, locationCreateUpdateThunk, locationGetById } from '../features/masterLocation.thunk'
+import { fetchLocationById, getAllDropDownListThunk, locationCreateUpdateThunk, locationGetById } from '../features/masterLocation.thunk'
 import { mapApiToForm } from './addLocation/utils/mapApiToForm'
 import formatLocationData from '@/shared/utils/formatLocationData'
 
@@ -38,11 +38,13 @@ const AddUpdateLocation = () => {
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
   const [locationSearchTerm, setLocationSearchTerm] = useState("")
+  const { showList, fetchAddressList, setShowList } = useAddressSearch({ searchValue: locationSearchTerm, delay: 1000 })
   const { state, country, taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
 
 
   // fetching data
   useEffect(() => {
+     dispatch(getAllDropDownListThunk({ fields: "state,country,taxonomyCode,facility" }))
     const fetchLocation = async () => {
       if (!locationParamsId) return
       const res = await dispatch(locationGetById({ id: locationParamsId })).unwrap()
@@ -52,6 +54,7 @@ const AddUpdateLocation = () => {
       setStep(completionStep ?? 0)
       setLocationId(res.data.id)
     }
+    setShowList(false)
     fetchLocation()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -103,7 +106,7 @@ const AddUpdateLocation = () => {
       const payload = ({
         id: locationId,
         taxonomyCodeId: values.taxonomyCodeId,
-        billingProviderTaxonomyCode: !!existingTaxonomyCode
+        billingProviderTaxonomyCode: existingTaxonomyCode
           ? values.billingProviderTaxonomyCode
           : null,
         billingNpiNumber: values.billingNpiNumber,
@@ -129,7 +132,7 @@ const AddUpdateLocation = () => {
   ) => {
     const res = await dispatch(locationCreateUpdateThunk(payload)).unwrap()
     if (res?.statusCode === 200) {
-      const agency = res?.data?.agency
+      const agency = res?.data
       setLocationId(res?.data?.id)
       setFormInitialValues((prev) => ({
         ...prev,
@@ -159,8 +162,8 @@ const AddUpdateLocation = () => {
       onSubmit={() => { }}
     >
       {(formik) => {
-   
-        const { showList, fetchAddressList, setShowList } = useAddressSearch({ searchValue: locationSearchTerm, delay: 1000 })
+
+        
         const handleSetSearchPlace = async ({
           item,
           type,

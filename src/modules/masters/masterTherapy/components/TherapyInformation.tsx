@@ -1,27 +1,22 @@
 import { useFormikContext } from "formik"
-import type { FormValues } from "../types/therapy.type"
+import type { FormValues, SelectOption } from "../types/therapy.type"
 import PageHeader from "@/shared/components/pageHeader/PageHeader"
 import FormikFormInput from "@/shared/ui/form/FormikFormInput"
 import { LENGTH_CONSTANT } from "@/shared/constants/length_constant"
 import Button from "@/shared/ui/button/Button"
-import { useAppDispatch, useAppSelector } from "@/shared/hooks/hook"
-import { useEffect } from "react"
-import { getAllDropDownListThunk } from "../../masterLocation/features/masterLocation.thunk"
+import {  useAppSelector } from "@/shared/hooks/hook"
+
 import FormikFormSelect from "@/shared/ui/form/FormikFormSelect"
 import FormikFormTextarea from "@/shared/ui/form/FormikFormTextarea"
 
 interface TherapyInformationProps {
     onNext?: () => void
 }
-
 const TherapyInformation = ({
     onNext,
 }: TherapyInformationProps) => {
     const { isValid, isSubmitting, setFieldValue, values } = useFormikContext<FormValues>()
-    const dispatch = useAppDispatch()
-
     const { taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
-
     const existingTaxonomyCode = taxonomyCode?.find(
         item =>
             item.id === values?.taxonomyCodeId &&
@@ -31,9 +26,7 @@ const TherapyInformation = ({
     const shouldShowTaxonomyField =
         values?.taxonomyCodeLabel?.trim()?.toLowerCase() === "other" ||
         !!existingTaxonomyCode;
-    useEffect(() => {
-        dispatch(getAllDropDownListThunk({ fields: "taxonomyCode" }))
-    }, [dispatch,values])
+  
     return (
         <div className="space-y-5 md:px-14">
             <PageHeader
@@ -61,16 +54,16 @@ const TherapyInformation = ({
                     className="h-8 !rounded-full"
                     Required
                     options={
-                        taxonomyCode?.map((item: any) => ({
+                        taxonomyCode?.map((item: {code:string,title:string,id:string}) => ({
                             label: [item.code, item.title?.replace(/\./g, '')]
                                 .filter(Boolean)
                                 .join('-'),
                             value: item.id,
                         })) || []
                     }
-                    onChange={(option: any) => {
+                    onChange={(option:SelectOption | null ) => {
                        
-                        setFieldValue("taxonomyCodeLabel", option.label);
+                        setFieldValue("taxonomyCodeLabel", option?.label ?? "");
                     }}
                    
                 />

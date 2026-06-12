@@ -13,7 +13,7 @@ interface SidebarChildItem extends BaseSidebarItem {
 export interface SidebarItem extends BaseSidebarItem {
   path?: string
   permissions?: ModuleType
-  children?: SidebarChildItem[]
+  children?: SidebarChildItem[] | []
 }
 
 export const sidebarItems: SidebarItem[] = [

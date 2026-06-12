@@ -5,13 +5,14 @@ import type { AxiosError } from 'axios'
 import axios from 'axios'
 import { MASTER_THERAPY_API } from '../constants/api.constant'
 import { buildQueryParams } from '@/shared/utils/cleanPayload'
+import type { GetTherapyListPayload, TherapyI, TherapyListResponse } from '../types/therapy.type'
 
-export const getAllTherapiesThunk = createAsyncThunk<ApiResponseI<any>, any>(
+export const getAllTherapiesThunk = createAsyncThunk<ApiResponseI<TherapyListResponse>, GetTherapyListPayload>(
   'getAllTherapiesThunk/get',
   async (payload, { rejectWithValue }) => {
     try {
       const queryParams = buildQueryParams(payload)
-      const response = await apiClient.get<ApiResponseI<any>, any>(
+      const response = await apiClient.get<ApiResponseI<TherapyListResponse>, GetTherapyListPayload>(
         `${MASTER_THERAPY_API.GET_ALL_THERAPY}?${queryParams}`,
       )
       return response.data
@@ -45,12 +46,12 @@ export const archiveUnarchiveTherapyThunk = createAsyncThunk<
 })
 
 export const therapyGetById = createAsyncThunk<
-  ApiResponseI<any>,
+  ApiResponseI<TherapyI>,
   { id: string },
   { rejectValue: ApiErrorI }
 >('therapyGetById', async ({ id }, { rejectWithValue }) => {
   try {
-    const response = await apiClient.get<ApiResponseI<any>>(
+    const response = await apiClient.get<ApiResponseI<TherapyI>>(
       `${MASTER_THERAPY_API.GET_THERAPY_BY_ID}/${id}`,
     )
 
@@ -72,12 +73,12 @@ export const therapyGetById = createAsyncThunk<
 })
 
 export const therapyCreateUpdateThunk = createAsyncThunk<
-  ApiResponseI<any>,
+  ApiResponseI<TherapyI>,
   unknown,
   { rejectValue: ApiErrorI }
 >('therapyCreateUpdateThunk', async (payload, { rejectWithValue }) => {
   try {
-    const response = await apiClient.post<ApiResponseI<any>, unknown>(
+    const response = await apiClient.post<ApiResponseI<TherapyI>, unknown>(
       MASTER_THERAPY_API.CREATE_UPDATE_THERAPY,
       payload,
     )

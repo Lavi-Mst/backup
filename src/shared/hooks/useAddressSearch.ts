@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect,  useState } from "react";
 import { useDebounce } from "./useDebounce";
 import { useAppDispatch } from "./hook";
 import { fetchPlaceSuggestions } from "@/modules/masters/masterLocation/features/masterLocation.thunk";
@@ -26,10 +26,7 @@ const useAddressSearch = ({
         setShowList(false);
         return;
       }
-      
-
-  
-
+    
       try {
         const data = await dispatch(
           fetchPlaceSuggestions({searchText:debounceSearch})

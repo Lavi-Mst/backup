@@ -21,6 +21,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
     return parentAccess || childAccess
   })
 
+
   return (
     <>
       {isSideBarOpen && (
@@ -32,10 +33,10 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
             const Icon = item.icon
             const isHovered = hovered === item.key
             const isActive =
-              item.children?.length > 0
-                ? item.children.some((child) => location.pathname.startsWith(child.path))
+             (item.children?.length ?? 0) > 0
+                ? item.children!.some((child) => location.pathname.startsWith(child.path))
                 : location.pathname === item.path ||
-                  location.pathname.startsWith(item.path)
+                  location.pathname.startsWith(item.path || "")
 
             return (
               <div
@@ -47,7 +48,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                 }
               >
                 <button
-                  onClick={() => navigate(item.path)}
+                  onClick={() => navigate(item.path || "")}
                   className={clsx(
                     'flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-200',
                     {
@@ -63,7 +64,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                   />
                 </button>
                 {isHovered &&
-                  (item.children?.length > 0 ? (
+                  ((item.children?.length ?? 0) > 0 ? (
                     <div className="absolute left-12 top-1/2 z-10 ">
                       <div className="w-[166px] overflow-hidden rounded-3xl border bg-[#F8F8F8]  ">
                         <div className="flex items-center justify-center  bg-slate-200  gap-2 border-b  p-3">
@@ -71,7 +72,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                         </div>
 
                         <div className="flex flex-col gap-1 p-2">
-                          {item?.children
+                          {item?.children!
                             .filter((child) => hasModuleAccess(child.permissions))
                             .map((child: any, index: number) => {
                               const isChildActive = location.pathname === child.path
@@ -132,12 +133,12 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
             <nav className="grid grid-cols-2 gap-4 overflow-y-auto pr-1">
               {filteredItems?.map((item) => {
                 const Icon = item.icon
-                const isActive = location.pathname.startsWith(item.path)
+                const isActive = location.pathname.startsWith(item.path || "")
 
                 return (
                   <button
                     key={item.key}
-                    onClick={() => navigate(item.path)}
+                    onClick={() => navigate(item.path || "")}
                     onMouseEnter={() => setHovered(item.key)}
                     onMouseLeave={() => {
                       setHovered(null)

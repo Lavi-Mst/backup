@@ -1,8 +1,8 @@
-import type { FormValues } from "../../../types/masterLocation.type";
+import type { FormValues, LocationResponseI } from "../../../types/masterLocation.type";
 
 
 export const mapApiToForm = (
-  data: any,
+  data: LocationResponseI,
   currentValues?: FormValues,
 ): FormValues => ({
   // step-1

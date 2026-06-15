@@ -1,11 +1,13 @@
 import { DASHBOARD_PERMISSION } from '@/modules/dashboard/constants/permission.constant'
 import { MASTER_LOCATION_PERMISSION } from '@/modules/masters/masterLocation/constants/permission.constant'
 import { MASTER_THERAPY_PERMISSION } from '@/modules/masters/masterTherapy/constants/permission.constant'
+import { MASTER_THERAPY_ROOMS_PERMISSION } from '@/modules/masters/masterTherapyRooms/constants/permission.constant'
 
 export const PERMISSIONS = {
   DASHBOARD: DASHBOARD_PERMISSION,
   MASTER_LOCATION: MASTER_LOCATION_PERMISSION,
   MASTER_THERAPY: MASTER_THERAPY_PERMISSION,
+  MASTER_THERAPY_ROOMS: MASTER_THERAPY_ROOMS_PERMISSION,
 } as const
 
 type ValueOf<T> = T[keyof T]

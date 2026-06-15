@@ -88,4 +88,32 @@ export const ROUTES = {
       action: PERMISSIONS.MASTER_THERAPY.screens.EDIT.actions.VIEW.key,
     },
   },
+
+  MASTER_THERAPY_ROOMS: {
+    path: '/master-therapy-rooms',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_THERAPY_ROOMS.module,
+      screen: PERMISSIONS.MASTER_THERAPY_ROOMS.screens.LIST.key,
+      action: PERMISSIONS.MASTER_THERAPY_ROOMS.screens.LIST.actions.VIEW.key,
+    },
+  },
+  MASTER_THERAPY_ROOMS_ADD: {
+    path: '/master-therapy-rooms/add',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_THERAPY_ROOMS.module,
+      screen: PERMISSIONS.MASTER_THERAPY_ROOMS.screens.ADD.key,
+      action: PERMISSIONS.MASTER_THERAPY_ROOMS.screens.ADD.actions.VIEW.key,
+    },
+  },
+  MASTER_THERAPY_ROOMS_UPDATE: {
+    path: '/master-therapy-rooms/update/:id',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_THERAPY_ROOMS.module,
+      screen: PERMISSIONS.MASTER_THERAPY_ROOMS.screens.EDIT.key,
+      action: PERMISSIONS.MASTER_THERAPY_ROOMS.screens.EDIT.actions.VIEW.key,
+    },
+  },
 } as const

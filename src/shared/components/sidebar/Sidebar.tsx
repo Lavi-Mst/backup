@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { sidebarItems } from './sidebar.config'
+import { sidebarItems, type SidebarChildItem } from './sidebar.config'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { usePermission } from '@/shared/hooks/usePermission'
@@ -74,7 +74,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                         <div className="flex flex-col gap-1 p-2">
                           {item?.children!
                             .filter((child) => hasModuleAccess(child.permissions))
-                            .map((child: any, index: number) => {
+                            .map((child: SidebarChildItem, index: number) => {
                               const isChildActive = location.pathname === child.path
 
                               return (

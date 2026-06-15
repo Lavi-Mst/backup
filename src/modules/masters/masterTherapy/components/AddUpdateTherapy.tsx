@@ -10,7 +10,7 @@ import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
 import { cleanPayload } from '@/shared/utils/cleanPayload'
 import { mapApiToForm } from './utils/mapApiToForm'
 import TherapyInformation from './TherapyInformation'
-import { initialValues, type FormValues } from '../types/therapy.type'
+import { initialValues, type FormValues, type TherapyI } from '../types/therapy.type'
 import { stepFields, stepSchemas } from '../validation/therapySchema'
 import { steps } from '../constants/steps.constant'
 import { therapyCreateUpdateThunk, therapyGetById } from '../features/masterTherapy.thunk'
@@ -51,12 +51,12 @@ const AddUpdateTherapy = () => {
 
       const existingTaxonomyCode = taxonomyCode?.find(
         item =>
-          item.id === values?.taxonomyCodeId &&
+          item.id === values?.taxonomyCodeId?.id &&
           item.code?.toLowerCase().includes("other")
       );
       const payload = cleanPayload({
         id: therapyId,
-        taxonomyCodeId: values.taxonomyCodeId,
+        taxonomyCodeId: values.taxonomyCodeId?.id,
         taxonomyCodeOther: existingTaxonomyCode ? values.taxonomyCodeOther : null,
         name: values.name,
         description: values.description,
@@ -70,7 +70,7 @@ const AddUpdateTherapy = () => {
   }
 
   const updateTherapyAndForm = async (
-    payload: Partial<FormValues> & { id: string },
+    payload: Partial<TherapyI> & { id: string },
     formik: FormikProps<FormValues>,
     nextStep?: number,
   ) => {
@@ -101,9 +101,6 @@ const AddUpdateTherapy = () => {
       onSubmit={() => { }}
     >
       {(formik) => {
-        // console.log("errors", formik.errors)
-     
-       
         const handleNext = async () => {
           const errors = await formik.validateForm()
           const currentFields = stepFields[step]
@@ -141,12 +138,15 @@ const AddUpdateTherapy = () => {
         return (
           <div className="">
             <PageHeader
-              title="Add Therapy"
+              title={therapyParamsId ? "Update Therapy":"Add Therapy"}
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
                 { label: 'Master Therapy', href: '/master-therapy' },
-                { label: 'Add Therapy', href: '/master-therapy/add' },
+                {
+                  label: `${therapyParamsId ? "Update Therapy" : "Add Therapy"}`,
+                  href: "/master-therapy/add",
+                }
               ]}
               showBackButton
               handleBackButton={() => navigate('/master-therapy')}

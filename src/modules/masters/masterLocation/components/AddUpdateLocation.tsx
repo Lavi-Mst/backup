@@ -44,7 +44,7 @@ const AddUpdateLocation = () => {
 
   // fetching data
   useEffect(() => {
-     dispatch(getAllDropDownListThunk({ fields: "state,country,taxonomyCode,facility" }))
+    dispatch(getAllDropDownListThunk({ fields: "state,country,taxonomyCode,facility" }))
     const fetchLocation = async () => {
       if (!locationParamsId) return
       const res = await dispatch(locationGetById({ id: locationParamsId })).unwrap()
@@ -265,12 +265,15 @@ const AddUpdateLocation = () => {
         return (
           <div className=''>
             <PageHeader
-              title="Add Location"
+              title={locationParamsId ? "Update Location" : "Add Location"}
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
                 { label: 'Master Location', href: '/master-location' },
-                { label: 'Add Location', href: '/master-location/add' },
+                {
+                  label: `${locationParamsId ? "Update Location" : "Add Location"}`,
+                  href: "/master-location/add",
+                }
               ]}
               showBackButton
               handleBackButton={() => navigate('/master-location')}

@@ -6,7 +6,7 @@ interface BaseSidebarItem {
   key: string
   icon: React.FC<{ width: number; height: number; fill: string; className?: string }>
 }
-interface SidebarChildItem extends BaseSidebarItem {
+export interface SidebarChildItem extends BaseSidebarItem {
   path: string
   permissions: ModuleType
 }

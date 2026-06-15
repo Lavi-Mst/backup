@@ -21,22 +21,25 @@ export interface TherapyListI {
   isArchived: boolean
 }
 
+
+export type TaxonomyCode = {
+label:string
+id:string
+}
 export interface FormValues {
-  taxonomyCodeId: string
+  taxonomyCodeId: TaxonomyCode |  null
   taxonomyCodeOther: string|null
   isActive: boolean
   description: string
   name: string
-  taxonomyCodeLabel?: string
 }
 
 export const initialValues: FormValues = {
-  taxonomyCodeId: '',
+  taxonomyCodeId: null,
   taxonomyCodeOther: null,
   isActive: true,
   description: '',
   name: '',
-  taxonomyCodeLabel: '',
 }
 
 

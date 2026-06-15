@@ -149,7 +149,7 @@ const MasterLocationPage = () => {
             onClick: () => navigate('/master-location/add'),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
-          },
+          }
         ]}
       />
       {loading ? (

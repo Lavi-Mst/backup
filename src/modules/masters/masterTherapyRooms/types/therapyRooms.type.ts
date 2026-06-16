@@ -1,20 +1,21 @@
 import type { PaginationI } from '@/shared/types/api.type'
 
 export interface MasterTherapyRoomsStateI {
-  therapyList: TherapyListResponse | null
+  therapyList: TherapyRoomsListResponse | null
   loading: boolean
   hasFetched: boolean
   error: string | null
 }
 
-export interface TherapyListResponse {
+export interface TherapyRoomsListResponse {
   pagination: PaginationI
-  data: TherapyListI[]
+  data: TherapyRoomListI[]
 }
 
-export interface TherapyListI {
+export interface TherapyRoomListI {
   id: string
   name: string
+  roomCapacity:number
   description: string
   isArchived: boolean
 }
@@ -41,17 +42,15 @@ export type SelectOption = {
   label: string
 }
 
-export interface TherapyI {
+export interface TherapyRoomsI {
   id: string
   name: string
-  taxonomyCodeId: string
-  taxonomyCodeOther: string | null
-  description: string | null
+  roomCapacity:string
+  description: string 
   isActive: boolean
   isArchived: boolean
   createdAt: string
   updatedAt: string
-  taxonomyCode: TaxonomyCodeI
 }
 
 export type GetTherapyListPayload = {

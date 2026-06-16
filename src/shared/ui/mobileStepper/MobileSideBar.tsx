@@ -32,7 +32,7 @@ const MobileStepper = ({ currentStep, setStep, children, id,steps }: Props) => {
   }
 
   return (
-    <div className="md:hidden">
+    <div className=" bg-black  p-4 md:hidden ">
       {steps.map((step, index) => {
         const Icon = step.icons
         const isCompleted = index < currentStep
@@ -41,12 +41,12 @@ const MobileStepper = ({ currentStep, setStep, children, id,steps }: Props) => {
         const canNavigate = index <= currentStep || Boolean(id)
 
         return (
-          <div key={step.id} className="border-t">
+          <div key={step.id} className="border-t bg-black">
             <div
               onClick={() => toggle(index)}
               className={clsx(
                 'flex justify-between items-center px-6 py-4 ',
-                canNavigate ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
+                canNavigate ? 'cursor-pointer' : 'cursor-not-allowed opacity-50 border-t-2',
                 isCurrent && 'bg-primary/10',
               )}
             >

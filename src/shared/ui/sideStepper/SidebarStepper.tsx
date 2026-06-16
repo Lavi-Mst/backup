@@ -40,7 +40,7 @@ const StepItem = ({
   const canNavigate = index <= currentStep || Boolean(id)
 
   return (
-    <div className="relative flex items-start  gap-3 " >
+    <div className="relative flex items-start  gap-3 ">
       {/* Connector Line */}
       {index !== totalSteps - 1 && (
         <div
@@ -58,8 +58,9 @@ const StepItem = ({
       {/* Icon */}
       <div
         onClick={() => canNavigate && onStepChange(index)}
-        className={clsx( 
-          'flex-shrink-0  pb-6',
+        className={clsx(
+          'flex-shrink-0',
+          totalSteps === 1 ? 'pb-0' : 'pb-6',
           canNavigate ? 'cursor-pointer' : 'cursor-not-allowed opacity-50',
         )}
       >
@@ -77,20 +78,8 @@ const StepItem = ({
             <Icon
               width={16}
               height={16}
-              fill={
-                isCurrent
-                  ? '#FFFFFF'
-                  : isCompleted
-                    ? '#009F5D'
-                    : '#000000'
-              }
-              stroke={
-                isCurrent
-                  ? '#FFFFFF'
-                  : isCompleted
-                    ? '#009F5D'
-                    : '#000000'
-              }
+              fill={isCurrent ? '#FFFFFF' : isCompleted ? '#009F5D' : '#000000'}
+              stroke={isCurrent ? '#FFFFFF' : isCompleted ? '#009F5D' : '#000000'}
             />
           )}
         </div>

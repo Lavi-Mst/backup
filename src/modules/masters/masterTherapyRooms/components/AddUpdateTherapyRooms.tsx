@@ -4,24 +4,24 @@ import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
 import { useEffect, useState } from 'react'
 import { decryptId } from '@/shared/utils/crypto'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
+import { useAppDispatch } from '@/shared/hooks/hook'
 import { Formik, type FormikProps } from 'formik'
 import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
 import { cleanPayload } from '@/shared/utils/cleanPayload'
 import { mapApiToForm } from './utils/mapApiToForm'
-import TherapyInformation from './TherapyInformation'
-import { initialValues, type FormValues } from '../types/therapyRooms.type'
+import TherapyRoomsInformation from './TherapyRoomsInformation'
+import { initialValues, type TherapyRoomsI } from '../types/therapyRooms.type'
 import { stepFields, stepSchemas } from '../validation/therapyRoomsSchema'
 import { steps } from '../constants/steps.constant'
 import {
   therapyCreateUpdateThunk,
   therapyGetById,
 } from '../features/masterTherapyRooms.thunk'
-import { getAllDropDownListThunk } from '../../masterLocation/features/masterLocation.thunk'
+import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
 
 type StepApi = (
-  values: Partial<FormValues>,
-  formik: FormikProps<FormValues>,
+  values: Partial<TherapyRoomsI>,
+  formik: FormikProps<TherapyRoomsI>,
 ) => Promise<void>
 const AddUpdateTherapy = () => {
   const { id } = useParams<{ id?: string }>()
@@ -33,11 +33,8 @@ const AddUpdateTherapy = () => {
   const [therapyId, setTherapyId] = useState(therapyParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
-  const { taxonomyCode } =
-    useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
 
   useEffect(() => {
-    dispatch(getAllDropDownListThunk({ fields: 'taxonomyCode' }))
     const fetchTherapy = async () => {
       if (!therapyParamsId) return
       const res = await dispatch(therapyGetById({ id: therapyParamsId })).unwrap()
@@ -50,29 +47,26 @@ const AddUpdateTherapy = () => {
 
   const stepApis: StepApi[] = [
     async (values, formik) => {
-      const existingTaxonomyCode = taxonomyCode?.find(
-        (item) =>
-          item.id === values?.taxonomyCodeId &&
-          item.code?.toLowerCase().includes('other'),
-      )
       const payload = cleanPayload({
         id: therapyId,
-        taxonomyCodeId: values.taxonomyCodeId,
-        taxonomyCodeOther: existingTaxonomyCode ? values.taxonomyCodeOther : null,
-        name: values.name,
-        description: values.description,
-        isActive: values.isActive,
+        [THERAPY_ROOM_FIELDS.NAME.name]: values[THERAPY_ROOM_FIELDS.NAME.name],
+        [THERAPY_ROOM_FIELDS.CAPACITY.name]: values[THERAPY_ROOM_FIELDS.CAPACITY.name],
+        [THERAPY_ROOM_FIELDS.DESCRIPTION.name]:
+          values[THERAPY_ROOM_FIELDS.DESCRIPTION.name],
+        [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: values[THERAPY_ROOM_FIELDS.IS_ACTIVE.name],
       })
+      debugger
       await updateTherapyAndForm(payload, formik, 3)
     },
   ]
+
   const handleBack = () => {
-    navigate('/master-therapy')
+    navigate('/master-therapy-rooms')
   }
 
   const updateTherapyAndForm = async (
-    payload: Partial<FormValues> & { id: string },
-    formik: FormikProps<FormValues>,
+    payload: Partial<TherapyRoomsI> & { id: string },
+    formik: FormikProps<TherapyRoomsI>,
     nextStep?: number,
   ) => {
     const res = await dispatch(therapyCreateUpdateThunk(payload)).unwrap()
@@ -94,36 +88,34 @@ const AddUpdateTherapy = () => {
     }
   }
   return (
-    <Formik<FormValues>
+    <Formik<TherapyRoomsI>
       initialValues={formInitialValues}
       validationSchema={stepSchemas[step]}
       enableReinitialize={true}
       onSubmit={() => {}}
     >
       {(formik) => {
-        // console.log("errors", formik.errors)
-
         const handleNext = async () => {
           const errors = await formik.validateForm()
           const currentFields = stepFields[step]
 
           const hasErrors = currentFields.some(
-            (field) => !!errors[field as keyof FormValues],
+            (field) => !!errors[field as keyof TherapyRoomsI],
           )
           if (hasErrors) {
             currentFields.forEach((field) => {
-              formik.setFieldTouched(field as keyof FormValues, true)
+              formik.setFieldTouched(field as keyof TherapyRoomsI, true)
             })
             return
           }
           const stepValues = Object.fromEntries(
             currentFields.map((field) => [
               field,
-              formik.values[field as keyof FormValues],
+              formik.values[field as keyof TherapyRoomsI],
             ]),
-          ) as Partial<FormValues>
+          ) as Partial<TherapyRoomsI>
           try {
-            await stepApis[step](stepValues as FormValues, formik)
+            await stepApis[step](stepValues as TherapyRoomsI, formik)
           } catch (err) {
             console.error(err)
           }
@@ -131,7 +123,7 @@ const AddUpdateTherapy = () => {
         const renderStep = () => {
           switch (step) {
             case 0:
-              return <TherapyInformation onNext={handleNext} />
+              return <TherapyRoomsInformation onNext={handleNext} />
             default:
               return null
           }
@@ -144,11 +136,11 @@ const AddUpdateTherapy = () => {
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
-                { label: 'Master Therapy', href: '/master-therapy' },
-                { label: 'Add Therapy', href: '/master-therapy/add' },
+                { label: 'Master Therapy Rooms', href: '/master-therapy-rooms' },
+                { label: 'Add Therapy Rooms', href: '/master-therapy-rooms/add' },
               ]}
               showBackButton
-              handleBackButton={() => navigate('/master-therapy')}
+              handleBackButton={handleBack}
             />
             <div className="flex gap-3">
               {!isMobile && (

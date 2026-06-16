@@ -1,32 +1,25 @@
-
-import * as Yup from "yup";
+import * as Yup from 'yup'
+import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
 
 export const stepSchemas = [
-Yup.object().shape({
-    taxonomyCodeId: Yup.string().required('Taxonomy Code ID is required'),
-    taxonomyCodeLabel: Yup.string(),
-     taxonomyCodeOther: Yup.string().when(
-          ["taxonomyCodeLabel"],
-          ([taxonomyCodeLabel], schema) => {
-            
-            const isOther =
-              taxonomyCodeLabel?.trim()?.toLowerCase() === "other";
-    
-            return isOther
-              ? schema.required(
-                "Billing Provider Taxonomy Code is required"
-              )
-              : schema.notRequired();
-          }
-        ),
+  Yup.object().shape({
+    [THERAPY_ROOM_FIELDS.NAME.name]: Yup.string().required(
+      THERAPY_ROOM_FIELDS.NAME.validationMsg,
+    ),
+    [THERAPY_ROOM_FIELDS.CAPACITY.name]: Yup.string().required(
+      THERAPY_ROOM_FIELDS.CAPACITY.validationMsg,
+    ),
+    [THERAPY_ROOM_FIELDS.DESCRIPTION.name]: Yup.string().nullable(),
 
+    [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: Yup.boolean().nullable(),
+  }),
+]
 
-    name: Yup.string().required("Please enter Therapy Name"),
-    description: Yup.string().nullable(),
-    isActive: Yup.boolean().nullable(),
-    
-  })]
-
-  export const stepFields = [
-['taxonomyCodeId', 'taxonomyCodeOther','name','description','isActive','taxonomyCodeLabel']
+export const stepFields = [
+  [
+    THERAPY_ROOM_FIELDS.NAME.name,
+    THERAPY_ROOM_FIELDS.CAPACITY.name,
+    THERAPY_ROOM_FIELDS.DESCRIPTION.name,
+    THERAPY_ROOM_FIELDS.IS_ACTIVE.name,
+  ],
 ]

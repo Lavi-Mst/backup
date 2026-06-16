@@ -30,10 +30,11 @@ const AddUpdateTherapy = () => {
   const [therapyId, setTherapyId] = useState(therapyParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
-  const { taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+  const { taxonomyCode } =
+    useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
 
   useEffect(() => {
-    dispatch(getAllDropDownListThunk({ fields: "taxonomyCode" }))
+    dispatch(getAllDropDownListThunk({ fields: 'taxonomyCode' }))
     const fetchTherapy = async () => {
       if (!therapyParamsId) return
       const res = await dispatch(therapyGetById({ id: therapyParamsId })).unwrap()
@@ -42,18 +43,15 @@ const AddUpdateTherapy = () => {
       setTherapyId(res.data.id)
     }
     fetchTherapy()
-
   }, [dispatch])
 
   const stepApis: StepApi[] = [
-
     async (values, formik) => {
-
       const existingTaxonomyCode = taxonomyCode?.find(
-        item =>
+        (item) =>
           item.id === values?.taxonomyCodeId?.id &&
-          item.code?.toLowerCase().includes("other")
-      );
+          item.code?.toLowerCase().includes('other'),
+      )
       const payload = cleanPayload({
         id: therapyId,
         taxonomyCodeId: values.taxonomyCodeId?.id,
@@ -87,7 +85,6 @@ const AddUpdateTherapy = () => {
         if (nextStep === 3) {
           handleBack()
         } else {
-
           setStep(nextStep)
         }
       }
@@ -98,7 +95,7 @@ const AddUpdateTherapy = () => {
       initialValues={formInitialValues}
       validationSchema={stepSchemas[step]}
       enableReinitialize={true}
-      onSubmit={() => { }}
+      onSubmit={() => {}}
     >
       {(formik) => {
         const handleNext = async () => {
@@ -138,18 +135,18 @@ const AddUpdateTherapy = () => {
         return (
           <div className="">
             <PageHeader
-              title={therapyParamsId ? "Update Therapy":"Add Therapy"}
+              title={therapyParamsId ? 'Update Therapy' : 'Add Therapy'}
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
                 { label: 'Master Therapy', href: '/master-therapy' },
                 {
-                  label: `${therapyParamsId ? "Update Therapy" : "Add Therapy"}`,
-                  href: "/master-therapy/add",
-                }
+                  label: `${therapyParamsId ? 'Update Therapy' : 'Add Therapy'}`,
+                  href: '/master-therapy/add',
+                },
               ]}
               showBackButton
-              handleBackButton={() => navigate('/master-therapy')}
+              handleBackButton={handleBack}
             />
             <div className="flex gap-3">
               {!isMobile && (

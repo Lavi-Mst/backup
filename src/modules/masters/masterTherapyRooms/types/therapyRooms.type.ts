@@ -1,70 +1,37 @@
 import type { PaginationI } from '@/shared/types/api.type'
+import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
 
 export interface MasterTherapyRoomsStateI {
-  therapyList: TherapyListResponse | null
+  therapyRoomList: TherapyRoomsListResponse | null
   loading: boolean
   hasFetched: boolean
   error: string | null
 }
 
-export interface TherapyListResponse {
+export interface TherapyRoomsListResponse {
   pagination: PaginationI
-  data: TherapyListI[]
+  data: TherapyRoomsI[]
 }
 
-export interface TherapyListI {
-  id: string
-  name: string
-  description: string
-  isArchived: boolean
+export interface TherapyRoomsI {
+  [THERAPY_ROOM_FIELDS.ID.name]?: string
+  [THERAPY_ROOM_FIELDS.NAME.name]: string
+  [THERAPY_ROOM_FIELDS.CAPACITY.name]: string
+  [THERAPY_ROOM_FIELDS.DESCRIPTION.name]: string
+  [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: boolean
+  [THERAPY_ROOM_FIELDS.IS_ARCHIVED.name]?: boolean
 }
 
-export interface FormValues {
-  taxonomyCodeId: string
-  taxonomyCodeOther: string | null
-  isActive: boolean
-  description: string
-  name: string
-  taxonomyCodeLabel?: string
+export const initialValues: TherapyRoomsI = {
+  [THERAPY_ROOM_FIELDS.NAME.name]: '',
+  [THERAPY_ROOM_FIELDS.CAPACITY.name]: '',
+  [THERAPY_ROOM_FIELDS.DESCRIPTION.name]: '',
+  [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: true,
 }
 
-export const initialValues: FormValues = {
-  taxonomyCodeId: '',
-  taxonomyCodeOther: null,
-  isActive: true,
-  description: '',
-  name: '',
-  taxonomyCodeLabel: '',
-}
-
-export type SelectOption = {
-  label: string
-}
-
-export interface TherapyI {
-  id: string
-  name: string
-  taxonomyCodeId: string
-  taxonomyCodeOther: string | null
-  description: string | null
-  isActive: boolean
-  isArchived: boolean
-  createdAt: string
-  updatedAt: string
-  taxonomyCode: TaxonomyCodeI
-}
-
-export type GetTherapyListPayload = {
+export type GetTherapyRoomListPayload = {
   page: number
   limit: number
   search?: string
   isActive?: boolean
-}
-export interface TaxonomyCodeI {
-  id: string
-  code: string
-  title: string
-  isArchived: boolean
-  createdAt: string
-  updatedAt: string
 }

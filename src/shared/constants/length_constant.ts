@@ -22,5 +22,6 @@ export const LENGTH_CONSTANT = {
     MAX_MSA:30,
     MIN_LENGTH :3,
     MAX_IMAGE_SIZE: 5,
+    SEARCH:100
   },
 } as const 

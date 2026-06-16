@@ -21,8 +21,7 @@ import { useDebounce } from '@/shared/hooks/useDebounce'
 import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
-import type { TherapyListI } from '../types/therapyRooms.type'
-
+import type { TherapyRoomsI } from '../types/therapyRooms.type'
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
   { label: 'Inactive', value: 'inactive', group: 'status' },
@@ -36,7 +35,7 @@ const MasterTherapyRoomsPage = () => {
   const { query, setSearch, setFilters, setLimit, setPage } = useTableQuery()
   const debouncedSearch = useDebounce(query.search, 500)
   const { loading, hasFetched, therapyList } =
-    useAppSelector((state) => state.masterTherapy) || {}
+    useAppSelector((state) => state.masterTherapyRooms) || {}
 
   const getTherapies = async () => {
     const isActive = query.filters?.includes('active')
@@ -73,9 +72,9 @@ const MasterTherapyRoomsPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, query.page, query.filters, query.limit])
 
-  const columns: Column<TherapyListI>[] = [
+  const columns: Column<TherapyRoomsI>[] = [
     {
-      header: 'Therapy Name',
+      header: 'Room Name',
       accessor: 'name',
       sortable: true,
       render: (row) => <p className="text-black m-0">{row.name}</p>,
@@ -84,6 +83,11 @@ const MasterTherapyRoomsPage = () => {
       header: 'Description',
       accessor: 'description',
       render: (row) => <TooltipText text={row.description} />,
+    },
+    {
+      header: 'Room Capacity',
+      accessor: 'roomCapacity',
+      render: (row) => <TooltipText text={row.roomCapacity} />,
     },
     {
       header: 'Action',
@@ -116,10 +120,10 @@ const MasterTherapyRoomsPage = () => {
   return (
     <div className="min-h-[87vh]  flex flex-col">
       <PageHeader
-        title="Master Therapy"
+        title="Master Therapy Rooms"
         breadcrumbs={[
           { label: 'Masters' },
-          { label: 'Master Therapy', href: '/master-therapy' },
+          { label: 'Master Therapy Rooms', href: '/master-therapy-rooms' },
         ]}
         titleClassName="text-3xl"
         showSearch
@@ -131,8 +135,8 @@ const MasterTherapyRoomsPage = () => {
         filterOptions={filterOptions}
         actions={[
           {
-            label: 'Add Therapy',
-            onClick: () => navigate('/master-therapy/add'),
+            label: 'Add Therapy Rooms',
+            onClick: () => navigate('/master-therapy-rooms/add'),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
           },
@@ -155,7 +159,7 @@ const MasterTherapyRoomsPage = () => {
                   {
                     icon: pencilEdit,
                     onClick: () =>
-                      navigate(`/master-therapy/update/${encryptId(item?.id)}`),
+                      navigate(`/master-therapy-rooms/update/${encryptId(item?.id)}`),
                   },
                   {
                     icon: archive,

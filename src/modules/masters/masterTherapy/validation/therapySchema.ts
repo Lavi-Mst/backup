@@ -12,7 +12,7 @@ export const stepSchemas = [
 
     taxonomyCodeOther: Yup.string().when(
       ["taxonomyCodeId"],
-      ([taxonomyCodeId]: any[], schema) => {
+      ([taxonomyCodeId], schema) => {
         const isOther = taxonomyCodeId?.label
           ?.trim()
           ?.toLowerCase()

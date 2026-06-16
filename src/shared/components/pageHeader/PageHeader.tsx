@@ -9,6 +9,7 @@ import { leftArrow } from '@/assets'
 
 import ActionsBtn from './ActionsBtn'
 import TooltipText from '../tooltip/TooltipText'
+import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
 const PageHeader: React.FC<PageHeaderPropsI> = ({
   title,
   breadcrumbs,
@@ -144,6 +145,7 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setIsSearchFocused(false)}
                 placeholder="Search"
+                maxLength={LENGTH_CONSTANT.LIMIT.SEARCH}
                 className="h-[44px] w-full !rounded-[32px] !bg-gray-100 !text-black/80 !border-gray-100 placeholder:!text-black/80"
                 inputStartIcon={<Search size={14} className="text-black/80" />}
               />

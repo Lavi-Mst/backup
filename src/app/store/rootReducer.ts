@@ -8,6 +8,7 @@ import DashboardReducer from '@modules/dashboard/features/dashboard.slice'
 import MasterLocationReducer from '@modules/masters/masterLocation/features/masterLocation.slice'
 import MasterTherapyReducer from '@/modules/masters/masterTherapy/features/masterTherapy.slice'
 import MasterTherapyRoomsReducer from '@modules/masters/masterTherapyRooms/features/masterTherapyRooms.slice'
+import MasterRole from '@modules/masters/masterRole/features/masterRole.slice'
 
 const encrypt = encryptTransform({
   secretKey: ENV.SECRET_KEY ?? 'agency-pfp-key',
@@ -30,6 +31,7 @@ const rootReducer = combineReducers({
   masterLocation: MasterLocationReducer,
   masterTherapy: MasterTherapyReducer,
   masterTherapyRooms: MasterTherapyRoomsReducer,
+  masterRole: MasterRole,
 })
 
 export default rootReducer

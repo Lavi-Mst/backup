@@ -48,15 +48,15 @@ const AddUpdateTherapy = () => {
   const stepApis: StepApi[] = [
     async (values, formik) => {
       const payload = cleanPayload({
-        id: therapyId,
+        [THERAPY_ROOM_FIELDS.ID.name]: therapyId,
         [THERAPY_ROOM_FIELDS.NAME.name]: values[THERAPY_ROOM_FIELDS.NAME.name],
         [THERAPY_ROOM_FIELDS.CAPACITY.name]: values[THERAPY_ROOM_FIELDS.CAPACITY.name],
         [THERAPY_ROOM_FIELDS.DESCRIPTION.name]:
           values[THERAPY_ROOM_FIELDS.DESCRIPTION.name],
         [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: values[THERAPY_ROOM_FIELDS.IS_ACTIVE.name],
       })
-      debugger
-      await updateTherapyAndForm(payload, formik, 3)
+
+      // await updateTherapyAndForm(payload, formik, 3)
     },
   ]
 
@@ -98,7 +98,6 @@ const AddUpdateTherapy = () => {
         const handleNext = async () => {
           const errors = await formik.validateForm()
           const currentFields = stepFields[step]
-
           const hasErrors = currentFields.some(
             (field) => !!errors[field as keyof TherapyRoomsI],
           )
@@ -132,7 +131,7 @@ const AddUpdateTherapy = () => {
         return (
           <div className="">
             <PageHeader
-              title="Add Therapy"
+              title="Add Therapy Rooms"
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },

@@ -50,6 +50,13 @@ export const sidebarItems: SidebarItem[] = [
         path: '/master-therapy-rooms',
         permissions: PERMISSIONS.MASTER_THERAPY_ROOMS.module,
       },
+      {
+        label: 'Masters Role',
+        key: 'master',
+        icon: DashboardIcon,
+        path: '/master-role',
+        permissions: PERMISSIONS.MASTER_ROLE.module,
+      },
     ],
   },
 ]

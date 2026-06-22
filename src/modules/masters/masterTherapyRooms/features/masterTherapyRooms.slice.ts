@@ -10,7 +10,7 @@ const initialState: MasterTherapyRoomsStateI = {
 }
 
 const masterTherapyRoomsSlice = createSlice({
-  name: 'masterTherapy',
+  name: 'masterTherapyRooms',
   initialState,
   reducers: {},
   extraReducers: (builder) => {

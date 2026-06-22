@@ -116,4 +116,32 @@ export const ROUTES = {
       action: PERMISSIONS.MASTER_THERAPY_ROOMS.screens.EDIT.actions.VIEW.key,
     },
   },
+
+  MASTER_ROLE: {
+    path: '/master-role',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_ROLE.module,
+      screen: PERMISSIONS.MASTER_ROLE.screens.LIST.key,
+      action: PERMISSIONS.MASTER_ROLE.screens.LIST.actions.VIEW.key,
+    },
+  },
+  MASTER_ROLE_ADD: {
+    path: '/master-role/add',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_ROLE.module,
+      screen: PERMISSIONS.MASTER_ROLE.screens.ADD.key,
+      action: PERMISSIONS.MASTER_ROLE.screens.ADD.actions.VIEW.key,
+    },
+  },
+  MASTER_ROLE_UPDATE: {
+    path: '/master-role/update/:id',
+    isPrivate: true,
+    permissions: {
+      module: PERMISSIONS.MASTER_ROLE.module,
+      screen: PERMISSIONS.MASTER_ROLE.screens.EDIT.key,
+      action: PERMISSIONS.MASTER_ROLE.screens.EDIT.actions.VIEW.key,
+    },
+  },
 } as const

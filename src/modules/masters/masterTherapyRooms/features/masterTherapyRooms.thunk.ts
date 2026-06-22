@@ -75,12 +75,12 @@ export const therapyGetById = createAsyncThunk<
 })
 
 export const therapyCreateUpdateThunk = createAsyncThunk<
-  ApiResponseI<TherapyI>,
+  ApiResponseI<TherapyRoomsI>,
   unknown,
   { rejectValue: ApiErrorI }
 >('therapyCreateUpdateThunk', async (payload, { rejectWithValue }) => {
   try {
-    const response = await apiClient.post<ApiResponseI<TherapyI>, unknown>(
+    const response = await apiClient.post<ApiResponseI<TherapyRoomsI>, unknown>(
       MASTER_THERAPY_API.CREATE_UPDATE_THERAPY,
       payload,
     )

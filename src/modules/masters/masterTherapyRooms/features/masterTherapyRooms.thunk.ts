@@ -3,7 +3,7 @@ import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import type { AxiosError } from 'axios'
 import axios from 'axios'
-import { MASTER_THERAPY_API } from '../constants/api.constant'
+import {  MASTER_THERAPY_ROOMS_API } from '../constants/api.constant'
 import { buildQueryParams } from '@/shared/utils/cleanPayload'
 import type { GetTherapyRoomListPayload, TherapyRoomsI, TherapyRoomsListResponse } from '../types/therapyRooms.type'
 
@@ -17,7 +17,7 @@ export const getAllTherapiesRoomThunk = createAsyncThunk<
     const response = await apiClient.get<
       ApiResponseI<TherapyRoomsListResponse>,
       GetTherapyRoomListPayload
-    >(`${MASTER_THERAPY_API.GET_ALL_THERAPY}?${queryParams}`)
+    >(`${MASTER_THERAPY_ROOMS_API.GET_ALL_THERAPY_ROOMS}?${queryParams}`)
     return response.data
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
@@ -34,7 +34,7 @@ export const archiveUnarchiveTherapyRoomThunk = createAsyncThunk<
 >('archiveUnarchiveTherapyRoomThunk/toggle', async (payload, { rejectWithValue }) => {
   try {
     const response = await apiClient.post<ApiResponseI<unknown>>(
-      MASTER_THERAPY_API.ARCHIVE_UNARCHIVE_THERAPY,
+      MASTER_THERAPY_ROOMS_API.ARCHIVE_UNARCHIVE_THERAPY,
       payload,
     )
     return response.data
@@ -54,7 +54,7 @@ export const therapyGetById = createAsyncThunk<
 >('therapyGetById', async ({ id }, { rejectWithValue }) => {
   try {
     const response = await apiClient.get<ApiResponseI<TherapyRoomsI>>(
-      `${MASTER_THERAPY_API.GET_THERAPY_BY_ID}/${id}`,
+      `${MASTER_THERAPY_ROOMS_API.GET_THERAPY_BY_ID}/${id}`,
     )
 
     return response.data
@@ -81,7 +81,7 @@ export const therapyCreateUpdateThunk = createAsyncThunk<
 >('therapyCreateUpdateThunk', async (payload, { rejectWithValue }) => {
   try {
     const response = await apiClient.post<ApiResponseI<TherapyRoomsI>, unknown>(
-      MASTER_THERAPY_API.CREATE_UPDATE_THERAPY,
+      MASTER_THERAPY_ROOMS_API.CREATE_UPDATE_THERAPY,
       payload,
     )
     return response.data

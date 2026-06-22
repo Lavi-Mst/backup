@@ -7,14 +7,13 @@ import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
 import type { AxiosError } from 'axios'
 import axios from 'axios'
 import type {
-
-  dropDownListData,
   GetLocationListPayload,
   LocationListResponse,
   LocationResponseI,
   PlaceDetailsResponse,
   PlacesAutocompleteResponse,
 } from '../types/masterLocation.type'
+import type { dropDownListData } from "@/app/type/app.type";
 
 export const getAllLocationsThunk = createAsyncThunk<
   ApiResponseI<LocationListResponse>,

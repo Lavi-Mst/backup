@@ -5,7 +5,7 @@ export const mapApiToForm = (
   data: LocationResponseI,
   currentValues?: FormValues,
 ): FormValues => ({
-  // step-1
+
   taxId: data?.taxId ?? currentValues?.taxId ?? '',
   phoneNo: data?.phoneNo ?? currentValues?.phoneNo ?? '',
   name:data?.name ?? currentValues?.name ?? '',
@@ -15,7 +15,7 @@ export const mapApiToForm = (
   description: data?.description ?? currentValues?.description ?? '',
 
 
-  // step-2
+ 
   facilityId: data?.facilityId ?? currentValues?.facilityId ?? '' ,
   facilityNpiNumber: data?.facilityNpiNumber ?? currentValues?.facilityNpiNumber ?? '',
   facilityName: data?.facilityName ?? currentValues?.facilityName   ?? '',
@@ -26,7 +26,7 @@ export const mapApiToForm = (
   facilityCity: data?.facilityCity ?? currentValues?.facilityCity  ?? '',
   facilityZipCode: data?.facilityZipCode ?? currentValues?.facilityZipCode  ?? '',
 
-//  step 3
+
   taxonomyCodeId : data?.taxonomyCodeId ?? currentValues?.taxonomyCodeId,
   billingProviderTaxonomyCode : data?.billingProviderTaxonomyCode ?? currentValues?.billingProviderTaxonomyCode,
   billingNpiNumber : data?.billingNpiNumber ?? currentValues?.billingNpiNumber,

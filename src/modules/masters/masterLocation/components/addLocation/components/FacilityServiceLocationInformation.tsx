@@ -37,7 +37,7 @@ const FacilityServiceLocationInformation = ({
 }: FacilityServiceLocationInformationProps) => {
 
     const { isValid, isSubmitting } = useFormikContext<FormValues>()
-    const { state, country, facility } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+    const { state, country, facility } = useAppSelector((state) => state?.app?.dropdownList) || {}
 
     return (
         <div className=" relative space-y-3 md:px-14">
@@ -57,8 +57,10 @@ const FacilityServiceLocationInformation = ({
                     Required
                     placeholder="Select Facility type"
                     className="h-8 !rounded-full"
-                    options={facility?.map((item: {title:string,id:string}) => ({
-                        label: item.title,
+                    options={facility?.map((item: {title:string,id:string,code:string}) => ({
+                       label: [item.code, item.title?.replace(/\./g, "")]
+                                    .filter(Boolean)
+                                    .join("-"),
                         value: item.id,
                     })) || []}
                 />

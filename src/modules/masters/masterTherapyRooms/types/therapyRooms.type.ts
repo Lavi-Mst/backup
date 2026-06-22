@@ -20,7 +20,7 @@ export interface TherapyRoomsI {
   [THERAPY_ROOM_FIELDS.DESCRIPTION.name]: string
   [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: boolean
   [THERAPY_ROOM_FIELDS.IS_ARCHIVED.name]?: boolean
-}
+} 
 
 export const initialValues: TherapyRoomsI = {
   [THERAPY_ROOM_FIELDS.NAME.name]: '',

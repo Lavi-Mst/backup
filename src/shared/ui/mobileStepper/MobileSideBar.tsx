@@ -32,7 +32,7 @@ const MobileStepper = ({ currentStep, setStep, children, id,steps }: Props) => {
   }
 
   return (
-    <div className=" bg-black  p-4 md:hidden ">
+    <div className="   p-4 md:hidden ">
       {steps.map((step, index) => {
         const Icon = step.icons
         const isCompleted = index < currentStep
@@ -41,7 +41,7 @@ const MobileStepper = ({ currentStep, setStep, children, id,steps }: Props) => {
         const canNavigate = index <= currentStep || Boolean(id)
 
         return (
-          <div key={step.id} className="border-t bg-black">
+          <div key={step.id} className="border-t">
             <div
               onClick={() => toggle(index)}
               className={clsx(

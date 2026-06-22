@@ -30,8 +30,7 @@ const AddUpdateTherapy = () => {
   const [therapyId, setTherapyId] = useState(therapyParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
-  const { taxonomyCode } =
-    useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+  const { taxonomyCode } = useAppSelector((state) => state?.app?.dropdownList) || {}
 
   useEffect(() => {
     dispatch(getAllDropDownListThunk({ fields: 'taxonomyCode' }))
@@ -49,12 +48,12 @@ const AddUpdateTherapy = () => {
     async (values, formik) => {
       const existingTaxonomyCode = taxonomyCode?.find(
         (item) =>
-          item.id === values?.taxonomyCodeId?.id &&
+          item.id === values?.taxonomyCodeId?.value &&
           item.code?.toLowerCase().includes('other'),
       )
       const payload = cleanPayload({
         id: therapyId,
-        taxonomyCodeId: values.taxonomyCodeId?.id,
+        taxonomyCodeId: values.taxonomyCodeId?.value,
         taxonomyCodeOther: existingTaxonomyCode ? values.taxonomyCodeOther : null,
         name: values.name,
         description: values.description,
@@ -98,6 +97,8 @@ const AddUpdateTherapy = () => {
       onSubmit={() => {}}
     >
       {(formik) => {
+        console.log(formik.errors)
+        console.log(formik.values)
         const handleNext = async () => {
           const errors = await formik.validateForm()
           const currentFields = stepFields[step]

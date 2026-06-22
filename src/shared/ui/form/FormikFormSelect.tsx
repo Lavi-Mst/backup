@@ -10,11 +10,16 @@ interface FormikFormSelectProps {
   name: string;
   label?: string;
   className?: string;
-  options: Option[];
+  options: (Option | string)[];
   Required?: boolean;
   placeholder?: string;
   onChange?: (option: Option | null) => void;
 }
+
+type FieldValue = {
+  value: string;
+  label: string;
+} | null;
 
 const FormikFormSelect = ({
   name,
@@ -22,24 +27,29 @@ const FormikFormSelect = ({
   onChange,
   ...props
 }: FormikFormSelectProps) => {
-  const [field, meta, helpers] = useField<{
-    id: string;
-    label: string;
-  } | null>(name);
+  const [field, meta, helpers] = useField<FieldValue>(name);
+
+  const normalizedOptions: Option[] = options.map((option) =>
+    typeof option === "string"
+      ? { label: option, value: option }
+      : option
+  );
 
   const selectedOption =
-    options.find((option) => option.value === field.value?.id) ?? null;
+    normalizedOptions.find(
+      (option) => option.value === field.value?.value
+    ) ?? null;
 
   return (
     <Dropdown<Option>
       {...props}
-      options={options}
+      options={normalizedOptions}
       value={selectedOption}
       onChange={(option) => {
         helpers.setValue(
           option
             ? {
-                id: option.value,
+                value: option.value,
                 label: option.label,
               }
             : null

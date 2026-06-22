@@ -35,7 +35,7 @@ const Input: React.FC<InputPropsI> = ({
         <div className="flex">
           <label
             htmlFor={inputId}
-            className="flex items-center gap-2 text-sm font-medium text-gray-700"
+            className="flex items-center gap-2 text-xs font-medium"
           >
             {startIcon && <img src={startIcon} alt="start icon" className="w-4 h-4" />}
             {label}

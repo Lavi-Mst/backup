@@ -22,6 +22,9 @@ export const LENGTH_CONSTANT = {
     MAX_MSA:30,
     MIN_LENGTH :3,
     MAX_IMAGE_SIZE: 5,
-    SEARCH:100
+    SEARCH:100,
+    THERAPY_NAME:100,
+    TAXONOMY_CODE_OTHER:100,
+    TEXT_AREA_ROW:3
   },
 } as const 

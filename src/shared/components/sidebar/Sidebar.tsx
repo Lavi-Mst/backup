@@ -15,9 +15,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
   const { hasModuleAccess } = usePermission()
   const filteredItems = sidebarItems.filter((item) => {
     const parentAccess = item.permissions ? hasModuleAccess(item.permissions) : false
-
     const childAccess = item.children?.some((child) => hasModuleAccess(child.permissions))
-
     return parentAccess || childAccess
   })
 
@@ -33,10 +31,10 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
             const Icon = item.icon
             const isHovered = hovered === item.key
             const isActive =
-             (item.children?.length ?? 0) > 0
+              (item.children?.length ?? 0) > 0
                 ? item.children!.some((child) => location.pathname.startsWith(child.path))
                 : location.pathname === item.path ||
-                  location.pathname.startsWith(item.path || "")
+                location.pathname.startsWith(item.path || "")
 
             return (
               <div

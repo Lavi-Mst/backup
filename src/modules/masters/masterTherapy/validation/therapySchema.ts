@@ -1,31 +1,32 @@
 import * as Yup from 'yup'
+import { THERAPY_FIELDS } from '../constants/fields.constant'
+import { OTHER } from '@/shared/constants/common.constant'
 
 export const stepSchemas = [
   Yup.object().shape({
-    taxonomyCodeId: Yup.object({
-      id: Yup.string().required(),
+    [THERAPY_FIELDS.TaxonomyCode.name]: Yup.object({
+      value: Yup.string().required(),
       label: Yup.string().required(),
     })
       .nullable()
-      .required('Taxonomy Code ID is required'),
+      .required(THERAPY_FIELDS.TaxonomyCode.validationMsg),
 
-    taxonomyCodeOther: Yup.string().when(
-      ['taxonomyCodeId'],
+    [THERAPY_FIELDS.TaxonomyCodeOther.name]: Yup.string().when(
+      [THERAPY_FIELDS.TaxonomyCode.name],
       ([taxonomyCodeId], schema) => {
-        const isOther = taxonomyCodeId?.label?.trim()?.toLowerCase()?.includes('other')
+        const isOther = taxonomyCodeId?.label?.trim()?.toLowerCase()?.includes(OTHER)
 
         return isOther
-          ? schema.required('Billing Provider Taxonomy Code is required')
+          ? schema.required(THERAPY_FIELDS.NAME.validationMsg)
           : schema.notRequired()
       },
     ),
-
-    name: Yup.string().required('Please enter Therapy Name'),
-    description: Yup.string().nullable(),
-    isActive: Yup.boolean().nullable(),
+    [THERAPY_FIELDS.NAME.name]: Yup.string().required(THERAPY_FIELDS.NAME.validationMsg),
+    [THERAPY_FIELDS.DESCRIPTION.name]: Yup.string().nullable(),
+    [THERAPY_FIELDS.IS_ACTIVE.name]: Yup.boolean().nullable(),
   }),
 ]
 
 export const stepFields = [
-  ['taxonomyCodeId', 'taxonomyCodeOther', 'name', 'description', 'isActive'],
+  [THERAPY_FIELDS.TaxonomyCode.name, THERAPY_FIELDS.TaxonomyCodeOther.name, THERAPY_FIELDS.NAME.name, THERAPY_FIELDS.DESCRIPTION.name, THERAPY_FIELDS.IS_ACTIVE.name],
 ]

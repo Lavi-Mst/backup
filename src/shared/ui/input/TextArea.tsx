@@ -33,7 +33,7 @@ const Textarea: React.FC<TextareaProps> = ({
         <div className="flex">
           <label
             htmlFor={textareaId}
-            className="text-sm font-medium text-gray-700"
+            className="text-xs font-medium "
           >
             {label}
           </label>

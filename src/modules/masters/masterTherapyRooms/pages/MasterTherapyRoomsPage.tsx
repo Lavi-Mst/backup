@@ -1,4 +1,4 @@
-import { archive, pencilEdit } from '@/assets'
+import { archive, noData, pencilEdit } from '@/assets'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import { useTableQuery } from '@/shared/hooks/useTableQuery'
 import Box from '@/shared/ui/card/Box'
@@ -14,14 +14,16 @@ import { Plus } from 'lucide-react'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
 import TooltipText from '@/shared/components/tooltip/TooltipText'
 import {
-  archiveUnarchiveTherapyThunk,
-  getAllTherapiesThunk,
+  archiveUnarchiveTherapyRoomThunk,
+  getAllTherapiesRoomThunk,
 } from '../features/masterTherapyRooms.thunk'
 import { useDebounce } from '@/shared/hooks/useDebounce'
 import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyRoomsI } from '../types/therapyRooms.type'
+import Nodata from '@/shared/ui/noData/NoData'
+import { NoDataContent } from '../constants/constant'
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
   { label: 'Inactive', value: 'inactive', group: 'status' },
@@ -34,7 +36,7 @@ const MasterTherapyRoomsPage = () => {
   const dispatch = useAppDispatch()
   const { query, setSearch, setFilters, setLimit, setPage } = useTableQuery()
   const debouncedSearch = useDebounce(query.search, 500)
-  const { loading, hasFetched, therapyList } =
+  const { loading, hasFetched, therapyRoomList } =
     useAppSelector((state) => state.masterTherapyRooms) || {}
 
   const getTherapies = async () => {
@@ -51,7 +53,7 @@ const MasterTherapyRoomsPage = () => {
         : undefined
 
     dispatch(
-      getAllTherapiesThunk({
+      getAllTherapiesRoomThunk({
         page: query.page,
         limit: query.limit,
         search: debouncedSearch,
@@ -63,7 +65,7 @@ const MasterTherapyRoomsPage = () => {
 
   const { archiveData, isOpen, closeModal, openArchiveModal, handleArchiveToggle } =
     useArchiveAction({
-      archiveThunk: archiveUnarchiveTherapyThunk,
+      archiveThunk: archiveUnarchiveTherapyRoomThunk,
       onSuccess: getTherapies,
     })
 
@@ -86,8 +88,8 @@ const MasterTherapyRoomsPage = () => {
     },
     {
       header: 'Room Capacity',
-      accessor: 'roomCapacity',
-      render: (row) => <TooltipText text={row.roomCapacity} />,
+      accessor: 'capacity',
+      render: (row) => <TooltipText text={row.capacity} />,
     },
     {
       header: 'Action',
@@ -101,7 +103,7 @@ const MasterTherapyRoomsPage = () => {
             size="sm"
             className="w-0 h-0"
             icon={pencilEdit}
-            onClick={() => navigate(`/master-therapy/update/${encryptId(row?.id)}`)}
+            onClick={() => navigate(`/master-therapy-rooms/update/${encryptId(row.id)}`)}
           />
           <Button
             iconOnly
@@ -144,13 +146,19 @@ const MasterTherapyRoomsPage = () => {
       />
       {loading ? (
         <Loader />
-      ) : hasFetched && !therapyList?.data?.length ? (
-        <p>Data not found</p>
+      ) : hasFetched && !therapyRoomList?.data?.length ? (
+        <Nodata
+          logo={noData}
+          name="Therapy Rooms"
+          para="Create your first Therapy Rooms to start managing treatment programs."
+          onClick="/master-therapy-rooms/add"
+          whatCanYouDo={NoDataContent}
+        />
       ) : (
         <>
-          <Table columns={columns} data={therapyList?.data || []} />
+          <Table columns={columns} data={therapyRoomList?.data || []} />
           <Box
-            data={therapyList?.data || []}
+            data={therapyRoomList?.data || []}
             renderCard={(item) => (
               <InfoCard
                 title={item?.name}
@@ -172,7 +180,7 @@ const MasterTherapyRoomsPage = () => {
 
           <Pagination
             currentPage={query.page}
-            totalPages={therapyList?.pagination?.totalPages || 10}
+            totalPages={therapyRoomList?.pagination?.totalPages || 10}
             onPageChange={setPage}
             limit={query.limit}
             onLimitChange={setLimit}

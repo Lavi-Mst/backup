@@ -1,4 +1,4 @@
-import { archive, pencilEdit } from '@/assets'
+import { archive, noData, pencilEdit } from '@/assets'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import { useTableQuery } from '@/shared/hooks/useTableQuery'
 import Box from '@/shared/ui/card/Box'
@@ -22,6 +22,7 @@ import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyListI } from '../types/therapy.type'
+import Nodata from '@/shared/ui/noData/NoData'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -141,7 +142,13 @@ const MasterTherapyPage = () => {
       {loading ? (
         <Loader />
       ) : hasFetched && !therapyList?.data?.length ? (
-        <p>Data not found</p>
+        <Nodata
+          logo={noData}
+          name="Therapy"
+          para="Create your first Therapy to start managing treatment programs."
+          onClick="/master-therapy/add"
+          // whatCanYouDo={NoDataContent}
+        />
       ) : (
         <>
           <Table columns={columns} data={therapyList?.data || []} />

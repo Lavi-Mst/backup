@@ -1,3 +1,4 @@
+
 import type { PaginationI } from '@/shared/types/api.type'
 
 export interface MasterTherapyStateI {
@@ -22,12 +23,14 @@ export interface TherapyListI {
 }
 
 
-export type TaxonomyCode = {
-label:string
-id:string
+
+
+export interface TaxonomyCodeT {
+  value: string;
+  label: string;
 }
 export interface FormValues {
-  taxonomyCodeId: TaxonomyCode |  null
+  taxonomyCodeId: TaxonomyCodeT |  null
   taxonomyCodeOther: string|null
   isActive: boolean
   description: string

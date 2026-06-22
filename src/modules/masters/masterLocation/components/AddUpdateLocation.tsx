@@ -44,13 +44,10 @@ const AddUpdateLocation = () => {
   const [locationId, setLocationId] = useState(locationParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
-  const [locationSearchTerm, setLocationSearchTerm] = useState('')
-  const { showList, fetchAddressList, setShowList } = useAddressSearch({
-    searchValue: locationSearchTerm,
-    delay: 1000,
-  })
-  const { state, country, taxonomyCode } =
-    useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+  const [locationSearchTerm, setLocationSearchTerm] = useState("")
+  const { showList, fetchAddressList, setShowList } = useAddressSearch({ searchValue: locationSearchTerm, delay: 1000 })
+  const { state, country, taxonomyCode } = useAppSelector((state) => state?.app?.dropdownList) || {}
+
 
   // fetching data
   useEffect(() => {
@@ -104,12 +101,12 @@ const AddUpdateLocation = () => {
     async (values, formik) => {
       const existingTaxonomyCode = taxonomyCode?.find(
         (item) =>
-          item.id === values?.taxonomyCodeId &&
+          item.id === values?.taxonomyCodeId?.id &&
           item.code?.toLowerCase().includes('other'),
       )
       const payload = {
         id: locationId,
-        taxonomyCodeId: values.taxonomyCodeId,
+        taxonomyCodeId: values.taxonomyCodeId?.id,
         billingProviderTaxonomyCode: existingTaxonomyCode
           ? values.billingProviderTaxonomyCode
           : null,
@@ -164,6 +161,7 @@ const AddUpdateLocation = () => {
       onSubmit={() => {}}
     >
       {(formik) => {
+        
         const handleSetSearchPlace = async ({
           item,
           type,

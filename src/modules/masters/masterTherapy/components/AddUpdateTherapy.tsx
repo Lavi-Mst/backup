@@ -30,8 +30,7 @@ const AddUpdateTherapy = () => {
   const [therapyId, setTherapyId] = useState(therapyParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
-  const { taxonomyCode } =
-    useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+  const { taxonomyCode } = useAppSelector((state) => state?.app?.dropdownList) || {}
 
   useEffect(() => {
     dispatch(getAllDropDownListThunk({ fields: 'taxonomyCode' }))
@@ -49,12 +48,12 @@ const AddUpdateTherapy = () => {
     async (values, formik) => {
       const existingTaxonomyCode = taxonomyCode?.find(
         (item) =>
-          item.id === values?.taxonomyCodeId?.id &&
+          item.id === values?.taxonomyCodeId?.value &&
           item.code?.toLowerCase().includes('other'),
       )
       const payload = cleanPayload({
         id: therapyId,
-        taxonomyCodeId: values.taxonomyCodeId?.id,
+        taxonomyCodeId: values.taxonomyCodeId?.value,
         taxonomyCodeOther: existingTaxonomyCode ? values.taxonomyCodeOther : null,
         name: values.name,
         description: values.description,
@@ -70,7 +69,6 @@ const AddUpdateTherapy = () => {
   const updateTherapyAndForm = async (
     payload: Partial<TherapyI> & { id: string },
     formik: FormikProps<FormValues>,
-    nextStep?: number,
   ) => {
     const res = await dispatch(therapyCreateUpdateThunk(payload)).unwrap()
     if (res?.statusCode === 200) {
@@ -80,14 +78,6 @@ const AddUpdateTherapy = () => {
         ...prev,
         ...mapApiToForm(agency, formik.values),
       }))
-
-      if (nextStep !== undefined) {
-        if (nextStep === 3) {
-          handleBack()
-        } else {
-          setStep(nextStep)
-        }
-      }
     }
   }
   return (

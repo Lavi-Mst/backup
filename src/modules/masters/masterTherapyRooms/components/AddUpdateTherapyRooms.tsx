@@ -12,7 +12,7 @@ import { mapApiToForm } from './utils/mapApiToForm'
 import TherapyRoomsInformation from './TherapyRoomsInformation'
 import { initialValues, type TherapyRoomsI } from '../types/therapyRooms.type'
 import { stepFields, stepSchemas } from '../validation/therapyRoomsSchema'
-import { steps } from '../constants/steps.constant'
+import { steps } from '../constants/constant'
 import {
   therapyCreateUpdateThunk,
   therapyGetById,

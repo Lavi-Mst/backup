@@ -35,6 +35,7 @@ const authSlice = createSlice({
       })
       .addCase(otpThunk.fulfilled, (state, action) => {
         state.data = action.payload?.data
+        console.log(state.data,"eeee")
         state.data.token = action.payload?.data.token
       })
       .addCase(refreshAccessToken.fulfilled, (state, action) => {

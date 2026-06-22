@@ -14,15 +14,22 @@ export interface TherapyRoomsListResponse {
 }
 
 export interface TherapyRoomsI {
-  [THERAPY_ROOM_FIELDS.ID.name]?: string
+  [THERAPY_ROOM_FIELDS.ID.name]: string
   [THERAPY_ROOM_FIELDS.NAME.name]: string
   [THERAPY_ROOM_FIELDS.CAPACITY.name]: string
   [THERAPY_ROOM_FIELDS.DESCRIPTION.name]: string
   [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: boolean
-  [THERAPY_ROOM_FIELDS.IS_ARCHIVED.name]?: boolean
+  [THERAPY_ROOM_FIELDS.IS_ARCHIVED.name]: boolean
 } 
 
-export const initialValues: TherapyRoomsI = {
+export interface FormValues {
+  [THERAPY_ROOM_FIELDS.NAME.name]: string
+  [THERAPY_ROOM_FIELDS.CAPACITY.name]:string
+  [THERAPY_ROOM_FIELDS.DESCRIPTION.name]: string
+  [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: boolean
+}
+
+export const initialValues: FormValues = {
   [THERAPY_ROOM_FIELDS.NAME.name]: '',
   [THERAPY_ROOM_FIELDS.CAPACITY.name]: '',
   [THERAPY_ROOM_FIELDS.DESCRIPTION.name]: '',

@@ -8,6 +8,7 @@ import type { FormValues, Suggestion } from "../../../types/masterLocation.type"
 import PageHeader from "@/shared/components/pageHeader/PageHeader"
 import {  useAppSelector } from "@/shared/hooks/hook"
 import type { SelectOption } from "@/modules/masters/masterTherapy/types/therapy.type"
+import { OTHER } from "@/shared/constants/common.constant"
 type SelectedPlace = {
     item: Suggestion;
     type: "facility" | "taxonomy";
@@ -30,15 +31,15 @@ const BillingProviderInformation = ({
 }: BillingProviderInformationProps) => {
     const { isValid, isSubmitting, setFieldValue, values } = useFormikContext<FormValues>()
 
-    const { country, state, taxonomyCode } = useAppSelector((state) => state?.masterLocation?.dropdownList) || {}
+    const { country, state, taxonomyCode } = useAppSelector((state) => state?.app?.dropdownList) || {}
     const existingTaxonomyCode = taxonomyCode?.find(
         item =>
             item.id === values?.taxonomyCodeId &&
-            item.code?.toLowerCase().includes("other")
+            item.code?.toLowerCase().includes(OTHER)
     );
 
     const shouldShowTaxonomyField =
-        values?.billingCodeLabel?.trim()?.toLowerCase() === "other" ||
+        values?.billingCodeLabel?.trim()?.toLowerCase() === OTHER ||
         !!existingTaxonomyCode;
 
   

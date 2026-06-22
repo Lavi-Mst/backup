@@ -106,8 +106,13 @@ export const stepSchemas = [
 
 
   Yup.object().shape({
-    taxonomyCodeId: Yup.string()
-      .required('Taxonomy Code ID is required'),
+    taxonomyCodeId: Yup.object({
+          id: Yup.string().required(),
+          label: Yup.string().required(),
+        })
+          .nullable()
+          .required("Taxonomy Code ID is required"),
+    
     billingCodeLabel: Yup.string(),
 
     billingProviderTaxonomyCode: Yup.string().when(

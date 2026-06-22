@@ -147,7 +147,7 @@ const CustomTimePicker = ({
   return (
     <div className="relative w-full" ref={wrapperRef}>
       {label && (
-        <label className="mb-2 block text-sm font-semibold text-gray-700">
+        <label className="mb-2 block  text-xs font-medium">
           {label}
         </label>
       )}

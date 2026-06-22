@@ -5,6 +5,7 @@ import { ENV } from '@/shared/constants/env'
 import { storage } from './storage'
 import AuthReducer from '@modules/auth/features/auth.slice'
 import DashboardReducer from '@modules/dashboard/features/dashboard.slice'
+import appReducer from '../feature/app.slice'
 import MasterLocationReducer from '@modules/masters/masterLocation/features/masterLocation.slice'
 import MasterTherapyReducer from '@/modules/masters/masterTherapy/features/masterTherapy.slice'
 import MasterTherapyRoomsReducer from '@modules/masters/masterTherapyRooms/features/masterTherapyRooms.slice'
@@ -27,6 +28,7 @@ const persisted = persistReducer(homePersistConfig, AuthReducer)
 
 const rootReducer = combineReducers({
   auth: persisted,
+  app:appReducer,
   dashboard: DashboardReducer,
   masterLocation: MasterLocationReducer,
   masterTherapy: MasterTherapyReducer,

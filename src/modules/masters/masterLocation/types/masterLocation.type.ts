@@ -1,3 +1,4 @@
+
 import type { PaginationI } from '@/shared/types/api.type'
 
 export interface MasterLocationStateI {
@@ -5,42 +6,13 @@ export interface MasterLocationStateI {
   loading: boolean
   hasFetched: boolean
   error: string | null
-  dropdownList: dropDownListData | null
+  
 }
-
-export interface dropDownListData {
-  taxonomyCode: TaxonomyCode[],
-  facility: Facility[],
-  country: Country[]
-  state: State[]
-}
-
-interface TaxonomyCode {
-  id: string,
-  code: string,
-  title: string
-}
-interface Facility {
-  id: string,
-  code: string,
-  title: string
-}
-interface Country {
-  id: string,
-  code: string,
-  title: string
-}
-interface State {
-  id: string,
-  code: string,
-  title: string,
-  countryId: string
-}
-
 export interface LocationListResponse {
   pagination: PaginationI
   data: LocationListI[]
 }
+
 
 export interface LocationListI {
   id: string
@@ -74,8 +46,8 @@ export interface FormValues {
   facilityZipCode: string
 
   // step 3 
-  taxonomyCodeId: string
-  billingProviderTaxonomyCode?: string | null
+  taxonomyCodeId:  TaxonomyCodeT |  null
+   billingProviderTaxonomyCode?: string | null
   billingNpiNumber: string
   billingProviderName: string
   billingAddress: string
@@ -87,6 +59,10 @@ export interface FormValues {
   billingCodeLabel?: string
 }
 
+export type TaxonomyCodeT = {
+label:string
+id:string
+}
 export const initialValues: FormValues = {
   // step 1
   taxId: "",
@@ -107,7 +83,7 @@ export const initialValues: FormValues = {
   facilityStateId: "",
   facilityZipCode: "",
 
-  taxonomyCodeId: "",
+  taxonomyCodeId: null,
   billingProviderTaxonomyCode: "",
   billingNpiNumber: "",
   billingProviderName: "",

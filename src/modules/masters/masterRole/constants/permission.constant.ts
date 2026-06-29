@@ -24,7 +24,7 @@ export const MASTER_ROLE_PERMISSION = {
       },
     },
     EDIT: {
-      key: 'Edit Role',
+      key: 'Update Role',
 
       actions: {
         VIEW: {

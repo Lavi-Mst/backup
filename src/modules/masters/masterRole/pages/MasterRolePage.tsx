@@ -1,4 +1,4 @@
-import { archive, pencilEdit } from '@/assets'
+import { archive, noData, pencilEdit } from '@/assets'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import { useTableQuery } from '@/shared/hooks/useTableQuery'
 import Box from '@/shared/ui/card/Box'
@@ -13,15 +13,15 @@ import InfoCard from '@/shared/ui/card/InfoCard'
 import { Plus } from 'lucide-react'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
 import TooltipText from '@/shared/components/tooltip/TooltipText'
-import {
-  archiveUnarchiveTherapyThunk,
-  getAllTherapiesThunk,
-} from '../features/masterRole.thunk'
+import { archiveUnarchiveRoleThunk, getAllRoles } from '../features/masterRole.thunk'
 import { useDebounce } from '@/shared/hooks/useDebounce'
 import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
-import type { TherapyRoomsI } from '../types/roleRooms.type'
+import type { RolesI } from '../types/role.type'
+import clsx from 'clsx'
+import NoData from '@/shared/ui/noData/NoData'
+import { ROLE_FIELDS } from '../constants/fields.constant'
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
   { label: 'Inactive', value: 'inactive', group: 'status' },
@@ -34,10 +34,10 @@ const MasterRolePage = () => {
   const dispatch = useAppDispatch()
   const { query, setSearch, setFilters, setLimit, setPage } = useTableQuery()
   const debouncedSearch = useDebounce(query.search, 500)
-  const { loading, hasFetched, therapyList } =
-    useAppSelector((state) => state.masterTherapyRooms) || {}
+  const { loading, hasFetched, roleList } =
+    useAppSelector((state) => state.masterRole) || {}
 
-  const getTherapies = async () => {
+  const getRoles = async () => {
     const isActive = query.filters?.includes('active')
       ? true
       : query.filters?.includes('inactive')
@@ -51,7 +51,7 @@ const MasterRolePage = () => {
         : undefined
 
     dispatch(
-      getAllTherapiesThunk({
+      getAllRoles({
         page: query.page,
         limit: query.limit,
         search: debouncedSearch,
@@ -63,31 +63,41 @@ const MasterRolePage = () => {
 
   const { archiveData, isOpen, closeModal, openArchiveModal, handleArchiveToggle } =
     useArchiveAction({
-      archiveThunk: archiveUnarchiveTherapyThunk,
-      onSuccess: getTherapies,
+      archiveThunk: archiveUnarchiveRoleThunk,
+      onSuccess: getRoles,
     })
 
   useEffect(() => {
-    getTherapies()
+    getRoles()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, query.page, query.filters, query.limit])
 
-  const columns: Column<TherapyRoomsI>[] = [
+  const columns: Column<RolesI>[] = [
     {
       header: 'Room Name',
       accessor: 'name',
       sortable: true,
-      render: (row) => <p className="text-black m-0">{row.name}</p>,
+      render: (row) => <p className="text-black m-0">{row[ROLE_FIELDS.NAME.name]}</p>,
     },
     {
       header: 'Description',
       accessor: 'description',
-      render: (row) => <TooltipText text={row.description} />,
+      render: (row) => <TooltipText text={row[ROLE_FIELDS.DESCRIPTION.name]} />,
     },
     {
-      header: 'Room Capacity',
-      accessor: 'roomCapacity',
-      render: (row) => <TooltipText text={row.roomCapacity} />,
+      header: 'Status',
+      accessor: 'isActive',
+      render: (row) => (
+        <span
+          className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ${
+            row?.[ROLE_FIELDS.IS_ACTIVE.name]
+              ? 'bg-green-100 text-green-700'
+              : 'bg-red-100 text-red-700'
+          }`}
+        >
+          {row?.[ROLE_FIELDS.IS_ACTIVE.name] ? 'Active' : 'Inactive'}
+        </span>
+      ),
     },
     {
       header: 'Action',
@@ -101,7 +111,7 @@ const MasterRolePage = () => {
             size="sm"
             className="w-0 h-0"
             icon={pencilEdit}
-            onClick={() => navigate(`/master-therapy/update/${encryptId(row?.id)}`)}
+            onClick={() => handleNavigateAddUpdate('update', row?.[ROLE_FIELDS.ID.name])}
           />
           <Button
             iconOnly
@@ -109,13 +119,24 @@ const MasterRolePage = () => {
             className="w-0 h-0"
             icon={archive}
             onClick={() => {
-              openArchiveModal(row.id, row?.isArchived)
+              openArchiveModal(
+                row?.[ROLE_FIELDS.ID.name] || '',
+                row?.[ROLE_FIELDS.ARCHIVED.name] || false,
+              )
             }}
           />
         </div>
       ),
     },
   ]
+
+  const handleNavigateAddUpdate = (mode: 'add' | 'update' = 'add', id?: string) => {
+    if (mode === 'add') {
+      navigate('/master-role/add')
+    } else {
+      navigate(`/master-role/update/${encryptId(id || '')}`)
+    }
+  }
 
   return (
     <div className="min-h-[87vh]  flex flex-col">
@@ -136,34 +157,60 @@ const MasterRolePage = () => {
         actions={[
           {
             label: 'Add Role',
-            onClick: () => navigate('/master-role/add'),
+            onClick: () => handleNavigateAddUpdate(),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
           },
         ]}
       />
+
       {loading ? (
         <Loader />
-      ) : hasFetched && !therapyList?.data?.length ? (
-        <p>Data not found</p>
+      ) : hasFetched && !roleList?.roles?.length ? (
+        <NoData
+          logo={noData}
+          name="Role"
+          para="Create your first role to start managing role permission."
+          onClick="/master-role/add"
+        />
       ) : (
         <>
-          <Table columns={columns} data={therapyList?.data || []} />
+          <Table columns={columns} data={roleList?.roles || []} />
           <Box
-            data={therapyList?.data || []}
+            data={roleList?.roles || []}
             renderCard={(item) => (
               <InfoCard
-                title={item?.name}
-                description={item?.description}
+                title={item?.[ROLE_FIELDS.NAME?.name]}
+                description={item?.[ROLE_FIELDS.DESCRIPTION.name]}
+                fields={[
+                  {
+                    value: (
+                      <span
+                        className={clsx(
+                          'inline-flex items-center rounded-full px-2 py-1 text-xs font-medium',
+                          item?.[ROLE_FIELDS.IS_ACTIVE.name]
+                            ? 'bg-green-100 text-green-700'
+                            : 'bg-red-100 text-red-700',
+                        )}
+                      >
+                        {item?.[ROLE_FIELDS.IS_ACTIVE.name] ? 'Active' : 'Inactive'}
+                      </span>
+                    ),
+                  },
+                ]}
                 actions={[
                   {
                     icon: pencilEdit,
                     onClick: () =>
-                      navigate(`/master-therapy-rooms/update/${encryptId(item?.id)}`),
+                      handleNavigateAddUpdate('update', item?.[ROLE_FIELDS.ID.name]),
                   },
                   {
                     icon: archive,
-                    onClick: () => openArchiveModal(item.id, item.isArchived),
+                    onClick: () =>
+                      openArchiveModal(
+                        item?.[ROLE_FIELDS.ID.name] || '',
+                        item?.[ROLE_FIELDS.ARCHIVED.name] || false,
+                      ),
                   },
                 ]}
               />
@@ -172,7 +219,7 @@ const MasterRolePage = () => {
 
           <Pagination
             currentPage={query.page}
-            totalPages={therapyList?.pagination?.totalPages || 10}
+            totalPages={roleList?.pagination?.totalPages || 10}
             onPageChange={setPage}
             limit={query.limit}
             onLimitChange={setLimit}
@@ -187,8 +234,8 @@ const MasterRolePage = () => {
             handleArchiveToggle()
           }
         }}
-        text={`Are you sure you want to ${archiveData?.isArchived ? 'unarchive' : 'archive'} this therapy?`}
-        title={` ${archiveData?.isArchived ? 'Unarchive' : 'Archive'} therapy`}
+        text={`Are you sure you want to ${archiveData?.isArchived ? 'unarchive' : 'archive'} this Role?`}
+        title={` ${archiveData?.isArchived ? 'Unarchive' : 'Archive'} Role`}
         showCloseIcon={false}
         confirmText="Yes"
         cancelText="No"

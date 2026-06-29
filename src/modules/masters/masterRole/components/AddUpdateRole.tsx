@@ -9,51 +9,49 @@ import { Formik, type FormikProps } from 'formik'
 import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
 import { cleanPayload } from '@/shared/utils/cleanPayload'
 import { mapApiToForm } from './utils/mapApiToForm'
-import TherapyRoomsInformation from './TherapyRoomsInformation'
-import { initialValues, type TherapyRoomsI } from '../types/roleRooms.type'
+import RoleForm from './RoleForm'
+import { initialValues, type RolesI } from '../types/role.type'
 import { stepFields, stepSchemas } from '../validation/roleSchema'
 import { steps } from '../constants/steps.constant'
-import { therapyCreateUpdateThunk, therapyGetById } from '../features/masterRole.thunk'
-import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
+import {
+  roleCreateThunk,
+  roleGetById,
+  roleUpdateThunk,
+} from '../features/masterRole.thunk'
+import { ROLE_FIELDS } from '../constants/fields.constant'
 
-type StepApi = (
-  values: Partial<TherapyRoomsI>,
-  formik: FormikProps<TherapyRoomsI>,
-) => Promise<void>
+type StepApi = (values: Partial<RolesI>, formik: FormikProps<RolesI>) => Promise<void>
 const AddUpdateRole = () => {
   const { id } = useParams<{ id?: string }>()
   const [step, setStep] = useState(0)
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  const DEFAULT_ID = '00000000-0000-0000-0000-000000000000'
-  const therapyParamsId = id ? decryptId(id) : undefined
-  const [therapyId, setTherapyId] = useState(therapyParamsId || DEFAULT_ID)
+  const roleParamsId = id ? decryptId(id) : undefined
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
 
   useEffect(() => {
     const fetchTherapy = async () => {
-      if (!therapyParamsId) return
-      const res = await dispatch(therapyGetById({ id: therapyParamsId })).unwrap()
+      if (!roleParamsId) return
+      const res = await dispatch(roleGetById({ id: roleParamsId })).unwrap()
       const mapped = mapApiToForm(res.data)
       setFormInitialValues(mapped)
-      setTherapyId(res.data.id)
     }
     fetchTherapy()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch])
 
   const stepApis: StepApi[] = [
-    async (values, formik) => {
+    async (values) => {
       const payload = cleanPayload({
-        [THERAPY_ROOM_FIELDS.ID.name]: therapyId,
-        [THERAPY_ROOM_FIELDS.NAME.name]: values[THERAPY_ROOM_FIELDS.NAME.name],
-        [THERAPY_ROOM_FIELDS.CAPACITY.name]: values[THERAPY_ROOM_FIELDS.CAPACITY.name],
-        [THERAPY_ROOM_FIELDS.DESCRIPTION.name]:
-          values[THERAPY_ROOM_FIELDS.DESCRIPTION.name],
-        [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: values[THERAPY_ROOM_FIELDS.IS_ACTIVE.name],
+        roleId: roleParamsId ? roleParamsId : undefined,
+        [ROLE_FIELDS.NAME.name]: values[ROLE_FIELDS.NAME.name],
+        [ROLE_FIELDS.DESCRIPTION.name]: values[ROLE_FIELDS.DESCRIPTION.name],
+        [ROLE_FIELDS.IS_ACTIVE.name]: values[ROLE_FIELDS.IS_ACTIVE.name],
+        [ROLE_FIELDS.ACTIONS.name]: values[ROLE_FIELDS.ACTIONS.name],
       })
 
-      // await updateTherapyAndForm(payload, formik, 3)
+      await updateRoleAndForm(payload)
     },
   ]
 
@@ -61,31 +59,22 @@ const AddUpdateRole = () => {
     navigate('/master-role')
   }
 
-  const updateTherapyAndForm = async (
-    payload: Partial<TherapyRoomsI> & { id: string },
-    formik: FormikProps<TherapyRoomsI>,
-    nextStep?: number,
+  const updateRoleAndForm = async (
+    payload: Partial<RolesI> & { roleId: string | undefined },
   ) => {
-    const res = await dispatch(therapyCreateUpdateThunk(payload)).unwrap()
-    if (res?.statusCode === 200) {
-      const agency = res?.data
-      setTherapyId(res?.data?.id)
-      setFormInitialValues((prev) => ({
-        ...prev,
-        ...mapApiToForm(agency, formik.values),
-      }))
+    let res
+    if (roleParamsId) {
+      res = await dispatch(roleUpdateThunk(payload)).unwrap()
+    } else {
+      res = await dispatch(roleCreateThunk(payload)).unwrap()
+    }
 
-      if (nextStep !== undefined) {
-        if (nextStep === 3) {
-          handleBack()
-        } else {
-          setStep(nextStep)
-        }
-      }
+    if ([200, 201].includes(res?.statusCode)) {
+      handleBack()
     }
   }
   return (
-    <Formik<TherapyRoomsI>
+    <Formik<RolesI>
       initialValues={formInitialValues}
       validationSchema={stepSchemas[step]}
       enableReinitialize={true}
@@ -95,23 +84,18 @@ const AddUpdateRole = () => {
         const handleNext = async () => {
           const errors = await formik.validateForm()
           const currentFields = stepFields[step]
-          const hasErrors = currentFields.some(
-            (field) => !!errors[field as keyof TherapyRoomsI],
-          )
+          const hasErrors = currentFields.some((field) => !!errors[field as keyof RolesI])
           if (hasErrors) {
             currentFields.forEach((field) => {
-              formik.setFieldTouched(field as keyof TherapyRoomsI, true)
+              formik.setFieldTouched(field as keyof RolesI, true)
             })
             return
           }
           const stepValues = Object.fromEntries(
-            currentFields.map((field) => [
-              field,
-              formik.values[field as keyof TherapyRoomsI],
-            ]),
-          ) as Partial<TherapyRoomsI>
+            currentFields.map((field) => [field, formik.values[field as keyof RolesI]]),
+          ) as Partial<RolesI>
           try {
-            await stepApis[step](stepValues as TherapyRoomsI, formik)
+            await stepApis[step](stepValues as RolesI, formik)
           } catch (err) {
             console.error(err)
           }
@@ -119,14 +103,14 @@ const AddUpdateRole = () => {
         const renderStep = () => {
           switch (step) {
             case 0:
-              return <TherapyRoomsInformation onNext={handleNext} />
+              return <RoleForm onNext={handleNext} />
             default:
               return null
           }
         }
 
         return (
-          <div className="">
+          <div>
             <PageHeader
               title="Add Role"
               titleClassName="text-2xl font-semibold"
@@ -143,7 +127,7 @@ const AddUpdateRole = () => {
                 <SidebarStepper
                   currentStep={step}
                   setStep={setStep}
-                  id={Boolean(therapyId !== DEFAULT_ID)}
+                  id={Boolean(roleParamsId)}
                   steps={steps}
                 />
               )}
@@ -154,7 +138,7 @@ const AddUpdateRole = () => {
                     steps={steps}
                     currentStep={step}
                     setStep={setStep}
-                    id={Boolean(therapyId !== DEFAULT_ID)}
+                    id={Boolean(roleParamsId)}
                   >
                     {renderStep()}
                   </MobileStepper>

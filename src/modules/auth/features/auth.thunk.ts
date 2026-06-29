@@ -182,3 +182,21 @@ export const changePasswordThunk = createAsyncThunk<
     return rejectWithValue({ message: 'Unexpected error occurred' })
   }
 })
+
+export const logoutThunk = createAsyncThunk<
+  ApiResponseI<unknown>,
+  void,
+  { rejectValue: ApiErrorI }
+>('auth/changePasswordThunk', async (_, { rejectWithValue }) => {
+  try {
+    const response = await apiClient.post<ApiResponseI<unknown>, void>(AUTH_API.LOGOUT)
+
+    return response.data
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      const err = error as AxiosError<ApiErrorI>
+      return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
+    }
+    return rejectWithValue({ message: 'Unexpected error occurred' })
+  }
+})

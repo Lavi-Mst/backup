@@ -1,7 +1,7 @@
 import { Info } from 'lucide-react'
 
 interface TooltipTextProps {
-  text?: string
+  text?: string | number | null
   hidden?: boolean
   className?: string
 }
@@ -14,30 +14,7 @@ const TooltipText = ({ text, hidden = true, className }: TooltipTextProps) => {
         {text && <Info size={14} className="text-primary cursor-pointer shrink-0" />}
 
         {/* Tooltip */}
-        {/* <div
-          className="
-            invisible opacity-0
-            group-hover:visible group-hover:opacity-100
-            transition-all duration-200
 
-            absolute top-[180%] left-0
-            z-[999]
-
-            bg-black text-white text-sm
-            rounded-xl px-4 py-3
-            shadow-xl
-
-            min-w-[260px]
-            max-w-[340px]
-
-            whitespace-normal break-words
-
-            md:left-0
-            md:right-auto
-
-            right-0 sm:right-auto
-          "
-        > */}
         <div
           className="
              invisible opacity-0 
@@ -64,9 +41,7 @@ const TooltipText = ({ text, hidden = true, className }: TooltipTextProps) => {
           {text}
         </div>
       </div>
-      {hidden && (
-        <p className="text-sm text-black truncate m-0  w-full ">{text}</p>
-      )}
+      {hidden && <p className="text-sm text-black truncate m-0  w-full ">{text}</p>}
     </div>
   )
 }

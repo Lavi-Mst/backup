@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { Formik, type FormikProps } from 'formik'
 import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
 import { cleanPayload } from '@/shared/utils/cleanPayload'
-import { mapApiToForm } from './utils/mapApiToForm'
+import { mapApiToForm } from '../utils/mapApiToForm'
 import TherapyInformation from './TherapyInformation'
 import { initialValues, type FormValues, type TherapyI } from '../types/therapy.type'
 import { stepFields, stepSchemas } from '../validation/therapySchema'
@@ -42,6 +42,7 @@ const AddUpdateTherapy = () => {
       setTherapyId(res.data.id)
     }
     fetchTherapy()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch])
 
   const stepApis: StepApi[] = [
@@ -59,7 +60,7 @@ const AddUpdateTherapy = () => {
         description: values.description,
         isActive: values.isActive,
       })
-      await updateTherapyAndForm(payload, formik, 3)
+      await updateTherapyAndForm(payload, formik)
     },
   ]
   const handleBack = () => {
@@ -78,6 +79,7 @@ const AddUpdateTherapy = () => {
         ...prev,
         ...mapApiToForm(agency, formik.values),
       }))
+      handleBack()
     }
   }
   return (

@@ -83,17 +83,11 @@ const TherapyInformation = ({ onNext }: TherapyInformationProps) => {
             trimStart
           />
         </div>
-        <div className="md:col-span-2">
-          <label className="flex items-center gap-2 border rounded-full px-4 py-2">
-            <CustomCheckbox
-              checked={values.isActive}
-              label={THERAPY_FIELDS.IS_ACTIVE.label}
-              onChange={(checked) =>
-                setFieldValue(THERAPY_FIELDS.IS_ACTIVE.name, checked)
-              }
-            />
-          </label>
-        </div>
+        <CustomCheckbox
+          checked={values.isActive}
+          label={THERAPY_FIELDS.IS_ACTIVE.label}
+          onChange={(checked) => setFieldValue(THERAPY_FIELDS.IS_ACTIVE.name, checked)}
+        />
       </div>
 
       <div className="flex justify-end">

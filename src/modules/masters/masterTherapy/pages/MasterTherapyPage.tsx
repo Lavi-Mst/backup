@@ -147,7 +147,6 @@ const MasterTherapyPage = () => {
           name="Therapy"
           para="Create your first Therapy to start managing treatment programs."
           onClick="/master-therapy/add"
-          // whatCanYouDo={NoDataContent}
         />
       ) : (
         <>

@@ -28,5 +28,11 @@ export const stepSchemas = [
 ]
 
 export const stepFields = [
-  [THERAPY_FIELDS.TaxonomyCode.name, THERAPY_FIELDS.TaxonomyCodeOther.name, THERAPY_FIELDS.NAME.name, THERAPY_FIELDS.DESCRIPTION.name, THERAPY_FIELDS.IS_ACTIVE.name],
+  [
+    THERAPY_FIELDS.TaxonomyCode.name,
+    THERAPY_FIELDS.TaxonomyCodeOther.name,
+    THERAPY_FIELDS.NAME.name,
+    THERAPY_FIELDS.DESCRIPTION.name,
+    THERAPY_FIELDS.IS_ACTIVE.name,
+  ],
 ]

@@ -22,3 +22,10 @@ export const NoDataContent = [
     subHeading: 'Create your first therapy to start managing treatment programs.',
   },
 ]
+
+export const filterOptions = [
+  { label: 'Active', value: 'active', group: 'status' },
+  { label: 'Inactive', value: 'inactive', group: 'status' },
+  { label: 'Archive', value: 'archive', group: 'archive' },
+  { label: 'UnArchive', value: 'unarchive', group: 'archive' },
+]

@@ -1,17 +1,19 @@
 import clsx from 'clsx'
-import { sidebarItems, type SidebarChildItem } from './sidebar.config'
+import { sidebarItems, type SidebarChildItem, type SidebarItem } from './sidebar.config'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { backArrow } from '@/assets'
 interface SidebarProps {
   isSideBarOpen: boolean
   toggleSidebar: () => void
+  closeSidebar: () => void
 }
-const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
+const Sidebar = ({ isSideBarOpen, toggleSidebar, closeSidebar }: SidebarProps) => {
   const [hovered, setHovered] = useState<string | null>(null)
   const navigate = useNavigate()
   const location = useLocation()
+  const sidebarRef = useRef<HTMLDivElement>(null)
   const { hasModuleAccess } = usePermission()
   const filteredItems = sidebarItems.filter((item) => {
     const parentAccess = item.permissions ? hasModuleAccess(item.permissions) : false
@@ -19,13 +21,37 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
     return parentAccess || childAccess
   })
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
+        setHovered(null)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
+
+  const isItemActive = (item: SidebarItem) => {
+    if (item.children?.length) {
+      return item.children.some((child) => location.pathname.startsWith(child.path))
+    }
+
+    return location.pathname.startsWith(item.path || '')
+  }
 
   return (
     <>
       {isSideBarOpen && (
         <div onClick={toggleSidebar} className="fixed inset-0 z-40 bg-black/30" />
       )}
-      <aside className="hidden md:block absolute left-0 top-0  h-screen w-[76px] ">
+      <aside
+        ref={sidebarRef}
+        className="hidden md:block absolute left-0 top-0  h-screen w-[76px] "
+      >
         <nav className="mt-[100px] flex flex-col items-center gap-4">
           {filteredItems?.map((item) => {
             const Icon = item.icon
@@ -34,7 +60,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
               (item.children?.length ?? 0) > 0
                 ? item.children!.some((child) => location.pathname.startsWith(child.path))
                 : location.pathname === item.path ||
-                location.pathname.startsWith(item.path || "")
+                  location.pathname.startsWith(item.path || '')
 
             return (
               <div
@@ -46,7 +72,7 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                 }
               >
                 <button
-                  onClick={() => navigate(item.path || "")}
+                  onClick={() => navigate(item.path || '')}
                   className={clsx(
                     'flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-200',
                     {
@@ -70,8 +96,10 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
                         </div>
 
                         <div className="flex flex-col gap-1 p-2">
-                          {item?.children!
-                            .filter((child) => hasModuleAccess(child.permissions))
+                          {item
+                            ?.children!.filter((child) =>
+                              hasModuleAccess(child.permissions),
+                            )
                             .map((child: SidebarChildItem, index: number) => {
                               const isChildActive = location.pathname === child.path
 
@@ -131,15 +159,20 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar }: SidebarProps) => {
             <nav className="grid grid-cols-2 gap-4 overflow-y-auto pr-1">
               {filteredItems?.map((item) => {
                 const Icon = item.icon
-                const isActive = location.pathname.startsWith(item.path || "")
+                const isActive = isItemActive(item)
 
                 return (
                   <button
                     key={item.key}
-                    onClick={() => navigate(item.path || "")}
-                    onMouseEnter={() => setHovered(item.key)}
-                    onMouseLeave={() => {
-                      setHovered(null)
+                    onClick={() => {
+                      if (item.children?.length) {
+                        setHovered(item.key)
+                        toggleSidebar()
+                        return
+                      }
+
+                      navigate(item.path || '')
+                      closeSidebar()
                     }}
                     className={clsx(
                       'flex h-[90px] flex-col items-start justify-center rounded-2xl px-4 transition-all duration-200',

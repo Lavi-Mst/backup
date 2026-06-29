@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { archive, noData, pencilEdit } from '@/assets'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import { useTableQuery } from '@/shared/hooks/useTableQuery'
@@ -7,7 +8,6 @@ import Loader from '@/shared/ui/loader/Loader'
 import Pagination from '@/shared/ui/pagination/Pagination'
 import Table from '@/shared/ui/table/Table'
 import type { Column } from '@/shared/ui/table/table.types'
-import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import InfoCard from '@/shared/ui/card/InfoCard'
 import { Plus } from 'lucide-react'
@@ -23,13 +23,8 @@ import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyRoomsI } from '../types/therapyRooms.type'
 import Nodata from '@/shared/ui/noData/NoData'
-import { NoDataContent } from '../constants/constant'
-const filterOptions = [
-  { label: 'Active', value: 'active', group: 'status' },
-  { label: 'Inactive', value: 'inactive', group: 'status' },
-  { label: 'Archive', value: 'archive', group: 'archive' },
-  { label: 'UnArchive', value: 'unarchive', group: 'archive' },
-]
+import { filterOptions, NoDataContent } from '../constants/constant'
+import { getBooleanFilterValue } from '@/shared/utils/filter'
 
 const MasterTherapyRoomsPage = () => {
   const navigate = useNavigate()
@@ -40,17 +35,8 @@ const MasterTherapyRoomsPage = () => {
     useAppSelector((state) => state.masterTherapyRooms) || {}
 
   const getTherapies = async () => {
-    const isActive = query.filters?.includes('active')
-      ? true
-      : query.filters?.includes('inactive')
-        ? false
-        : undefined
-
-    const isArchived = query.filters?.includes('archive')
-      ? true
-      : query.filters?.includes('unarchive')
-        ? false
-        : undefined
+    const isActive = getBooleanFilterValue(query.filters, 'active', 'inactive')
+    const isArchived = getBooleanFilterValue(query.filters, 'archive', 'unarchive')
 
     dispatch(
       getAllTherapiesRoomThunk({
@@ -89,7 +75,7 @@ const MasterTherapyRoomsPage = () => {
     {
       header: 'Room Capacity',
       accessor: 'capacity',
-      render: (row) => <TooltipText text={row.capacity} />,
+      render: (row) => <TooltipText text={row?.capacity} />,
     },
     {
       header: 'Action',
@@ -103,7 +89,7 @@ const MasterTherapyRoomsPage = () => {
             size="sm"
             className="w-0 h-0"
             icon={pencilEdit}
-            onClick={() => navigate(`/master-therapy-rooms/update/${encryptId(row.id)}`)}
+            onClick={() => handleNavigateAddUpdate('update', row?.id)}
           />
           <Button
             iconOnly
@@ -111,13 +97,21 @@ const MasterTherapyRoomsPage = () => {
             className="w-0 h-0"
             icon={archive}
             onClick={() => {
-              openArchiveModal(row.id, row?.isArchived)
+              openArchiveModal(row?.id ?? '', row?.isArchived ?? false)
             }}
           />
         </div>
       ),
     },
   ]
+
+  const handleNavigateAddUpdate = (mode: 'add' | 'update' = 'add', id?: string) => {
+    if (mode === 'add') {
+      navigate('/master-therapy-rooms/add')
+    } else {
+      navigate(`/master-therapy-rooms/update/${encryptId(id || '')}`)
+    }
+  }
 
   return (
     <div className="min-h-[87vh]  flex flex-col">
@@ -138,7 +132,7 @@ const MasterTherapyRoomsPage = () => {
         actions={[
           {
             label: 'Add Therapy Rooms',
-            onClick: () => navigate('/master-therapy-rooms/add'),
+            onClick: () => handleNavigateAddUpdate(),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
           },
@@ -163,15 +157,22 @@ const MasterTherapyRoomsPage = () => {
               <InfoCard
                 title={item?.name}
                 description={item?.description}
+                // subtitle={item?.capacity}
+                fields={[
+                  {
+                    label: 'Capacity',
+                    value: item?.capacity,
+                  },
+                ]}
                 actions={[
                   {
                     icon: pencilEdit,
-                    onClick: () =>
-                      navigate(`/master-therapy-rooms/update/${encryptId(item?.id)}`),
+                    onClick: () => handleNavigateAddUpdate('update', item?.id),
                   },
                   {
                     icon: archive,
-                    onClick: () => openArchiveModal(item.id, item.isArchived),
+                    onClick: () =>
+                      openArchiveModal(item?.id ?? '', item.isArchived ?? false),
                   },
                 ]}
               />

@@ -45,7 +45,7 @@ const InfoCard: React.FC<InfoCardPropsI> = ({
 
         {/* Fields */}
         {!!fields.length && (
-          <div className="mt-3 flex flex-col gap-2">
+          <div className="mt-2 flex flex-col gap-2">
             {fields?.map((field, index) => {
               const showIcon = field.icon && (field.label ? true : !!field.value)
               return (
@@ -72,7 +72,7 @@ const InfoCard: React.FC<InfoCardPropsI> = ({
         )}
 
         {description && (
-          <div className="border-t mt-3">
+          <div className="border-t mt-3 -mx-[18px] px-[18px]">
             <p className="m-0 mt-2 text-xs text-black/80 line-clamp-2">{description}</p>
           </div>
         )}

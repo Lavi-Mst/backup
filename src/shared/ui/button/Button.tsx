@@ -53,6 +53,27 @@ const Button: React.FC<ButtonPropsI> = ({
   }
   const isMobileIconOnly = hideTextOnMobile && !!icon
 
+  const buttonVariantClass = {
+    Primary,
+    Secondary,
+    Filter,
+    Nav,
+  }[btnStyle]
+
+  const buttonStateClass = btnStyle === 'Nav' ? (isActive ? navActive : navHover) : ''
+
+  const buttonSizeClass =
+    iconOnly && btnStyle !== 'Nav'
+      ? 'bg-transparent border-none p-0 flex items-center justify-center'
+      : sizeStyles[size]
+
+  const iconOnlyClass =
+    btnStyle === 'Nav' && iconOnly
+      ? 'w-[36px] flex items-center justify-center'
+      : iconOnly
+        ? iconOnlyStyles[size]
+        : sizeStyles[size]
+
   const renderIcon = () => {
     if (!icon) return null
 
@@ -72,25 +93,13 @@ const Button: React.FC<ButtonPropsI> = ({
   return (
     <button
       className={clsx(
-        btnStyle === 'Primary' && !iconOnly && Primary,
-        btnStyle === 'Secondary' && !iconOnly && Secondary,
-        btnStyle === 'Filter' && Filter,
-        btnStyle === 'Nav' && Nav,
-        btnStyle === 'Nav' && !isActive && navHover,
-        btnStyle === 'Nav' && isActive && navActive,
+        buttonVariantClass,
+        buttonStateClass,
         radiusStyles[radius],
-        iconOnly && btnStyle !== 'Nav'
-          ? 'bg-transparent border-none p-0 flex items-center justify-center'
-          : sizeStyles[size],
-
-        btnStyle === 'Nav' && iconOnly
-          ? 'w-[36px] flex items-center justify-center'
-          : iconOnly
-            ? iconOnlyStyles[size]
-            : sizeStyles[size],
+        buttonSizeClass,
+        iconOnlyClass,
         isMobileIconOnly &&
           'max-md:w-[44px] max-md:h-[44px] max-md:px-0 max-md:justify-center max-md:gap-0',
-
         isDisabled ? disabledStyles : activeStyles,
         fullWidth && !iconOnly && 'w-full',
         className,

@@ -1,10 +1,9 @@
+import PageHeader from '@/shared/components/pageHeader/PageHeader'
 
 const DashboardPage = () => {
   return (
     <div>
-      <h1>
-        DASHBOARD
-      </h1>
+      <PageHeader title="Dashboard" titleClassName="text-3xl" />
     </div>
   )
 }

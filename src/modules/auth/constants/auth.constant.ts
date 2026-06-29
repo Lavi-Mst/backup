@@ -13,4 +13,5 @@ export const AUTH_API = {
   FORGOT_PASSWORD: `${base}/agencyUserForgotPasswordRequest`,
   CHANGE_PASSWORD: `${base}/agencyUserChangePassword`,
   REFRESH_TOKEN: `${base}/agencyUserRefreshAccessToken`,
+  LOGOUT: `${base}/agencyUserLogout`,
 } as const

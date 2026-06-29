@@ -1,30 +1,38 @@
-import { useState } from 'react'
 import clsx from 'clsx'
 import MobileMenu from '../sidebar/MobileMenu'
 import Sidebar from '../sidebar/Sidebar'
 import Header from '../header/Header'
+import { useOpen } from '@/shared/hooks/useOpen'
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isSideBarOpen, setSideBarOpen] = useState(false)
+  const {
+    isOpen: isMobileMenuOpen,
+    toggle: toggleMobileMenu,
+    closeModal: closeMobileMenu,
+  } = useOpen()
+  const {
+    isOpen: isSidebarOpen,
+    toggle: toggleSidebar,
+    openModal: openSidebar,
+    closeModal: closeSidebar,
+  } = useOpen()
+
   return (
     <div className="bg-[#F7F7F7] h-screen overflow-hidden">
       <Sidebar
-        isSideBarOpen={isSideBarOpen}
-        toggleSidebar={() => setSideBarOpen((prev) => !prev)}
+        isSideBarOpen={isSidebarOpen}
+        toggleSidebar={toggleSidebar}
+        closeSidebar={closeSidebar}
       />
 
-      <Header
-        OpenSideBarOpen={() => setSideBarOpen((prev) => !prev)}
-        toggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
-      />
+      <Header openSidebar={openSidebar} toggleMobileMenu={toggleMobileMenu} />
 
       <div
         className={clsx(
           'md:ml-[76px] h-screen flex flex-col transition-all duration-300',
         )}
       >
-        <MobileMenu isOpen={isMobileMenuOpen} close={() => setIsMobileMenuOpen(false)} />
+        <MobileMenu isOpen={isMobileMenuOpen} close={closeMobileMenu} />
 
         {/* Main Content */}
         <main className="pt-[72px] flex-1 overflow-hidden">

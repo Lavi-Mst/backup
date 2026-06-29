@@ -14,14 +14,14 @@ const CustomCheckbox = ({ checked, label, onChange }: CustomCheckboxProps) => {
     >
       <div
         className={clsx(
-          'w-[12px] h-[12px] rounded flex items-center justify-center border',
+          'w-[13px] h-[13px] rounded flex items-center justify-center border',
           checked ? 'bg-primary border-primary' : 'border-gray-300',
         )}
       >
         {checked && <span className="text-white text-[10px]">✓</span>}
       </div>
 
-      <span className="text-[9px]">{label}</span>
+      <span className="text-xs">{label}</span>
     </label>
   )
 }

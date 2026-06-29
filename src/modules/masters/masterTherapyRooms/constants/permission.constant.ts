@@ -37,22 +37,3 @@ export const MASTER_THERAPY_ROOMS_PERMISSION = {
     },
   },
 } as const
-
-export const NoDataContent = [
-  {
-    heading:"Create therapies",
-    subHeading:"Create your first therapy to start managing treatment programs."
-  },
-  {
-    heading:"Configure sessions",
-    subHeading:"Create your first therapy to start managing treatment programs."
-  },
-  {
-    heading:"Organize categories",
-    subHeading:"Create your first therapy to start managing treatment programs."
-  },
-  {
-    heading:"Manage therapy status",
-    subHeading:"Create your first therapy to start managing treatment programs."
-  }
-]

@@ -22,7 +22,7 @@ import { useDebounce } from '@/shared/hooks/useDebounce'
 import type { LocationListI } from '../types/masterLocation.type'
 import { encryptId } from '@/shared/utils/crypto'
 import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
-import Nodata from '@/shared/ui/noData/Nodata'
+import Nodata from '@/shared/ui/noData/NoData'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -150,13 +150,13 @@ const MasterLocationPage = () => {
             onClick: () => navigate('/master-location/add'),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
-          }
+          },
         ]}
       />
       {loading ? (
         <Loader />
       ) : hasFetched && !locationList?.data?.length ? (
-       <Nodata
+        <Nodata
           logo={noData}
           name="Location"
           para="Create your first Location to start managing treatment programs."
@@ -185,7 +185,8 @@ const MasterLocationPage = () => {
                 actions={[
                   {
                     icon: pencilEdit,
-                    onClick:() => navigate(`/master-location/update/${encryptId(item?.id)}`),
+                    onClick: () =>
+                      navigate(`/master-location/update/${encryptId(item?.id)}`),
                   },
                   {
                     icon: archive,

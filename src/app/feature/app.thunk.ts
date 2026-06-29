@@ -3,8 +3,11 @@ import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import type { AxiosError } from 'axios'
 import axios from 'axios'
-import type { ExitingSearchPayload, ExitingSearchResponse } from '../../../../progresspathsystems-superadmin-frontend/src/app/type/app.type'
-import type { dropDownListData } from '../type/app.type'
+import type {
+  dropDownListData,
+  ExitingSearchPayload,
+  ExitingSearchResponse,
+} from '../type/app.type'
 import { APP_API } from '../constant/app.constant'
 
 export const existingSearchThunk = createAsyncThunk<
@@ -28,32 +31,26 @@ export const existingSearchThunk = createAsyncThunk<
   }
 })
 
-
 export const getAllDropDownListThunk = createAsyncThunk<
   ApiResponseI<dropDownListData>,
   { fields: string },
   { rejectValue: ApiErrorI }
->(
-  'location/getAllDropDownListThunk',
-  async ({ fields }, { rejectWithValue }) => {
-    try {
-      const response = await apiClient.get<ApiResponseI<dropDownListData>>(
-  `${APP_API.GET_ALL_DROP_DOWN_LIST}?fields=${fields}`
-);
+>('location/getAllDropDownListThunk', async ({ fields }, { rejectWithValue }) => {
+  try {
+    const response = await apiClient.get<ApiResponseI<dropDownListData>>(
+      `${APP_API.GET_ALL_DROP_DOWN_LIST}?fields=${fields}`,
+    )
 
-      return response.data
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        const err = error as AxiosError<ApiErrorI>
+    return response.data
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      const err = error as AxiosError<ApiErrorI>
 
-        return rejectWithValue(
-          err.response?.data ?? { message: 'Something went wrong' }
-        )
-      }
-
-      return rejectWithValue({
-        message: 'Unexpected error occurred',
-      })
+      return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
     }
+
+    return rejectWithValue({
+      message: 'Unexpected error occurred',
+    })
   }
-)
+})

@@ -30,11 +30,6 @@ export const RouterProvider = () => {
       dispatch(clearAuthState())
     })
 
-    // setRefreshAccessToken(() => {
-    //   if (refreshToken) {
-    //     dispatch(refreshAccessToken({ refreshToken }))
-    //   }
-    // })
     setRefreshAccessToken(async () => {
       if (!refreshToken) {
         throw new Error('Refresh token not found')
@@ -44,7 +39,6 @@ export const RouterProvider = () => {
 
       return result.data?.token
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token, refreshToken, dispatch])
   return (
     <BrowserRouter>

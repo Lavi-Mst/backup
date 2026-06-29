@@ -1,23 +1,23 @@
+import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { Formik, type FormikProps } from 'formik'
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import useMediaQuery from '@/shared/hooks/useMediaQuery'
 import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
-import { useEffect, useState } from 'react'
 import { decryptId } from '@/shared/utils/crypto'
-import { useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch } from '@/shared/hooks/hook'
-import { Formik, type FormikProps } from 'formik'
 import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
 import { cleanPayload } from '@/shared/utils/cleanPayload'
-import { mapApiToForm } from './utils/mapApiToForm'
+import { mapApiToForm } from '../utils/mapApiToForm'
 import TherapyRoomsInformation from './TherapyRoomsInformation'
 import { initialValues, type TherapyRoomsI } from '../types/therapyRooms.type'
 import { stepFields, stepSchemas } from '../validation/therapyRoomsSchema'
-import { steps } from '../constants/steps.constant'
-import {
-  therapyCreateUpdateThunk,
-  therapyGetById,
-} from '../features/masterTherapyRooms.thunk'
+import { steps } from '../constants/constant'
 import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
+import {
+  therapyRoomsCreateUpdateThunk,
+  therapyRoomsGetById,
+} from '../features/masterTherapyRooms.thunk'
 
 type StepApi = (
   values: Partial<TherapyRoomsI>,
@@ -29,7 +29,7 @@ const AddUpdateTherapy = () => {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const DEFAULT_ID = '00000000-0000-0000-0000-000000000000'
-  const therapyParamsId = id ? decryptId(id) : undefined
+  const therapyParamsId = id ? decryptId(id) : ''
   const [therapyId, setTherapyId] = useState(therapyParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
@@ -37,12 +37,13 @@ const AddUpdateTherapy = () => {
   useEffect(() => {
     const fetchTherapy = async () => {
       if (!therapyParamsId) return
-      const res = await dispatch(therapyGetById({ id: therapyParamsId })).unwrap()
+      const res = await dispatch(therapyRoomsGetById({ id: therapyParamsId })).unwrap()
       const mapped = mapApiToForm(res.data)
       setFormInitialValues(mapped)
-      setTherapyId(res.data.id)
+      setTherapyId(res.data.id ?? DEFAULT_ID)
     }
     fetchTherapy()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch])
 
   const stepApis: StepApi[] = [
@@ -50,13 +51,15 @@ const AddUpdateTherapy = () => {
       const payload = cleanPayload({
         [THERAPY_ROOM_FIELDS.ID.name]: therapyId,
         [THERAPY_ROOM_FIELDS.NAME.name]: values[THERAPY_ROOM_FIELDS.NAME.name],
-        [THERAPY_ROOM_FIELDS.CAPACITY.name]: values[THERAPY_ROOM_FIELDS.CAPACITY.name],
+        [THERAPY_ROOM_FIELDS.CAPACITY.name]: Number(
+          values[THERAPY_ROOM_FIELDS.CAPACITY.name],
+        ),
         [THERAPY_ROOM_FIELDS.DESCRIPTION.name]:
           values[THERAPY_ROOM_FIELDS.DESCRIPTION.name],
         [THERAPY_ROOM_FIELDS.IS_ACTIVE.name]: values[THERAPY_ROOM_FIELDS.IS_ACTIVE.name],
       })
 
-      // await updateTherapyAndForm(payload, formik, 3)
+      await updateTherapyAndForm(payload, formik)
     },
   ]
 
@@ -67,24 +70,16 @@ const AddUpdateTherapy = () => {
   const updateTherapyAndForm = async (
     payload: Partial<TherapyRoomsI> & { id: string },
     formik: FormikProps<TherapyRoomsI>,
-    nextStep?: number,
   ) => {
-    const res = await dispatch(therapyCreateUpdateThunk(payload)).unwrap()
+    const res = await dispatch(therapyRoomsCreateUpdateThunk(payload)).unwrap()
     if (res?.statusCode === 200) {
       const agency = res?.data
-      setTherapyId(res?.data?.id)
+      setTherapyId(res?.data?.id ?? DEFAULT_ID)
       setFormInitialValues((prev) => ({
         ...prev,
         ...mapApiToForm(agency, formik.values),
       }))
-
-      if (nextStep !== undefined) {
-        if (nextStep === 3) {
-          handleBack()
-        } else {
-          setStep(nextStep)
-        }
-      }
+      handleBack()
     }
   }
   return (

@@ -3,24 +3,25 @@ import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import type { AxiosError } from 'axios'
 import axios from 'axios'
-import { MASTER_THERAPY_API } from '../constants/api.constant'
+import { MASTER_ROLES_API } from '../constants/api.constant'
 import { buildQueryParams } from '@/shared/utils/cleanPayload'
 import type {
-  GetTherapyListPayload,
-  TherapyI,
-  TherapyListResponse,
-} from '../types/roleRooms.type'
+  GetRolesListPayload,
+  PermissionModuleI,
+  RolesI,
+  RolesListResponse,
+} from '../types/role.type'
 
-export const getAllTherapiesThunk = createAsyncThunk<
-  ApiResponseI<TherapyListResponse>,
-  GetTherapyListPayload
->('getAllTherapiesThunk/get', async (payload, { rejectWithValue }) => {
+export const getAllRoles = createAsyncThunk<
+  ApiResponseI<RolesListResponse>,
+  GetRolesListPayload
+>('getAllRoles', async (payload, { rejectWithValue }) => {
   try {
     const queryParams = buildQueryParams(payload)
     const response = await apiClient.get<
-      ApiResponseI<TherapyListResponse>,
-      GetTherapyListPayload
-    >(`${MASTER_THERAPY_API.GET_ALL_THERAPY}?${queryParams}`)
+      ApiResponseI<RolesListResponse>,
+      GetRolesListPayload
+    >(`${MASTER_ROLES_API.GET_ALL_ROLES}?${queryParams}`)
     return response.data
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
@@ -31,13 +32,13 @@ export const getAllTherapiesThunk = createAsyncThunk<
   }
 })
 
-export const archiveUnarchiveTherapyThunk = createAsyncThunk<
+export const archiveUnarchiveRoleThunk = createAsyncThunk<
   ApiResponseI<unknown>,
   { id: string; isArchived: boolean }
->('archiveUnarchiveTherapyThunk/toggle', async (payload, { rejectWithValue }) => {
+>('archiveUnarchiveRoleThunk', async (payload, { rejectWithValue }) => {
   try {
     const response = await apiClient.post<ApiResponseI<unknown>>(
-      MASTER_THERAPY_API.ARCHIVE_UNARCHIVE_THERAPY,
+      MASTER_ROLES_API.ARCHIVE_UNARCHIVE_ROLE,
       payload,
     )
     return response.data
@@ -50,14 +51,14 @@ export const archiveUnarchiveTherapyThunk = createAsyncThunk<
   }
 })
 
-export const therapyGetById = createAsyncThunk<
-  ApiResponseI<TherapyI>,
+export const roleGetById = createAsyncThunk<
+  ApiResponseI<RolesI>,
   { id: string },
   { rejectValue: ApiErrorI }
->('therapyGetById', async ({ id }, { rejectWithValue }) => {
+>('roleGetById', async ({ id }, { rejectWithValue }) => {
   try {
-    const response = await apiClient.get<ApiResponseI<TherapyI>>(
-      `${MASTER_THERAPY_API.GET_THERAPY_BY_ID}/${id}`,
+    const response = await apiClient.get<ApiResponseI<RolesI>>(
+      `${MASTER_ROLES_API.GET_ROLE_BY_ID}/${id}`,
     )
 
     return response.data
@@ -77,18 +78,57 @@ export const therapyGetById = createAsyncThunk<
   }
 })
 
-export const therapyCreateUpdateThunk = createAsyncThunk<
-  ApiResponseI<TherapyI>,
+export const roleCreateThunk = createAsyncThunk<
+  ApiResponseI<RolesI>,
   unknown,
   { rejectValue: ApiErrorI }
->('therapyCreateUpdateThunk', async (payload, { rejectWithValue }) => {
+>('roleCreateThunk', async (payload, { rejectWithValue }) => {
   try {
-    const response = await apiClient.post<ApiResponseI<TherapyI>, unknown>(
-      MASTER_THERAPY_API.CREATE_UPDATE_THERAPY,
+    const response = await apiClient.post<ApiResponseI<RolesI>, unknown>(
+      MASTER_ROLES_API.CREATE_ROLE,
       payload,
     )
     return response.data
   } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      const err = error as AxiosError<ApiErrorI>
+      return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
+    }
+    return rejectWithValue({ message: 'Unexpected error occurred' })
+  }
+})
+
+export const roleUpdateThunk = createAsyncThunk<
+  ApiResponseI<RolesI>,
+  unknown,
+  { rejectValue: ApiErrorI }
+>('roleUpdateThunk', async (payload, { rejectWithValue }) => {
+  try {
+    const response = await apiClient.post<ApiResponseI<RolesI>, unknown>(
+      MASTER_ROLES_API.UPDATE_ROLE,
+      payload,
+    )
+    return response.data
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      const err = error as AxiosError<ApiErrorI>
+      return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
+    }
+    return rejectWithValue({ message: 'Unexpected error occurred' })
+  }
+})
+
+export const getAllPermissionListing = createAsyncThunk<
+  ApiResponseI<PermissionModuleI[]>,
+  void,
+  { rejectValue: ApiErrorI }
+>('getAllPermissionListing', async (_, { rejectWithValue }) => {
+  try {
+    const response = await apiClient.get<ApiResponseI<PermissionModuleI[]>, unknown>(
+      MASTER_ROLES_API.GET_ALL_PERMISSION_LIST,
+    )
+    return response.data
+  } catch (error) {
     if (axios.isAxiosError(error)) {
       const err = error as AxiosError<ApiErrorI>
       return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })

@@ -3,22 +3,21 @@ import LogoutIcon from '@/assets/svgComponents/LogoutSvg'
 import SettingsIcon from '@/assets/svgComponents/SettingSvg'
 import UserProfileIcon from '@/assets/svgComponents/UserProfileSvg'
 import { clearAuthState } from '@/modules/auth/features/auth.slice'
+import { logoutThunk } from '@/modules/auth/features/auth.thunk'
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { useOpen } from '@/shared/hooks/useOpen'
-import { showToast } from '@/shared/services/toast.service'
 import Button from '@/shared/ui/button/Button'
 import Loader from '@/shared/ui/loader/Loader'
 import ChangePasswordModal from '@/shared/ui/modal/ChangePasswordModal'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
-
 import { useEffect, useRef, useState } from 'react'
 
 interface HeaderProps {
   toggleMobileMenu: () => void
-  OpenSideBarOpen: () => void
+  openSidebar: () => void
 }
 
-const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
+const Header = ({ toggleMobileMenu, openSidebar }: HeaderProps) => {
   const [hovered, setHovered] = useState<string | null>(null)
   const { isOpen, toggle, closeModal } = useOpen()
   const dropdownRef = useRef<HTMLDivElement | null>(null)
@@ -92,12 +91,10 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
     },
   ].filter((item) => item.permission)
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await dispatch(logoutThunk())
     dispatch(clearAuthState())
     closeConfirmationModal()
-    setTimeout(() => {
-      showToast('Logged out successfully', 'success')
-    }, 1000)
   }
 
   return (
@@ -110,13 +107,14 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
           iconOnly
           onClick={(e) => {
             e.stopPropagation()
-            toggleMobileMenu()
-            OpenSideBarOpen()
+            if (window.innerWidth >= 768) {
+              openSidebar()
+            } else {
+              toggleMobileMenu()
+            }
           }}
           className="p-0 h-[50px] w-[50px]  rounded-lg flex items-center justify-center"
-          icon={
-            <img src={menu} alt="menu" className="h-10 w-10 object-contain" />
-          }
+          icon={<img src={menu} alt="menu" className="h-10 w-10 object-contain" />}
           size="sm"
         />
       </div>
@@ -134,14 +132,10 @@ const Header = ({ toggleMobileMenu, OpenSideBarOpen }: HeaderProps) => {
             />
           ) : (
             <div className="w-8 h-8 rounded-xl bg-primary text-white text-xs font-semibold flex items-center justify-center">
-              {initials}
+              {initials || '?'}
             </div>
           )}
         </button>
-        {/* <div className="hidden sm:flex flex-col items-start leading-tight">
-          <p className="text-sm font-medium p-0 m-0">{user.name}</p>
-          <p className="text-xs text-gray-500 p-0 m-0">{user.email}</p>
-        </div> */}
 
         {/* Dropdown */}
         {isOpen && (

@@ -1,4 +1,4 @@
-export const THERAPY_ROOM_FIELDS = {
+export const ROLE_FIELDS = {
   ID: {
     name: 'id',
     label: 'ID',
@@ -6,13 +6,7 @@ export const THERAPY_ROOM_FIELDS = {
   NAME: {
     name: 'name',
     label: 'Name',
-    validationMsg: 'Please enter Room Name',
-    required: true,
-  },
-  CAPACITY: {
-    name: 'capacity',
-    label: 'Capacity',
-    validationMsg: 'Please enter Room Capacity',
+    validationMsg: 'Please enter Role Name',
     required: true,
   },
   DESCRIPTION: {
@@ -25,10 +19,17 @@ export const THERAPY_ROOM_FIELDS = {
     label: 'Is Active',
     required: true,
   },
-  IS_ARCHIVED: {
+  ARCHIVED: {
     name: 'isArchived',
-    label: 'Is Archived',
+    label: 'Archived',
   },
+  ACTIONS: {
+    name: 'actionIds',
+    nameRes: 'actions',
+    label: 'Actions',
+    required: true,
+  },
+
   BTN_TEXT: {
     ADD: 'Submit',
   },

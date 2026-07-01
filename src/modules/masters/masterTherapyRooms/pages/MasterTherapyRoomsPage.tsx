@@ -157,7 +157,7 @@ const MasterTherapyRoomsPage = () => {
               <InfoCard
                 title={item?.name}
                 description={item?.description}
-                // subtitle={item?.capacity}
+                showDescription
                 fields={[
                   {
                     label: 'Capacity',

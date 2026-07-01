@@ -1,4 +1,3 @@
-
 import type { PaginationI } from '@/shared/types/api.type'
 
 export interface MasterLocationStateI {
@@ -6,13 +5,11 @@ export interface MasterLocationStateI {
   loading: boolean
   hasFetched: boolean
   error: string | null
-  
 }
 export interface LocationListResponse {
   pagination: PaginationI
   data: LocationListI[]
 }
-
 
 export interface LocationListI {
   id: string
@@ -45,8 +42,8 @@ export interface FormValues {
   facilityStateId: string
   facilityZipCode: string
 
-  // step 3 
-  taxonomyCodeId:  TaxonomyCodeT |  null
+  // step 3
+  taxonomyCodeId: TaxonomyCodeT | null
   billingProviderTaxonomyCode: string | null
   billingNpiNumber: string
   billingProviderName: string
@@ -57,7 +54,6 @@ export interface FormValues {
   billingCity: string
   billingZipCode: string
 }
-
 
 export interface LocationI {
   // step 1
@@ -80,8 +76,8 @@ export interface LocationI {
   facilityStateId: string
   facilityZipCode: string
 
-  // step 3 
-  taxonomyCodeId: string |   null
+  // step 3
+  taxonomyCodeId: string | null
   billingProviderTaxonomyCode: string | null
   billingNpiNumber: string
   billingProviderName: string
@@ -93,54 +89,52 @@ export interface LocationI {
   billingZipCode: string
 }
 export interface TaxonomyCodeT {
-  value: string;
-  label: string;
+  value: string
+  label: string
 }
 export const initialValues: FormValues = {
   // step 1
-  taxId: "",
-  phoneNo: "",
-  ext: "",
-  startTime: "",
-  endTime: "",
-  description: "",
-  name: "",
+  taxId: '',
+  phoneNo: '',
+  ext: '',
+  startTime: '',
+  endTime: '',
+  description: '',
+  name: '',
 
-  facilityId: "",
-  facilityNpiNumber: "",
-  facilityName: "",
-  facilityAddress: "",
-  facilityAddressApt: "",
-  facilityCountryId: "",
-  facilityCity: "",
-  facilityStateId: "",
-  facilityZipCode: "",
+  facilityId: '',
+  facilityNpiNumber: '',
+  facilityName: '',
+  facilityAddress: '',
+  facilityAddressApt: '',
+  facilityCountryId: '',
+  facilityCity: '',
+  facilityStateId: '',
+  facilityZipCode: '',
 
   taxonomyCodeId: null,
   billingProviderTaxonomyCode: null,
-  billingNpiNumber: "",
-  billingProviderName: "",
-  billingAddress: "",
-  billingAddressApt: "",
-  billingCountryId: "",
-  billingStateId: "",
-  billingCity: "",
-  billingZipCode: "",
-
+  billingNpiNumber: '',
+  billingProviderName: '',
+  billingAddress: '',
+  billingAddressApt: '',
+  billingCountryId: '',
+  billingStateId: '',
+  billingCity: '',
+  billingZipCode: '',
 }
 
-
 export interface PlaceDetailsResponse {
-  formattedAddress: string;
+  formattedAddress: string
   addressComponents: NestedAddress[]
   location: {
-    latitude: number;
-    longitude: number;
-  };
+    latitude: number
+    longitude: number
+  }
   displayName: {
-    text: string;
-    languageCode: string;
-  };
+    text: string
+    languageCode: string
+  }
 }
 
 export interface NestedAddress {
@@ -150,34 +144,32 @@ export interface NestedAddress {
 }
 
 export interface UseAddressSearchProps {
-  searchValue: string;
+  searchValue: string
 
-  delay: number;
-
+  delay: number
 }
 
 export interface PlaceMatch {
-  endOffset: number;
+  endOffset: number
 }
 
 export interface PlaceText {
-  text: string;
-  matches: PlaceMatch[];
+  text: string
+  matches: PlaceMatch[]
 }
 
 export interface PlacePrediction {
-  placeId: string;
-  text: PlaceText;
+  placeId: string
+  text: PlaceText
 }
 
 export interface Suggestion {
-  placePrediction: PlacePrediction;
+  placePrediction: PlacePrediction
 }
 
 export interface PlacesAutocompleteResponse {
-  suggestions: Suggestion[];
+  suggestions: Suggestion[]
 }
-
 
 export type GetLocationListPayload = {
   page: number
@@ -186,47 +178,42 @@ export type GetLocationListPayload = {
   isActive?: boolean
 }
 
-
 export interface LocationResponseI {
-  id: string;
-  name: string;
-  taxId: string;
-  phoneNo: string;
-  ext: string;
-  startTime: string;
-  endTime: string;
-  description: string;
+  id: string
+  name: string
+  taxId: string
+  phoneNo: string
+  ext: string
+  startTime: string
+  endTime: string
+  description: string
 
-  facilityId: string;
-  facilityName: string;
-  facilityNpiNumber: string;
-  facilityAddress: string;
-  facilityAddressApt: string;
-  facilityCountryId: string;
-  facilityStateId: string;
-  facilityCity: string;
-  facilityZipCode: string;
+  facilityId: string
+  facilityName: string
+  facilityNpiNumber: string
+  facilityAddress: string
+  facilityAddressApt: string
+  facilityCountryId: string
+  facilityStateId: string
+  facilityCity: string
+  facilityZipCode: string
 
-  taxonomyCodeId: string;
-  billingProviderTaxonomyCode: string;
-  billingNpiNumber: string;
-  billingProviderName: string;
-  billingAddress: string;
-  billingAddressApt: string;
-  billingCountryId: string;
-  billingStateId: string;
-  billingCity: string;
-  billingZipCode: string;
+  taxonomyCodeId: string
+  billingProviderTaxonomyCode: string
+  billingNpiNumber: string
+  billingProviderName: string
+  billingAddress: string
+  billingAddressApt: string
+  billingCountryId: string
+  billingStateId: string
+  billingCity: string
+  billingZipCode: string
 
-  completionStep: number;
-  totalSteps: number;
+  completionStep: number
+  totalSteps: number
 
-  isArchived: boolean;
+  isArchived: boolean
 
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string
+  updatedAt: string
 }
-
-export type SelectOption = {
-  label: string;
-};

@@ -1,5 +1,4 @@
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
-
 import GeneralOfficeInformation from './addLocation/components/GeneralOfficeInformation'
 import useMediaQuery from '@/shared/hooks/useMediaQuery'
 import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
@@ -45,10 +44,13 @@ const AddUpdateLocation = () => {
   const [locationId, setLocationId] = useState(locationParamsId || DEFAULT_ID)
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [formInitialValues, setFormInitialValues] = useState(initialValues)
-  const [locationSearchTerm, setLocationSearchTerm] = useState("")
-  const { showList, fetchAddressList, setShowList } = useAddressSearch({ searchValue: locationSearchTerm, delay: 1000 })
-  const { state, country, taxonomyCode } = useAppSelector((state) => state?.app?.dropdownList) || {}
-
+  const [locationSearchTerm, setLocationSearchTerm] = useState('')
+  const { showList, fetchAddressList, setShowList } = useAddressSearch({
+    searchValue: locationSearchTerm,
+    delay: 1000,
+  })
+  const { state, country, taxonomyCode } =
+    useAppSelector((state) => state?.app?.dropdownList) || {}
 
   // fetching data
   useEffect(() => {
@@ -162,7 +164,6 @@ const AddUpdateLocation = () => {
       onSubmit={() => {}}
     >
       {(formik) => {
-        
         const handleSetSearchPlace = async ({
           item,
           type,

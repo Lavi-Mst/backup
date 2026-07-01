@@ -22,7 +22,7 @@ import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyRoomsI } from '../types/therapyRooms.type'
-import Nodata from '@/shared/ui/noData/NoData'
+import Nodata from '@/shared/ui/noData/Nodata'
 import { filterOptions, NoDataContent } from '../constants/constant'
 import { getBooleanFilterValue } from '@/shared/utils/filter'
 

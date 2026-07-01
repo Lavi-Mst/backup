@@ -1,3 +1,4 @@
+import { OTHER } from "@/shared/constants/common.constant";
 import { LENGTH_CONSTANT } from "@/shared/constants/length_constant";
 
 import * as Yup from "yup";
@@ -107,19 +108,17 @@ export const stepSchemas = [
 
   Yup.object().shape({
     taxonomyCodeId: Yup.object({
-          id: Yup.string().required(),
+          value: Yup.string().required(),
           label: Yup.string().required(),
         })
           .nullable()
           .required("Taxonomy Code ID is required"),
-    
-    billingCodeLabel: Yup.string(),
+
 
     billingProviderTaxonomyCode: Yup.string().when(
-      ["billingCodeLabel"],
-      ([billingCodeLabel], schema) => {
-        const isOther =
-          billingCodeLabel?.trim()?.toLowerCase() === "other";
+      ["taxonomyCodeId"],
+      ([taxonomyCodeId], schema) => {
+        const isOther = taxonomyCodeId?.label?.trim()?.toLowerCase()?.includes(OTHER)
 
         return isOther
           ? schema.required(
@@ -149,5 +148,5 @@ export const stepFields = [
     'taxId',
   ],
   ['facilityId', 'facilityNpiNumber', 'facilityName', 'facilityAddress', 'facilityAddressApt', 'facilityCountryId', 'facilityCity', 'facilityStateId', 'facilityZipCode'],
-  ['taxonomyCodeId', 'billingProviderTaxonomyCode', 'billingNpiNumber', 'billingProviderName', 'billingAddress', 'billingAddressApt', 'billingCountryId', 'billingStateId', 'billingCity', 'billingZipCode', 'billingCodeLabel']
+  ['taxonomyCodeId', 'billingProviderTaxonomyCode', 'billingNpiNumber', 'billingProviderName', 'billingAddress', 'billingAddressApt', 'billingCountryId', 'billingStateId', 'billingCity', 'billingZipCode']
 ]

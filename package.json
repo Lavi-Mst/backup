@@ -1,5 +1,5 @@
 {
-  "name": "progresspathsystems-agency-frontend",
+  "name": "pps-agency-frontend",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --mode development",
     "dev:prod": "vite --mode production",
+    "host": "vite --host",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "format": "prettier --write .",

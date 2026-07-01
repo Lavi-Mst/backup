@@ -126,7 +126,10 @@ const Sidebar = ({ isSideBarOpen, toggleSidebar, closeSidebar }: SidebarProps) =
                       </div>
                     </div>
                   ) : (
-                    <div className="absolute left-14 top-1/2 -translate-y-1/2 z-50 capitalize w-44 rounded-3xl border bg-white p-4 shadow-lg">
+                    <div
+                      className="absolute left-14 top-1/2 -translate-y-1/2 z-50 capitalize w-44 rounded-3xl border bg-white p-4 shadow-lg cursor-pointer"
+                      onClick={() => navigate(item?.path || '')}
+                    >
                       {hovered}
                     </div>
                   ))}

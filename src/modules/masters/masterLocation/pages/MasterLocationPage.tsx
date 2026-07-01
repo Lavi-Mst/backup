@@ -22,7 +22,9 @@ import { useDebounce } from '@/shared/hooks/useDebounce'
 import type { LocationListI } from '../types/masterLocation.type'
 import { encryptId } from '@/shared/utils/crypto'
 import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
-import Nodata from '@/shared/ui/noData/NoData'
+import NoData from '@/shared/ui/noData/Nodata'
+
+
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -156,7 +158,7 @@ const MasterLocationPage = () => {
       {loading ? (
         <Loader />
       ) : hasFetched && !locationList?.data?.length ? (
-        <Nodata
+        <NoData
           logo={noData}
           name="Location"
           para="Create your first Location to start managing treatment programs."

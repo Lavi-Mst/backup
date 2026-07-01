@@ -11,6 +11,7 @@ import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import {
   initialValues,
   type FormValues,
+  type LocationI,
   type Suggestion,
 } from '../types/masterLocation.type'
 import { Formik, type FormikProps } from 'formik'
@@ -101,12 +102,12 @@ const AddUpdateLocation = () => {
     async (values, formik) => {
       const existingTaxonomyCode = taxonomyCode?.find(
         (item) =>
-          item.id === values?.taxonomyCodeId?.id &&
+          item.id === values?.taxonomyCodeId?.value &&
           item.code?.toLowerCase().includes('other'),
       )
       const payload = {
         id: locationId,
-        taxonomyCodeId: values.taxonomyCodeId?.id,
+        taxonomyCodeId: values.taxonomyCodeId?.value,
         billingProviderTaxonomyCode: existingTaxonomyCode
           ? values.billingProviderTaxonomyCode
           : null,
@@ -126,7 +127,7 @@ const AddUpdateLocation = () => {
   }
 
   const updateLocationAndForm = async (
-    payload: Partial<FormValues> & { id: string },
+    payload: Partial<LocationI> & { id: string },
     formik: FormikProps<FormValues>,
     nextStep?: number,
   ) => {

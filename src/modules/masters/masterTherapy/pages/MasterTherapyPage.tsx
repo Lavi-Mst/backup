@@ -22,7 +22,7 @@ import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyListI } from '../types/therapy.type'
-import Nodata from '@/shared/ui/noData/Nodata'
+import NoData from '@/shared/ui/noData/NoData'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -142,7 +142,7 @@ const MasterTherapyPage = () => {
       {loading ? (
         <Loader />
       ) : hasFetched && !therapyList?.data?.length ? (
-        <Nodata
+        <NoData
           logo={noData}
           name="Therapy"
           para="Create your first Therapy to start managing treatment programs."

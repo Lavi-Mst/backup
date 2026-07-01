@@ -1,5 +1,4 @@
-
-import { createAsyncThunk } from "@reduxjs/toolkit";
+import { createAsyncThunk } from '@reduxjs/toolkit'
 import { apiClient } from '@/shared/services/apiClient.service'
 import { MASTER_LOCATION_API } from '../constants/api.constant'
 import { buildQueryParams } from '@/shared/utils/cleanPayload'
@@ -13,7 +12,8 @@ import type {
   PlaceDetailsResponse,
   PlacesAutocompleteResponse,
 } from '../types/masterLocation.type'
-import type { dropDownListData } from "@/app/type/app.type";
+import type { dropDownListData } from '@/app/type/app.type'
+import { ENV } from '@/shared/constants/env'
 
 export const getAllLocationsThunk = createAsyncThunk<
   ApiResponseI<LocationListResponse>,
@@ -34,7 +34,6 @@ export const getAllLocationsThunk = createAsyncThunk<
     return rejectWithValue({ message: 'Unexpected error occurred' })
   }
 })
-
 
 export const archiveUnarchiveLocationThunk = createAsyncThunk<
   ApiResponseI<unknown>,
@@ -75,88 +74,80 @@ export const locationCreateUpdateThunk = createAsyncThunk<
   }
 })
 
-
 export const fetchPlaceSuggestions = createAsyncThunk<
   PlacesAutocompleteResponse,
   { searchText: string },
   { rejectValue: string }
 >(
-  "places/fetchSuggestions",
+  'places/fetchSuggestions',
 
   async ({ searchText }, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        "https://places.googleapis.com/v1/places:autocomplete",
+        'https://places.googleapis.com/v1/places:autocomplete',
         {
-          method: "POST",
+          method: 'POST',
           headers: {
-            "Content-Type": "application/json",
-            "X-Goog-Api-Key": import.meta.env.VITE_GOOGLE_LOCATION_API_KEY,
-            "X-Goog-FieldMask":
-              "suggestions.placePrediction.placeId,suggestions.placePrediction.text"
+            'Content-Type': 'application/json',
+            'X-Goog-Api-Key': ENV.LOCATION_KEY,
+            'X-Goog-FieldMask':
+              'suggestions.placePrediction.placeId,suggestions.placePrediction.text',
           },
           body: JSON.stringify({
             input: searchText,
-            includeQueryPredictions: false
-          })
-        }
-      );
+            includeQueryPredictions: false,
+          }),
+        },
+      )
       if (!response.ok) {
-        const error = await response.json();
-        return rejectWithValue(error);
+        const error = await response.json()
+        return rejectWithValue(error)
       }
 
-      const data = await response.json();
+      const data = await response.json()
 
       return data
     } catch (error: unknown) {
       if (axios.isAxiosError(error)) {
-        return rejectWithValue(error.response?.data ?? { message: 'Something went wrong' })
+        return rejectWithValue(
+          error.response?.data ?? { message: 'Something went wrong' },
+        )
       }
-     
     }
-  }
-);
+  },
+)
 export const fetchLocationById = createAsyncThunk<
   PlaceDetailsResponse,
   { placeId: string },
   { rejectValue: string }
 >(
-  "places/fetchLocationById",
+  'places/fetchLocationById',
 
   async ({ placeId }, { rejectWithValue }) => {
     try {
-      const response = await fetch(
-        `https://places.googleapis.com/v1/places/${placeId}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Goog-Api-Key": import.meta.env.VITE_GOOGLE_LOCATION_API_KEY,
-            "X-Goog-FieldMask":
-              "id,displayName,formattedAddress,location,addressComponents"
-          }
-        }
-      );
+      const response = await fetch(`https://places.googleapis.com/v1/places/${placeId}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Goog-Api-Key': ENV.LOCATION_KEY,
+          'X-Goog-FieldMask':
+            'id,displayName,formattedAddress,location,addressComponents',
+        },
+      })
 
       if (!response.ok) {
-        const error = await response.json();
-        return rejectWithValue(
-          error?.error?.message || "Failed to fetch place"
-        );
+        const error = await response.json()
+        return rejectWithValue(error?.error?.message || 'Failed to fetch place')
       }
 
-      const data = await response.json() as PlaceDetailsResponse;
+      const data = (await response.json()) as PlaceDetailsResponse
 
-      return data;
+      return data
     } catch (error) {
-      return rejectWithValue(
-        error instanceof Error ? error.message : "Unknown error"
-      );
+      return rejectWithValue(error instanceof Error ? error.message : 'Unknown error')
     }
-  }
-);
-
+  },
+)
 
 export const locationGetById = createAsyncThunk<
   ApiResponseI<LocationResponseI>,
@@ -185,33 +176,26 @@ export const locationGetById = createAsyncThunk<
   }
 })
 
-
 export const getAllDropDownListThunk = createAsyncThunk<
   ApiResponseI<dropDownListData>,
   { fields: string },
   { rejectValue: ApiErrorI }
->(
-  'location/getAllDropDownListThunk',
-  async ({ fields }, { rejectWithValue }) => {
-    try {
-      const response = await apiClient.get<ApiResponseI<dropDownListData>>(
-  `${MASTER_LOCATION_API.GET_ALL_DROP_DOWN_LIST}?fields=${fields}`
-);
+>('location/getAllDropDownListThunk', async ({ fields }, { rejectWithValue }) => {
+  try {
+    const response = await apiClient.get<ApiResponseI<dropDownListData>>(
+      `${MASTER_LOCATION_API.GET_ALL_DROP_DOWN_LIST}?fields=${fields}`,
+    )
 
-      return response.data
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        const err = error as AxiosError<ApiErrorI>
+    return response.data
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      const err = error as AxiosError<ApiErrorI>
 
-        return rejectWithValue(
-          err.response?.data ?? { message: 'Something went wrong' }
-        )
-      }
-
-      return rejectWithValue({
-        message: 'Unexpected error occurred',
-      })
+      return rejectWithValue(err.response?.data ?? { message: 'Something went wrong' })
     }
-  }
-)
 
+    return rejectWithValue({
+      message: 'Unexpected error occurred',
+    })
+  }
+})

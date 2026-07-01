@@ -22,9 +22,7 @@ import { useDebounce } from '@/shared/hooks/useDebounce'
 import type { LocationListI } from '../types/masterLocation.type'
 import { encryptId } from '@/shared/utils/crypto'
 import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
-import NoData from '@/shared/ui/noData/Nodata'
-
-
+import NoData from '@/shared/ui/noData/NoData'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },

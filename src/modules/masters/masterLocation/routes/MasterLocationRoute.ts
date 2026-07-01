@@ -6,15 +6,15 @@ const MasterLocationPage = lazy(() => import('../pages/MasterLocationPage'))
 
 export const masterLocationRoutes = [
   {
-    ...ROUTES.MASTER_LOCATION,
+    ...ROUTES.MASTERS.LOCATION.LIST,
     element: MasterLocationPage,
   },
   {
-    ...ROUTES.MASTER_LOCATION_ADD,
+    ...ROUTES.MASTERS.LOCATION.ADD,
     element: AddUpdateLocation,
   },
   {
-    ...ROUTES.MASTER_LOCATION_UPDATE,
+    ...ROUTES.MASTERS.LOCATION.UPDATE,
     element: AddUpdateLocation,
   },
 ]

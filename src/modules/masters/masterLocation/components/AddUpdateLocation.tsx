@@ -28,6 +28,7 @@ import {
 } from '../features/masterLocation.thunk'
 import { mapApiToForm } from './addLocation/utils/mapApiToForm'
 import formatLocationData from '@/shared/utils/formatLocationData'
+import { ROUTES } from '@/routes/route.constant'
 
 type StepApi = (
   values: Partial<FormValues>,
@@ -125,7 +126,7 @@ const AddUpdateLocation = () => {
     },
   ]
   const handleBack = () => {
-    navigate('/master-location')
+    navigate(ROUTES.MASTERS.LOCATION.LIST.path)
   }
 
   const updateLocationAndForm = async (
@@ -283,10 +284,10 @@ const AddUpdateLocation = () => {
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
-                { label: 'Master Location', href: '/master-location' },
+                { label: 'Master Location', href: ROUTES.MASTERS.LOCATION.LIST.path },
                 {
                   label: `${locationParamsId ? 'Update Location' : 'Add Location'}`,
-                  href: '/master-location/add',
+                  href: ROUTES.MASTERS.LOCATION.ADD.path,
                 },
               ]}
               showBackButton

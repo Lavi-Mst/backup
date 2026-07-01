@@ -6,15 +6,15 @@ const MasterRolePage = lazy(() => import('../pages/MasterRolePage'))
 
 export const masterRoleRoutes = [
   {
-    ...ROUTES.MASTER_ROLE,
+    ...ROUTES.MASTERS.ROLE.LIST,
     element: MasterRolePage,
   },
   {
-    ...ROUTES.MASTER_ROLE_ADD,
+    ...ROUTES.MASTERS.ROLE.ADD,
     element: AddUpdateRole,
   },
   {
-    ...ROUTES.MASTER_ROLE_UPDATE,
+    ...ROUTES.MASTERS.ROLE.UPDATE,
     element: AddUpdateRole,
   },
 ]

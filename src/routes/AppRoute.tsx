@@ -13,6 +13,7 @@ import {
 } from '@/shared/services/axiosInstance.service'
 import { clearAuthState } from '@/modules/auth/features/auth.slice'
 import { refreshAccessToken } from '@/modules/auth/features/auth.thunk'
+import { ROUTES } from './route.constant'
 
 const NotFound = lazy(() => import('@/shared/components/notFound/NotFound'))
 const Unauthorized = lazy(() => import('@/shared/components/unAuthorized/UnAuthorized'))
@@ -44,7 +45,7 @@ export const RouterProvider = () => {
     <BrowserRouter>
       <Suspense fallback={<Loader />}>
         <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/" element={<Navigate to={ROUTES.DASHBOARD.path} replace />} />
           {appRoutes?.map((route, index) => {
             const Component = route.element
             const element = route.isPrivate ? (

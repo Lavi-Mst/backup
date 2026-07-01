@@ -18,6 +18,7 @@ import {
   therapyRoomsCreateUpdateThunk,
   therapyRoomsGetById,
 } from '../features/masterTherapyRooms.thunk'
+import { ROUTES } from '@/routes/route.constant'
 
 type StepApi = (
   values: Partial<TherapyRoomsI>,
@@ -64,7 +65,7 @@ const AddUpdateTherapy = () => {
   ]
 
   const handleBack = () => {
-    navigate('/master-therapy-rooms')
+    navigate(ROUTES.MASTERS.THERAPY_ROOMS.LIST.path)
   }
 
   const updateTherapyAndForm = async (
@@ -130,8 +131,14 @@ const AddUpdateTherapy = () => {
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
-                { label: 'Master Therapy Rooms', href: '/master-therapy-rooms' },
-                { label: 'Add Therapy Rooms', href: '/master-therapy-rooms/add' },
+                {
+                  label: 'Master Therapy Rooms',
+                  href: ROUTES.MASTERS.THERAPY_ROOMS.LIST.path,
+                },
+                {
+                  label: 'Add Therapy Rooms',
+                  href: ROUTES.MASTERS.THERAPY_ROOMS.ADD.path,
+                },
               ]}
               showBackButton
               handleBackButton={handleBack}

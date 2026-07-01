@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { usePermission } from '@/shared/hooks/usePermission'
 import { useEffect } from 'react'
 import { Navigate } from 'react-router-dom'
+import { ROUTES } from './route.constant'
 
 type PermissionConfig = {
   module: ModuleType
@@ -29,7 +30,7 @@ const PrivateRoute = ({ children, permissions }: Props) => {
   }, [token, dispatch])
 
   if (!token) {
-    return <Navigate to="/login" replace />
+    return <Navigate to={ROUTES.LOGIN.path} replace />
   }
 
   if (permissions) {

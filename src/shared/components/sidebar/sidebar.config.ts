@@ -1,4 +1,5 @@
 import DashboardIcon from '@/assets/svgComponents/DashboardSvg'
+import { ROUTES } from '@/routes/route.constant'
 import { PERMISSIONS, type ModuleType } from '@/shared/constants/permissions'
 
 interface BaseSidebarItem {
@@ -21,7 +22,7 @@ export const sidebarItems: SidebarItem[] = [
     label: 'Dashboard',
     key: 'dashboard',
     icon: DashboardIcon,
-    path: '/dashboard',
+    path: ROUTES.DASHBOARD.path,
     permissions: PERMISSIONS.DASHBOARD.module,
   },
   {
@@ -33,28 +34,28 @@ export const sidebarItems: SidebarItem[] = [
         label: 'Masters Location',
         key: 'master-location',
         icon: DashboardIcon,
-        path: '/master-location',
+        path: ROUTES.MASTERS.LOCATION.LIST.path,
         permissions: PERMISSIONS.MASTER_LOCATION.module,
       },
       {
         label: 'Masters Therapy',
         key: 'master-therapy',
         icon: DashboardIcon,
-        path: '/master-therapy',
+        path: ROUTES.MASTERS.THERAPY.LIST.path,
         permissions: PERMISSIONS.MASTER_THERAPY.module,
       },
       {
         label: 'Masters Therapy Rooms',
         key: 'master-therapy-rooms',
         icon: DashboardIcon,
-        path: '/master-therapy-rooms',
+        path: ROUTES.MASTERS.THERAPY_ROOMS.LIST.path,
         permissions: PERMISSIONS.MASTER_THERAPY_ROOMS.module,
       },
       {
         label: 'Masters Role',
         key: 'master-role',
         icon: DashboardIcon,
-        path: '/master-role',
+        path: ROUTES.MASTERS.ROLE.LIST.path,
         permissions: PERMISSIONS.MASTER_ROLE.module,
       },
     ],

@@ -6,15 +6,15 @@ const MasterTherapyPage = lazy(() => import('../pages/MasterTherapyPage'))
 
 export const masterTherapyRoutes = [
   {
-    ...ROUTES.MASTER_THERAPY,
+    ...ROUTES.MASTERS.THERAPY.LIST,
     element: MasterTherapyPage,
   },
   {
-    ...ROUTES.MASTER_THERAPY_ADD,
+    ...ROUTES.MASTERS.THERAPY.ADD,
     element: AddUpdateTherapy,
   },
   {
-    ...ROUTES.MASTER_THERAPY_UPDATE,
+    ...ROUTES.MASTERS.THERAPY.UPDATE,
     element: AddUpdateTherapy,
   },
 ]

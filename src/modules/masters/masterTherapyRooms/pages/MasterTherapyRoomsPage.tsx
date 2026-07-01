@@ -22,9 +22,9 @@ import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyRoomsI } from '../types/therapyRooms.type'
-import Nodata from '@/shared/ui/noData/Nodata'
 import { filterOptions, NoDataContent } from '../constants/constant'
 import { getBooleanFilterValue } from '@/shared/utils/filter'
+import NoData from '@/shared/ui/noData/NoData'
 
 const MasterTherapyRoomsPage = () => {
   const navigate = useNavigate()
@@ -141,7 +141,7 @@ const MasterTherapyRoomsPage = () => {
       {loading ? (
         <Loader />
       ) : hasFetched && !therapyRoomList?.data?.length ? (
-        <Nodata
+        <NoData
           logo={noData}
           name="Therapy Rooms"
           para="Create your first Therapy Rooms to start managing treatment programs."

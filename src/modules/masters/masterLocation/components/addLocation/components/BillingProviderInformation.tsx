@@ -4,10 +4,8 @@ import FormikFormInput from '@/shared/ui/form/FormikFormInput'
 import FormikFormSelect from '@/shared/ui/form/FormikFormSelect'
 import { useFormikContext } from 'formik'
 import type { FormValues, Suggestion } from '../../../types/masterLocation.type'
-
 import PageHeader from '@/shared/components/pageHeader/PageHeader'
 import { useAppSelector } from '@/shared/hooks/hook'
-import type { SelectOption } from '@/modules/masters/masterTherapy/types/therapy.type'
 import { OTHER } from '@/shared/constants/common.constant'
 type SelectedPlace = {
   item: Suggestion
@@ -36,11 +34,13 @@ const BillingProviderInformation = ({
 
   const existingTaxonomyCode = taxonomyCode?.find(
     (item) =>
-      item.id === values.taxonomyCodeId?.value && item.code?.toLowerCase().includes(OTHER),
+      item.id === values.taxonomyCodeId?.value &&
+      item.code?.toLowerCase().includes(OTHER),
   )
 
   const shouldShowTaxonomyField =
-    values?.taxonomyCodeId?.label?.trim()?.toLowerCase() === OTHER || !!existingTaxonomyCode
+    values?.taxonomyCodeId?.label?.trim()?.toLowerCase() === OTHER ||
+    !!existingTaxonomyCode
 
   return (
     <div className=" relative space-y-3 md:px-14">
@@ -61,7 +61,7 @@ const BillingProviderInformation = ({
           Required
           options={
             taxonomyCode?.map((item: { title: string; id: string; code: string }) => ({
-               label: [
+              label: [
                 item.code,
                 item.title?.trim().toLowerCase() === OTHER.trim().toLowerCase()
                   ? ''
@@ -70,9 +70,8 @@ const BillingProviderInformation = ({
                 .filter(Boolean)
                 .join('-'),
               value: item.id,
-              })) || []
+            })) || []
           }
-          
         />
         {shouldShowTaxonomyField && (
           <FormikFormInput

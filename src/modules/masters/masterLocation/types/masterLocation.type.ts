@@ -47,7 +47,7 @@ export interface FormValues {
 
   // step 3 
   taxonomyCodeId:  TaxonomyCodeT |  null
-   billingProviderTaxonomyCode?: string | null
+  billingProviderTaxonomyCode: string | null
   billingNpiNumber: string
   billingProviderName: string
   billingAddress: string
@@ -56,12 +56,45 @@ export interface FormValues {
   billingStateId: string
   billingCity: string
   billingZipCode: string
-  billingCodeLabel?: string
 }
 
-export type TaxonomyCodeT = {
-label:string
-id:string
+
+export interface LocationI {
+  // step 1
+  taxId: string
+  phoneNo: string
+  ext: string
+  startTime: string
+  endTime: string
+  description: string
+  name: string
+
+  // step 2
+  facilityId: string
+  facilityNpiNumber: string
+  facilityName: string
+  facilityAddress: string
+  facilityAddressApt: string
+  facilityCountryId: string
+  facilityCity: string
+  facilityStateId: string
+  facilityZipCode: string
+
+  // step 3 
+  taxonomyCodeId: string |   null
+  billingProviderTaxonomyCode: string | null
+  billingNpiNumber: string
+  billingProviderName: string
+  billingAddress: string
+  billingAddressApt: string
+  billingCountryId: string
+  billingStateId: string
+  billingCity: string
+  billingZipCode: string
+}
+export interface TaxonomyCodeT {
+  value: string;
+  label: string;
 }
 export const initialValues: FormValues = {
   // step 1
@@ -84,7 +117,7 @@ export const initialValues: FormValues = {
   facilityZipCode: "",
 
   taxonomyCodeId: null,
-  billingProviderTaxonomyCode: "",
+  billingProviderTaxonomyCode: null,
   billingNpiNumber: "",
   billingProviderName: "",
   billingAddress: "",
@@ -93,7 +126,6 @@ export const initialValues: FormValues = {
   billingStateId: "",
   billingCity: "",
   billingZipCode: "",
-  billingCodeLabel: ""
 
 }
 

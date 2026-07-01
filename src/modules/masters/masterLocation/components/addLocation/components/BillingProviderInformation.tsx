@@ -29,18 +29,18 @@ const BillingProviderInformation = ({
   onSelectPlace,
   setLocationSearchTerm,
 }: BillingProviderInformationProps) => {
-  const { isValid, isSubmitting, setFieldValue, values } = useFormikContext<FormValues>()
+  const { isValid, isSubmitting, values } = useFormikContext<FormValues>()
 
   const { country, state, taxonomyCode } =
     useAppSelector((state) => state?.app?.dropdownList) || {}
 
   const existingTaxonomyCode = taxonomyCode?.find(
     (item) =>
-      item.id === values.taxonomyCodeId && item.code?.toLowerCase().includes(OTHER),
+      item.id === values.taxonomyCodeId?.value && item.code?.toLowerCase().includes(OTHER),
   )
 
   const shouldShowTaxonomyField =
-    values?.billingCodeLabel?.trim()?.toLowerCase() === OTHER || !!existingTaxonomyCode
+    values?.taxonomyCodeId?.label?.trim()?.toLowerCase() === OTHER || !!existingTaxonomyCode
 
   return (
     <div className=" relative space-y-3 md:px-14">
@@ -61,15 +61,18 @@ const BillingProviderInformation = ({
           Required
           options={
             taxonomyCode?.map((item: { title: string; id: string; code: string }) => ({
-              label: [item.code, item.title?.replace(/\./g, '')]
+               label: [
+                item.code,
+                item.title?.trim().toLowerCase() === OTHER.trim().toLowerCase()
+                  ? ''
+                  : item?.title,
+              ]
                 .filter(Boolean)
                 .join('-'),
               value: item.id,
-            })) || []
+              })) || []
           }
-          onChange={(option: SelectOption | null) => {
-            setFieldValue('billingCodeLabel', option?.label ?? '')
-          }}
+          
         />
         {shouldShowTaxonomyField && (
           <FormikFormInput

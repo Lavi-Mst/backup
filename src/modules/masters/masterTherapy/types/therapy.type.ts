@@ -1,4 +1,3 @@
-
 import type { PaginationI } from '@/shared/types/api.type'
 
 export interface MasterTherapyStateI {
@@ -13,8 +12,6 @@ export interface TherapyListResponse {
   data: TherapyListI[]
 }
 
-
-
 export interface TherapyListI {
   id: string
   name: string
@@ -22,16 +19,13 @@ export interface TherapyListI {
   isArchived: boolean
 }
 
-
-
-
 export interface TaxonomyCodeT {
-  value: string;
-  label: string;
+  value: string
+  label: string
 }
 export interface FormValues {
-  taxonomyCodeId: TaxonomyCodeT |  null
-  taxonomyCodeOther: string|null
+  taxonomyCodeId: TaxonomyCodeT | null
+  taxonomyCodeOther: string | null
   isActive: boolean
   description: string
   name: string
@@ -45,11 +39,6 @@ export const initialValues: FormValues = {
   name: '',
 }
 
-
-export type SelectOption = {
-  label: string;
-};
-
 export interface TherapyI {
   id: string
   name: string
@@ -62,7 +51,6 @@ export interface TherapyI {
   updatedAt: string
   taxonomyCode: TaxonomyCodeI
 }
-
 
 export type GetTherapyListPayload = {
   page: number

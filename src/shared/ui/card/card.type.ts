@@ -16,6 +16,7 @@ export interface InfoCardPropsI {
   logo?: React.ReactNode
   subtitle?: React.ReactNode
   description?: React.ReactNode
+  showDescription?: boolean
   fields?: CardField[]
   actions?: CardAction[]
   footer?: React.ReactNode

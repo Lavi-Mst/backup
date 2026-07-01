@@ -7,6 +7,7 @@ const InfoCard: React.FC<InfoCardPropsI> = ({
   logo,
   subtitle,
   description,
+  showDescription = false,
   fields = [],
   actions = [],
   footer,
@@ -60,10 +61,10 @@ const InfoCard: React.FC<InfoCardPropsI> = ({
 
                   <div className="min-w-0">
                     {field.label && (
-                      <span className="font-medium mr-1">{field.label}:</span>
+                      <div className="font-bold text-black/80">{field.label}</div>
                     )}
 
-                    <span className="break-words">{field.value}</span>
+                    <div className="break-words"> {field.value ?? '\u00A0'}</div>
                   </div>
                 </div>
               )
@@ -71,9 +72,11 @@ const InfoCard: React.FC<InfoCardPropsI> = ({
           </div>
         )}
 
-        {description && (
-          <div className="border-t mt-3 -mx-[18px] px-[18px]">
-            <p className="m-0 mt-2 text-xs text-black/80 line-clamp-2">{description}</p>
+        {showDescription && (
+          <div className="border-t  -mx-[18px] px-[18px] mt-4">
+            <p className="m-0 mt-2 text-xs text-black/80 line-clamp-2 min-h-8">
+              {description || '\u00A0'}
+            </p>
           </div>
         )}
       </div>

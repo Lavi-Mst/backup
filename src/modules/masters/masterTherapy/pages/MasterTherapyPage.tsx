@@ -157,6 +157,7 @@ const MasterTherapyPage = () => {
               <InfoCard
                 title={item?.name}
                 description={item?.description}
+                showDescription
                 actions={[
                   {
                     icon: pencilEdit,

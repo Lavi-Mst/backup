@@ -10,7 +10,7 @@ import type { Column } from '@/shared/ui/table/table.types'
 import { useNavigate } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import InfoCard from '@/shared/ui/card/InfoCard'
-import { Building2, MapPin, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
 import TooltipText from '@/shared/components/tooltip/TooltipText'
 import { useEffect } from 'react'
@@ -161,7 +161,6 @@ const MasterLocationPage = () => {
           name="Location"
           para="Create your first Location to start managing treatment programs."
           onClick="/master-location/add"
-          // whatCanYouDo={NoDataContent}
         />
       ) : (
         <>
@@ -171,15 +170,16 @@ const MasterLocationPage = () => {
             renderCard={(item) => (
               <InfoCard
                 title={item?.name}
+                showDescription
                 description={item?.description}
                 fields={[
                   {
                     value: item?.facilityName,
-                    icon: <Building2 size={16} />,
+                    label: 'Facility Type',
                   },
                   {
                     value: item?.facilityAddress,
-                    icon: <MapPin size={16} />,
+                    label: 'Address',
                   },
                 ]}
                 actions={[

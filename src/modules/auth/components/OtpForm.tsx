@@ -10,6 +10,7 @@ import { otpThunk, restOtpThunk } from '../features/auth.thunk'
 import { useOtpTimer } from '@/shared/hooks/useOtpTimer'
 import { useNavigate } from 'react-router-dom'
 import type { OtpPayload } from '@/shared/types/globalAuth.type'
+import { ROUTES } from '@/routes/route.constant'
 const OtpForm = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
@@ -35,7 +36,7 @@ const OtpForm = () => {
       if (res?.data?.user?.isFirstLogin) {
         dispatch(setAuthStep('firstTimeChangePass'))
       } else {
-        navigate('/dashboard')
+        navigate(ROUTES.DASHBOARD.path)
       }
     }
   }

@@ -25,6 +25,7 @@ import type { TherapyRoomsI } from '../types/therapyRooms.type'
 import { filterOptions, NoDataContent } from '../constants/constant'
 import { getBooleanFilterValue } from '@/shared/utils/filter'
 import NoData from '@/shared/ui/noData/NoData'
+import { ROUTES } from '@/routes/route.constant'
 
 const MasterTherapyRoomsPage = () => {
   const navigate = useNavigate()
@@ -107,9 +108,9 @@ const MasterTherapyRoomsPage = () => {
 
   const handleNavigateAddUpdate = (mode: 'add' | 'update' = 'add', id?: string) => {
     if (mode === 'add') {
-      navigate('/master-therapy-rooms/add')
+      navigate(ROUTES.MASTERS.THERAPY_ROOMS.ADD.path)
     } else {
-      navigate(`/master-therapy-rooms/update/${encryptId(id || '')}`)
+      navigate(`${ROUTES.MASTERS.THERAPY_ROOMS.UPDATE.getPath(encryptId(id || ''))}`)
     }
   }
 
@@ -119,7 +120,7 @@ const MasterTherapyRoomsPage = () => {
         title="Master Therapy Rooms"
         breadcrumbs={[
           { label: 'Masters' },
-          { label: 'Master Therapy Rooms', href: '/master-therapy-rooms' },
+          { label: 'Master Therapy Rooms', href: ROUTES.MASTERS.THERAPY_ROOMS.LIST.path },
         ]}
         titleClassName="text-3xl"
         showSearch
@@ -145,7 +146,7 @@ const MasterTherapyRoomsPage = () => {
           logo={noData}
           name="Therapy Rooms"
           para="Create your first Therapy Rooms to start managing treatment programs."
-          onClick="/master-therapy-rooms/add"
+          onClick={ROUTES.MASTERS.THERAPY_ROOMS.ADD.path}
           whatCanYouDo={NoDataContent}
         />
       ) : (

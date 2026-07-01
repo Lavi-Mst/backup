@@ -6,15 +6,15 @@ const MasterTherapyRoomsPage = lazy(() => import('../pages/MasterTherapyRoomsPag
 
 export const masterTherapyRoomsRoutes = [
   {
-    ...ROUTES.MASTER_THERAPY_ROOMS,
+    ...ROUTES.MASTERS.THERAPY_ROOMS.LIST,
     element: MasterTherapyRoomsPage,
   },
   {
-    ...ROUTES.MASTER_THERAPY_ROOMS_ADD,
+    ...ROUTES.MASTERS.THERAPY_ROOMS.ADD,
     element: AddUpdateTherapyRooms,
   },
   {
-    ...ROUTES.MASTER_THERAPY_ROOMS_UPDATE,
+    ...ROUTES.MASTERS.THERAPY_ROOMS.UPDATE,
     element: AddUpdateTherapyRooms,
   },
 ]

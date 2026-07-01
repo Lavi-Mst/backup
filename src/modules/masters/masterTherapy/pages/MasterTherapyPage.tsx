@@ -23,6 +23,7 @@ import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyListI } from '../types/therapy.type'
 import NoData from '@/shared/ui/noData/NoData'
+import { ROUTES } from '@/routes/route.constant'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -98,7 +99,9 @@ const MasterTherapyPage = () => {
             size="sm"
             className="w-0 h-0"
             icon={pencilEdit}
-            onClick={() => navigate(`/master-therapy/update/${encryptId(row?.id)}`)}
+            onClick={() =>
+              navigate(`${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(row?.id))}`)
+            }
           />
           <Button
             iconOnly
@@ -120,7 +123,7 @@ const MasterTherapyPage = () => {
         title="Master Therapy"
         breadcrumbs={[
           { label: 'Masters' },
-          { label: 'Master Therapy', href: '/master-therapy' },
+          { label: 'Master Therapy', href: ROUTES.MASTERS.THERAPY.LIST.path },
         ]}
         titleClassName="text-3xl"
         showSearch
@@ -133,7 +136,7 @@ const MasterTherapyPage = () => {
         actions={[
           {
             label: 'Add Therapy',
-            onClick: () => navigate('/master-therapy/add'),
+            onClick: () => navigate(ROUTES.MASTERS.THERAPY.ADD.path),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
           },
@@ -146,7 +149,7 @@ const MasterTherapyPage = () => {
           logo={noData}
           name="Therapy"
           para="Create your first Therapy to start managing treatment programs."
-          onClick="/master-therapy/add"
+          onClick={ROUTES.MASTERS.THERAPY.ADD.path}
         />
       ) : (
         <>
@@ -162,7 +165,9 @@ const MasterTherapyPage = () => {
                   {
                     icon: pencilEdit,
                     onClick: () =>
-                      navigate(`/master-therapy/update/${encryptId(item?.id)}`),
+                      navigate(
+                        `${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(item?.id))}`,
+                      ),
                   },
                   {
                     icon: archive,

@@ -22,6 +22,7 @@ import type { RolesI } from '../types/role.type'
 import clsx from 'clsx'
 import NoData from '@/shared/ui/noData/NoData'
 import { ROLE_FIELDS } from '../constants/fields.constant'
+import { ROUTES } from '@/routes/route.constant'
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
   { label: 'Inactive', value: 'inactive', group: 'status' },
@@ -132,9 +133,9 @@ const MasterRolePage = () => {
 
   const handleNavigateAddUpdate = (mode: 'add' | 'update' = 'add', id?: string) => {
     if (mode === 'add') {
-      navigate('/master-role/add')
+      navigate(ROUTES.MASTERS.ROLE.ADD.path)
     } else {
-      navigate(`/master-role/update/${encryptId(id || '')}`)
+      navigate(`${ROUTES.MASTERS.ROLE.UPDATE.getPath(encryptId(id || ''))}`)
     }
   }
 
@@ -144,7 +145,7 @@ const MasterRolePage = () => {
         title="Master Role"
         breadcrumbs={[
           { label: 'Masters' },
-          { label: 'Master Role', href: '/master-role' },
+          { label: 'Master Role', href: ROUTES.MASTERS.ROLE.LIST.path },
         ]}
         titleClassName="text-3xl"
         showSearch
@@ -171,7 +172,7 @@ const MasterRolePage = () => {
           logo={noData}
           name="Role"
           para="Create your first role to start managing role permission."
-          onClick="/master-role/add"
+          onClick={ROUTES.MASTERS.ROLE.ADD.path}
         />
       ) : (
         <>

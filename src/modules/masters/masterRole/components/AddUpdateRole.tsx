@@ -19,6 +19,7 @@ import {
   roleUpdateThunk,
 } from '../features/masterRole.thunk'
 import { ROLE_FIELDS } from '../constants/fields.constant'
+import { ROUTES } from '@/routes/route.constant'
 
 type StepApi = (values: Partial<RolesI>, formik: FormikProps<RolesI>) => Promise<void>
 const AddUpdateRole = () => {
@@ -56,7 +57,7 @@ const AddUpdateRole = () => {
   ]
 
   const handleBack = () => {
-    navigate('/master-role')
+    navigate(ROUTES.MASTERS.ROLE.LIST.path)
   }
 
   const updateRoleAndForm = async (
@@ -116,8 +117,8 @@ const AddUpdateRole = () => {
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
-                { label: 'Master Role', href: '/master-role' },
-                { label: 'Add Role', href: '/master-role/add' },
+                { label: 'Master Role', href: ROUTES.MASTERS.ROLE.LIST.path },
+                { label: 'Add Role', href: ROUTES.MASTERS.ROLE.ADD.path },
               ]}
               showBackButton
               handleBackButton={handleBack}

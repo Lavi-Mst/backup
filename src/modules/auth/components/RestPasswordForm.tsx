@@ -14,6 +14,7 @@ import type {
   FirstTimeChangePassForm,
   FirstTimeChangePassPayload,
 } from '../types/auth.type'
+import { ROUTES } from '@/routes/route.constant'
 
 function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
   const dispatch = useAppDispatch()
@@ -39,7 +40,7 @@ function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
 
       if (res?.statusCode === 200) {
         if (!isFirstTimeLogin) {
-          navigate('/login')
+          navigate(ROUTES.LOGIN.path)
         }
         dispatch(clearAuthState())
       }
@@ -70,7 +71,7 @@ function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
               if (isFirstTimeLogin) {
                 dispatch(clearAuthState())
               } else {
-                navigate('/login')
+                navigate(ROUTES.LOGIN.path)
               }
             }}
           >

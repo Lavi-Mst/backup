@@ -15,6 +15,7 @@ import { stepFields, stepSchemas } from '../validation/therapySchema'
 import { steps } from '../constants/steps.constant'
 import { therapyCreateUpdateThunk, therapyGetById } from '../features/masterTherapy.thunk'
 import { getAllDropDownListThunk } from '../../masterLocation/features/masterLocation.thunk'
+import { ROUTES } from '@/routes/route.constant'
 
 type StepApi = (
   values: Partial<FormValues>,
@@ -64,7 +65,7 @@ const AddUpdateTherapy = () => {
     },
   ]
   const handleBack = () => {
-    navigate('/master-therapy')
+    navigate(ROUTES.MASTERS.THERAPY.LIST.path)
   }
 
   const updateTherapyAndForm = async (
@@ -131,10 +132,10 @@ const AddUpdateTherapy = () => {
               titleClassName="text-2xl font-semibold"
               breadcrumbs={[
                 { label: 'Masters' },
-                { label: 'Master Therapy', href: '/master-therapy' },
+                { label: 'Master Therapy', href: ROUTES.MASTERS.THERAPY.LIST.path },
                 {
                   label: `${therapyParamsId ? 'Update Therapy' : 'Add Therapy'}`,
-                  href: '/master-therapy/add',
+                  href: ROUTES.MASTERS.THERAPY.ADD.path,
                 },
               ]}
               showBackButton

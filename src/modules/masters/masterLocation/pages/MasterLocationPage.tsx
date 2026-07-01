@@ -23,6 +23,7 @@ import type { LocationListI } from '../types/masterLocation.type'
 import { encryptId } from '@/shared/utils/crypto'
 import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import NoData from '@/shared/ui/noData/NoData'
+import { ROUTES } from '@/routes/route.constant'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -112,7 +113,9 @@ const MasterLocationPage = () => {
             size="sm"
             className="w-0 h-0"
             icon={pencilEdit}
-            onClick={() => navigate(`/master-location/update/${encryptId(row?.id)}`)}
+            onClick={() =>
+              navigate(`${ROUTES.MASTERS.LOCATION.UPDATE.getPath(encryptId(row?.id))}`)
+            }
           />
           <Button
             iconOnly
@@ -134,7 +137,7 @@ const MasterLocationPage = () => {
         title="Master Location"
         breadcrumbs={[
           { label: 'Masters' },
-          { label: 'Master Location', href: '/master-location' },
+          { label: 'Master Location', href: ROUTES.MASTERS.LOCATION.LIST.path },
         ]}
         titleClassName="text-3xl"
         showSearch
@@ -147,7 +150,7 @@ const MasterLocationPage = () => {
         actions={[
           {
             label: 'Add Location',
-            onClick: () => navigate('/master-location/add'),
+            onClick: () => navigate(ROUTES.MASTERS.LOCATION.ADD.path),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
           },
@@ -160,7 +163,7 @@ const MasterLocationPage = () => {
           logo={noData}
           name="Location"
           para="Create your first Location to start managing treatment programs."
-          onClick="/master-location/add"
+          onClick={ROUTES.MASTERS.LOCATION.ADD.path}
         />
       ) : (
         <>
@@ -186,7 +189,9 @@ const MasterLocationPage = () => {
                   {
                     icon: pencilEdit,
                     onClick: () =>
-                      navigate(`/master-location/update/${encryptId(item?.id)}`),
+                      navigate(
+                        `${ROUTES.MASTERS.LOCATION.UPDATE.getPath(encryptId(item?.id))}`,
+                      ),
                   },
                   {
                     icon: archive,

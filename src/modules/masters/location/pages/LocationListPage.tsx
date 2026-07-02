@@ -22,7 +22,7 @@ import { useDebounce } from '@/shared/hooks/useDebounce'
 import type { LocationListI } from '../types/location.type'
 import { encryptId } from '@/shared/utils/crypto'
 import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
-import NoData from '@/shared/ui/noData/NoData'
+import NoData from '@/shared/ui/noData/NoData_'
 import { ROUTES } from '@/routes/route.constant'
 
 const filterOptions = [

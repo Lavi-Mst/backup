@@ -1,44 +1,40 @@
-import { useField } from "formik";
-import Dropdown from "@/shared/ui/dropdown/Dropdown";
+import { useField } from 'formik'
+import Dropdown from '@/shared/ui/dropdown/Dropdown'
 
 type Option = {
-  label: string;
-  value: string;
-};
+  label: string
+  value: string
+}
+type FieldValue = string | Option | null
 
 interface FormikFormSelectProps {
-  name: string;
-  label?: string;
-  className?: string;
-  options: (Option | string)[];
-  Required?: boolean;
-  placeholder?: string;
-  onChange?: (option: Option | null) => void;
+  name: string
+  label?: string
+  className?: string
+  options: (Option | string)[]
+  Required?: boolean
+  placeholder?: string
+  onChange?: (option: Option | null) => void
+  storeAs?: 'value' | 'object'
 }
-
-type FieldValue = {
-  value: string;
-  label: string;
-} | null;
 
 const FormikFormSelect = ({
   name,
   options,
   onChange,
+  storeAs = 'value',
   ...props
 }: FormikFormSelectProps) => {
-  const [field, meta, helpers] = useField<FieldValue>(name);
+  const [field, meta, helpers] = useField<FieldValue>(name)
 
   const normalizedOptions: Option[] = options.map((option) =>
-    typeof option === "string"
-      ? { label: option, value: option }
-      : option
-  );
+    typeof option === 'string' ? { label: option, value: option } : option,
+  )
+
+  const selectedValue = typeof field.value === 'string' ? field.value : field.value?.value
 
   const selectedOption =
-    normalizedOptions.find(
-      (option) => option.value === field.value?.value
-    ) ?? null;
+    normalizedOptions.find((option) => option.value === selectedValue) ?? null
 
   return (
     <Dropdown<Option>
@@ -46,20 +42,14 @@ const FormikFormSelect = ({
       options={normalizedOptions}
       value={selectedOption}
       onChange={(option) => {
-        helpers.setValue(
-          option
-            ? {
-                value: option.value,
-                label: option.label,
-              }
-            : null
-        );
+        const value: FieldValue = storeAs === 'object' ? option : (option?.value ?? '')
 
-        onChange?.(option);
+        helpers.setValue(value)
+        onChange?.(option)
       }}
       error={meta.touched ? meta.error : undefined}
     />
-  );
-};
+  )
+}
 
-export default FormikFormSelect;
+export default FormikFormSelect

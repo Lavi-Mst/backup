@@ -21,8 +21,14 @@ export const mapApiToForm = (
   facilityStateId: data?.facilityStateId ?? currentValues?.facilityStateId ?? '',
   facilityCity: data?.facilityCity ?? currentValues?.facilityCity ?? '',
   facilityZipCode: data?.facilityZipCode ?? currentValues?.facilityZipCode ?? '',
-
-  taxonomyCodeId: data?.taxonomyCodeId ?? currentValues?.taxonomyCodeId,
+  taxonomyCodeId: data.taxonomyCode
+    ? {
+        value: data.taxonomyCode.id,
+        label: [data.taxonomyCode.code, data.taxonomyCode.title?.replace(/\./g, '')]
+          .filter(Boolean)
+          .join('-'),
+      }
+    : (currentValues?.taxonomyCodeId ?? null),
   billingProviderTaxonomyCode:
     data?.billingProviderTaxonomyCode ?? currentValues?.billingProviderTaxonomyCode,
   billingNpiNumber: data?.billingNpiNumber ?? currentValues?.billingNpiNumber,

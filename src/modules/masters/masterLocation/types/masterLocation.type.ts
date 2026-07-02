@@ -1,4 +1,5 @@
 import type { PaginationI } from '@/shared/types/api.type'
+import type { TaxonomyCodeI } from '../../masterTherapy/types/therapy.type'
 
 export interface MasterLocationStateI {
   locationList: LocationListResponse | null
@@ -78,6 +79,7 @@ export interface LocationI {
 
   // step 3
   taxonomyCodeId: string | null
+  taxonomyCode: TaxonomyCodeT
   billingProviderTaxonomyCode: string | null
   billingNpiNumber: string
   billingProviderName: string
@@ -199,6 +201,7 @@ export interface LocationResponseI {
   facilityZipCode: string
 
   taxonomyCodeId: string
+  taxonomyCode: TaxonomyCodeI
   billingProviderTaxonomyCode: string
   billingNpiNumber: string
   billingProviderName: string

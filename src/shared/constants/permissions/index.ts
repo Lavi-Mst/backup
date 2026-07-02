@@ -1,8 +1,8 @@
 import { DASHBOARD_PERMISSION } from '@/modules/dashboard/constants/permission.constant'
-import { MASTER_LOCATION_PERMISSION } from '@/modules/masters/masterLocation/constants/permission.constant'
-import { MASTER_ROLE_PERMISSION } from '@/modules/masters/masterRole/constants/permission.constant'
-import { MASTER_THERAPY_PERMISSION } from '@/modules/masters/masterTherapy/constants/permission.constant'
-import { MASTER_THERAPY_ROOMS_PERMISSION } from '@/modules/masters/masterTherapyRooms/constants/permission.constant'
+import { MASTER_LOCATION_PERMISSION } from '@/modules/masters/location/constants/permission.constant'
+import { MASTER_ROLE_PERMISSION } from '@/modules/masters/role/constants/permission.constant'
+import { MASTER_THERAPY_PERMISSION } from '@/modules/masters/therapy/constants/permission.constant'
+import { MASTER_THERAPY_ROOMS_PERMISSION } from '@/modules/masters/therapyRooms/constants/permission.constant'
 
 export const PERMISSIONS = {
   DASHBOARD: DASHBOARD_PERMISSION,

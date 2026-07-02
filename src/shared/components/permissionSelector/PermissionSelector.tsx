@@ -9,7 +9,7 @@ import type {
   RoleFormValuesI,
 } from '@/shared/types/permissionSelector.type'
 import { crossCircle, infoCircle } from '@/assets'
-import type { ActionType } from '@/modules/masters/masterRole/types/role.type'
+import type { ActionType } from '@/modules/masters/role/types/role.type'
 
 const PermissionsSelector: React.FC<PermissionsSelectorPropsI> = ({
   isEdit = false,

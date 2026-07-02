@@ -58,6 +58,7 @@ const BillingProviderInformation = ({
           label="Taxonomy Codes"
           placeholder="Select"
           className="h-8 !rounded-full"
+          storeAs="object"
           Required
           options={
             taxonomyCode?.map((item: { title: string; id: string; code: string }) => ({

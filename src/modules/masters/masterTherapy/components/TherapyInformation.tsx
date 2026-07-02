@@ -44,6 +44,7 @@ const TherapyInformation = ({ onNext }: TherapyInformationProps) => {
           label={THERAPY_FIELDS.TaxonomyCode.label}
           placeholder={`Enter ${THERAPY_FIELDS.TaxonomyCode.label}`}
           className="h-8 !rounded-full"
+          storeAs="object"
           Required
           options={
             taxonomyCode?.map((item: { code: string; title: string; id: string }) => ({

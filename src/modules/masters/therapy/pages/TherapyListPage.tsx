@@ -22,7 +22,7 @@ import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyListI } from '../types/therapy.type'
-import NoData from '@/shared/ui/noData/NoData'
+import NoData from '@/shared/ui/noData/NoData_'
 import { ROUTES } from '@/routes/route.constant'
 
 const filterOptions = [

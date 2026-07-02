@@ -1,7 +1,4 @@
-import type {
-  PermissionModuleI,
-  RolesI,
-} from '@/modules/masters/masterRole/types/role.type'
+import type { PermissionModuleI, RolesI } from '@/modules/masters/role/types/role.type'
 
 export type roleActionType = 'module' | 'screen' | 'action'
 export interface PermissionsSelectorPropsI {

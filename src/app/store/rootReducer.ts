@@ -6,10 +6,10 @@ import { storage } from './storage'
 import AuthReducer from '@modules/auth/features/auth.slice'
 import DashboardReducer from '@modules/dashboard/features/dashboard.slice'
 import appReducer from '../feature/app.slice'
-import MasterLocationReducer from '@modules/masters/masterLocation/features/masterLocation.slice'
-import MasterTherapyReducer from '@/modules/masters/masterTherapy/features/masterTherapy.slice'
-import MasterTherapyRoomsReducer from '@modules/masters/masterTherapyRooms/features/masterTherapyRooms.slice'
-import MasterRole from '@modules/masters/masterRole/features/masterRole.slice'
+import MasterLocationReducer from '@/modules/masters/location/features/location.slice'
+import MasterTherapyReducer from '@/modules/masters/therapy/features/therapy.slice'
+import MasterTherapyRoomsReducer from '@/modules/masters/therapyRooms/features/therapyRooms.slice'
+import MasterRole from '@/modules/masters/role/features/role.slice'
 
 const encrypt = encryptTransform({
   secretKey: ENV.SECRET_KEY ?? 'agency-pfp-key',
@@ -28,7 +28,7 @@ const persisted = persistReducer(homePersistConfig, AuthReducer)
 
 const rootReducer = combineReducers({
   auth: persisted,
-  app:appReducer,
+  app: appReducer,
   dashboard: DashboardReducer,
   masterLocation: MasterLocationReducer,
   masterTherapy: MasterTherapyReducer,

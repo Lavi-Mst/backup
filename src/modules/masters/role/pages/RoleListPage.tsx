@@ -20,7 +20,7 @@ import { useEffect } from 'react'
 import { encryptId } from '@/shared/utils/crypto'
 import type { RolesI } from '../types/role.type'
 import clsx from 'clsx'
-import NoData from '@/shared/ui/noData/NoData_'
+import NoData from '@/shared/ui/noData/NoData'
 import { ROLE_FIELDS } from '../constants/fields.constant'
 import { ROUTES } from '@/routes/route.constant'
 const filterOptions = [

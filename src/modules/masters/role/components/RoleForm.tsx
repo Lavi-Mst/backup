@@ -29,8 +29,12 @@ const RoleForm = ({ onNext }: TherapyInformationProps) => {
 
   return (
     <div className="space-y-5 md:px-14">
-      <PageHeader title="Role Permission" tooltipText="" className="text-2xl" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <PageHeader
+        title="Role Permission"
+        tooltipText=""
+        className="hidden md:block text-2xl pt-3 !pb-2"
+      />
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-5">
         <FormikFormInput
           name={ROLE_FIELDS.NAME.name}
           label={ROLE_FIELDS.NAME.label}
@@ -56,7 +60,7 @@ const RoleForm = ({ onNext }: TherapyInformationProps) => {
           onChange={(checked) => setFieldValue(ROLE_FIELDS.IS_ACTIVE.name, checked)}
         />
       </div>
-      <div className="w-full flex flex-col  ">
+      <div className="w-full flex flex-col">
         <PermissionsSelector
           title="Select Permission"
           allPermissionList={permissionListing as PermissionModuleI[]}

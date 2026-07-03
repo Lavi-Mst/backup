@@ -24,7 +24,7 @@ import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyRoomsI } from '../types/therapyRooms.type'
 import { filterOptions, NoDataContent } from '../constants/constant'
 import { getBooleanFilterValue } from '@/shared/utils/filter'
-import NoData from '@/shared/ui/noData/NoData_'
+import NoData from '@/shared/ui/noData/NoData'
 import { ROUTES } from '@/routes/route.constant'
 
 const TherapyRoomsListPage = () => {

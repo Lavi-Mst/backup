@@ -31,28 +31,28 @@ export const sidebarItems: SidebarItem[] = [
     icon: DashboardIcon,
     children: [
       {
-        label: 'Masters Location',
+        label: 'Master Location',
         key: 'master-location',
         icon: DashboardIcon,
         path: ROUTES.MASTERS.LOCATION.LIST.path,
         permissions: PERMISSIONS.MASTER_LOCATION.module,
       },
       {
-        label: 'Masters Therapy',
+        label: 'Master Therapy',
         key: 'master-therapy',
         icon: DashboardIcon,
         path: ROUTES.MASTERS.THERAPY.LIST.path,
         permissions: PERMISSIONS.MASTER_THERAPY.module,
       },
       {
-        label: 'Masters Therapy Rooms',
+        label: 'Master Therapy Rooms',
         key: 'master-therapy-rooms',
         icon: DashboardIcon,
         path: ROUTES.MASTERS.THERAPY_ROOMS.LIST.path,
         permissions: PERMISSIONS.MASTER_THERAPY_ROOMS.module,
       },
       {
-        label: 'Masters Role',
+        label: 'Master Role',
         key: 'master-role',
         icon: DashboardIcon,
         path: ROUTES.MASTERS.ROLE.LIST.path,

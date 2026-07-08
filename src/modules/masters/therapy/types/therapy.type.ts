@@ -1,4 +1,5 @@
-import type { PaginationI } from '@/shared/types/api.type'
+import type { PaginationI } from '@/shared'
+import { THERAPY_FIELDS } from '../constants/fields.constant'
 
 export interface MasterTherapyStateI {
   therapyList: TherapyListResponse | null
@@ -12,43 +13,42 @@ export interface TherapyListResponse {
   data: TherapyListI[]
 }
 
-export interface TherapyListI {
-  id: string
-  name: string
-  description: string
-  isArchived: boolean
-}
-
 export interface TaxonomyCodeT {
   value: string
   label: string
 }
+
+export interface TherapyListI {
+  [THERAPY_FIELDS.ID.name]: string
+  [THERAPY_FIELDS.NAME.name]: string
+  [THERAPY_FIELDS.DESCRIPTION.name]: string
+  [THERAPY_FIELDS.IS_ARCHIVED.name]: boolean
+}
+
 export interface FormValues {
-  taxonomyCodeId: TaxonomyCodeT | null
-  taxonomyCodeOther: string | null
-  isActive: boolean
-  description: string
-  name: string
+  [THERAPY_FIELDS.TAXONOMY_CODE_ID.name]: TaxonomyCodeT | null
+  [THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name]: string | null
+  [THERAPY_FIELDS.IS_ACTIVE.name]: boolean
+  [THERAPY_FIELDS.DESCRIPTION.name]: string
+  [THERAPY_FIELDS.NAME.name]: string
 }
 
 export const initialValues: FormValues = {
-  taxonomyCodeId: null,
-  taxonomyCodeOther: null,
-  isActive: true,
-  description: '',
-  name: '',
+  [THERAPY_FIELDS.TAXONOMY_CODE_ID.name]: null,
+  [THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name]: null,
+  [THERAPY_FIELDS.IS_ACTIVE.name]: true,
+  [THERAPY_FIELDS.DESCRIPTION.name]: '',
+  [THERAPY_FIELDS.NAME.name]: '',
 }
 
 export interface TherapyI {
-  id: string
-  name: string
-  taxonomyCodeId: string
-  taxonomyCodeOther: string | null
-  description: string | null
-  isActive: boolean
-  isArchived: boolean
-  createdAt: string
-  updatedAt: string
+  [THERAPY_FIELDS.ID.name]: string
+  [THERAPY_FIELDS.NAME.name]: string
+  [THERAPY_FIELDS.TAXONOMY_CODE_ID.name]: string
+  [THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name]: string | null
+  [THERAPY_FIELDS.DESCRIPTION.name]: string | null
+  [THERAPY_FIELDS.IS_ACTIVE.name]: boolean
+  [THERAPY_FIELDS.IS_ARCHIVED.name]: boolean
   taxonomyCode: TaxonomyCodeI
 }
 
@@ -63,6 +63,4 @@ export interface TaxonomyCodeI {
   code: string
   title: string
   isArchived: boolean
-  createdAt: string
-  updatedAt: string
 }

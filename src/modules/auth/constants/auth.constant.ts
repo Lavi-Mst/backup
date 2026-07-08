@@ -1,4 +1,4 @@
-import { ENV } from '@/shared/constants/env'
+import { ENV } from '@/shared'
 
 const portal = 'agencyUserAuth'
 const base = `${portal}/api/${ENV.API_VERSION}`

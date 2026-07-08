@@ -1,8 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { sidebarItems, type SidebarChildItem, type SidebarItem } from './sidebar.config'
 import { useEffect, useRef, useState } from 'react'
-import Button from '@/shared/ui/button/Button'
-import { usePermission } from '@/shared/hooks/usePermission'
+import { usePermission, Button } from '@/shared'
 import { X } from 'lucide-react'
 
 interface MobileMenuProps {

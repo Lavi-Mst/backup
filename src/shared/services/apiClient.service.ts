@@ -1,7 +1,7 @@
 import type { AxiosRequestConfig } from 'axios'
 import axiosInstance from './axiosInstance.service'
 
-export const apiClient = {
+const apiClient = {
   publicGet: <T = unknown>(url: string, config?: AxiosRequestConfig) =>
     axiosInstance.get<T>(url, config),
 
@@ -25,3 +25,5 @@ export const apiClient = {
       ...config,
     }),
 }
+
+export default apiClient

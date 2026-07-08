@@ -2,7 +2,7 @@ import React, { useId, useState } from 'react'
 import clsx from 'clsx'
 import type { InputPropsI } from './input.type'
 import { crossCircle, eyeClose, eyeOpen, infoCircle } from '@/assets'
-import TooltipText from '@/shared/components/tooltip/TooltipText'
+import { TooltipText } from '@/shared'
 
 const Input: React.FC<InputPropsI> = ({
   id,

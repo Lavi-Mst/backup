@@ -1,13 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Formik, type FormikProps } from 'formik'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import useMediaQuery from '@/shared/hooks/useMediaQuery'
-import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
-import { decryptId } from '@/shared/utils/crypto'
-import { useAppDispatch } from '@/shared/hooks/hook'
-import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
-import { cleanPayload } from '@/shared/utils/cleanPayload'
 import { mapApiToForm } from '../utils/mapApiToForm'
 import TherapyRoomsInformation from '../components/TherapyRoomsInformation'
 import { initialValues, type TherapyRoomsI } from '../types/therapyRooms.type'
@@ -19,6 +12,15 @@ import {
   therapyRoomsGetById,
 } from '../features/therapyRooms.thunk'
 import { ROUTES } from '@/routes/route.constant'
+import {
+  cleanPayload,
+  decryptId,
+  MobileStepper,
+  PageHeader,
+  SidebarStepper,
+  useAppDispatch,
+  useMediaQuery,
+} from '@/shared'
 
 type StepApi = (
   values: Partial<TherapyRoomsI>,

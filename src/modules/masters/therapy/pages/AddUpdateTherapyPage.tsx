@@ -1,14 +1,7 @@
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import useMediaQuery from '@/shared/hooks/useMediaQuery'
-import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
 import { useEffect, useState } from 'react'
-import { decryptId } from '@/shared/utils/crypto'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { Formik, type FormikProps } from 'formik'
-import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
-import { cleanPayload } from '@/shared/utils/cleanPayload'
-import { mapApiToForm } from '../utils/roleMapper'
+import { mapApiToForm } from '../utils/therapyMapper'
 import TherapyInformation from '../components/TherapyInformation'
 import { initialValues, type FormValues, type TherapyI } from '../types/therapy.type'
 import { stepFields, stepSchemas } from '../validation/therapySchema'
@@ -16,6 +9,16 @@ import { steps } from '../constants/steps.constant'
 import { therapyCreateUpdateThunk, therapyGetById } from '../features/therapy.thunk'
 import { getAllDropDownListThunk } from '../../location/features/location.thunk'
 import { ROUTES } from '@/routes/route.constant'
+import {
+  cleanPayload,
+  decryptId,
+  MobileStepper,
+  PageHeader,
+  SidebarStepper,
+  useAppDispatch,
+  useAppSelector,
+  useMediaQuery,
+} from '@/shared'
 
 type StepApi = (
   values: Partial<FormValues>,

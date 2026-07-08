@@ -1,4 +1,4 @@
-import type { PaginationI } from '@/shared/types/api.type'
+import type { PaginationI } from '@/shared'
 import { ROLE_FIELDS } from '../constants/fields.constant'
 
 export interface RolesStateI {

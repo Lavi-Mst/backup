@@ -1,6 +1,4 @@
-import { BASE_AGENCY_URL } from '@/shared/constants/common.constant'
-
-
+import { BASE_AGENCY_URL } from '@/shared'
 
 export const APP_API = {
   EXISTING_SEARCH: `${BASE_AGENCY_URL}/superAdminUserLogin`,

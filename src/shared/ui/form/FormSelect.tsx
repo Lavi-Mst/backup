@@ -1,5 +1,5 @@
 import { useFormContext } from 'react-hook-form'
-import Select from '@/shared/ui/select/Select'
+import { Select } from '@/shared'
 
 type Props = {
   name: string

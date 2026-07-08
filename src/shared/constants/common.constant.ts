@@ -1,4 +1,4 @@
-import { ENV } from './env'
+import ENV from './env'
 
 export const BASE_AGENCY_URL = `agency/api/${ENV.API_VERSION}`
 export const BASE_AGENCY_PERMISSION = `agencyPermission/api/${ENV.API_VERSION}`

@@ -1,4 +1,4 @@
-import { BASE_AGENCY_URL } from '@/shared/constants/common.constant'
+import { BASE_AGENCY_URL } from '@/shared'
 
 const Module = `therapyRoom`
 

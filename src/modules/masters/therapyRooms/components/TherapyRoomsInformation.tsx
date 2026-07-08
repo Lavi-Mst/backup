@@ -1,12 +1,14 @@
 import { useFormikContext } from 'formik'
 import type { TherapyRoomsI } from '../types/therapyRooms.type'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import FormikFormInput from '@/shared/ui/form/FormikFormInput'
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
-import Button from '@/shared/ui/button/Button'
-import FormikFormTextarea from '@/shared/ui/form/FormikFormTextarea'
-import CustomCheckbox from '@/shared/ui/form/CustomCheckBox'
 import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
+import {
+  Button,
+  CustomCheckbox,
+  FormikFormInput,
+  FormikFormTextarea,
+  LENGTH_CONSTANT,
+  PageHeader,
+} from '@/shared'
 
 interface TherapyInformationProps {
   onNext?: () => void

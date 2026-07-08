@@ -1,29 +1,34 @@
+import { useEffect } from 'react'
 import { archive, noData, pencilEdit } from '@/assets'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import { useTableQuery } from '@/shared/hooks/useTableQuery'
-import Box from '@/shared/ui/card/Box'
-import Button from '@/shared/ui/button/Button'
-import Loader from '@/shared/ui/loader/Loader'
-import Pagination from '@/shared/ui/pagination/Pagination'
-import Table from '@/shared/ui/table/Table'
-import type { Column } from '@/shared/ui/table/table.types'
 import { useNavigate } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
-import InfoCard from '@/shared/ui/card/InfoCard'
 import { Plus } from 'lucide-react'
-import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
-import TooltipText from '@/shared/components/tooltip/TooltipText'
 import {
   archiveUnarchiveTherapyThunk,
   getAllTherapiesThunk,
 } from '../features/therapy.thunk'
-import { useDebounce } from '@/shared/hooks/useDebounce'
-import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
-import { useEffect } from 'react'
-import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyListI } from '../types/therapy.type'
-import NoData from '@/shared/ui/noData/NoData'
 import { ROUTES } from '@/routes/route.constant'
+import { THERAPY_FIELDS } from '../constants/fields.constant'
+import {
+  Box,
+  Button,
+  ConfirmationModal,
+  encryptId,
+  getBooleanFilterValue,
+  InfoCard,
+  Loader,
+  NoData,
+  PageHeader,
+  Pagination,
+  Table,
+  TooltipText,
+  useAppDispatch,
+  useAppSelector,
+  useArchiveAction,
+  useDebounce,
+  useTableQuery,
+  type Column,
+} from '@/shared'
 
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
@@ -41,17 +46,8 @@ const TherapyListPage = () => {
     useAppSelector((state) => state.masterTherapy) || {}
 
   const getTherapies = async () => {
-    const isActive = query.filters?.includes('active')
-      ? true
-      : query.filters?.includes('inactive')
-        ? false
-        : undefined
-
-    const isArchived = query.filters?.includes('archive')
-      ? true
-      : query.filters?.includes('unarchive')
-        ? false
-        : undefined
+    const isActive = getBooleanFilterValue(query.filters, 'active', 'inactive')
+    const isArchived = getBooleanFilterValue(query.filters, 'archive', 'unarchive')
 
     dispatch(
       getAllTherapiesThunk({
@@ -77,19 +73,19 @@ const TherapyListPage = () => {
 
   const columns: Column<TherapyListI>[] = [
     {
-      header: 'Therapy Name',
-      accessor: 'name',
+      header: THERAPY_FIELDS.NAME.label,
+      accessor: THERAPY_FIELDS.NAME.name,
       sortable: true,
-      render: (row) => <p className="text-black m-0">{row.name}</p>,
+      render: (row) => <p className="text-black m-0">{row[THERAPY_FIELDS.NAME.name]}</p>,
     },
     {
-      header: 'Description',
-      accessor: 'description',
-      render: (row) => <TooltipText text={row.description} />,
+      header: THERAPY_FIELDS.DESCRIPTION.label,
+      accessor: THERAPY_FIELDS.DESCRIPTION.name,
+      render: (row) => <TooltipText text={row[THERAPY_FIELDS.DESCRIPTION.name]} />,
     },
     {
       header: 'Action',
-      accessor: 'id',
+      accessor: THERAPY_FIELDS.ID.name,
       className: 'text-right',
       headerClassName: 'text-right',
       render: (row) => (
@@ -100,7 +96,9 @@ const TherapyListPage = () => {
             className="w-0 h-0"
             icon={pencilEdit}
             onClick={() =>
-              navigate(`${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(row?.id))}`)
+              navigate(
+                `${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(row?.[THERAPY_FIELDS.ID.name]))}`,
+              )
             }
           />
           <Button
@@ -109,7 +107,10 @@ const TherapyListPage = () => {
             className="w-0 h-0"
             icon={archive}
             onClick={() => {
-              openArchiveModal(row.id, row?.isArchived)
+              openArchiveModal(
+                row[THERAPY_FIELDS.ID.name],
+                row?.[THERAPY_FIELDS.IS_ARCHIVED.name],
+              )
             }}
           />
         </div>
@@ -158,20 +159,24 @@ const TherapyListPage = () => {
             data={therapyList?.data || []}
             renderCard={(item) => (
               <InfoCard
-                title={item?.name}
-                description={item?.description}
+                title={item?.[THERAPY_FIELDS.NAME.name]}
+                description={item?.[THERAPY_FIELDS.DESCRIPTION.name]}
                 showDescription
                 actions={[
                   {
                     icon: pencilEdit,
                     onClick: () =>
                       navigate(
-                        `${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(item?.id))}`,
+                        `${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(item?.[THERAPY_FIELDS.ID.name]))}`,
                       ),
                   },
                   {
                     icon: archive,
-                    onClick: () => openArchiveModal(item.id, item.isArchived),
+                    onClick: () =>
+                      openArchiveModal(
+                        item?.[THERAPY_FIELDS.ID.name],
+                        item?.[THERAPY_FIELDS.IS_ARCHIVED.name],
+                      ),
                   },
                 ]}
               />

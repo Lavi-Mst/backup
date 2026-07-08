@@ -1,6 +1,7 @@
 import DashboardIcon from '@/assets/svgComponents/DashboardSvg'
 import { ROUTES } from '@/routes/route.constant'
-import { PERMISSIONS, type ModuleType } from '@/shared/constants/permissions'
+import { type ModuleType } from '@/shared'
+import PERMISSIONS from '@/shared/constants/permissions'
 
 interface BaseSidebarItem {
   label: string

@@ -1,7 +1,6 @@
-// hooks/useOtpTimer.ts
 import { useEffect, useState, useCallback } from 'react'
 
-export const useOtpTimer = (initialTime = 60) => {
+const useOtpTimer = (initialTime = 60) => {
   const [timer, setTimer] = useState(initialTime)
 
   const start = useCallback(() => {
@@ -31,3 +30,5 @@ export const useOtpTimer = (initialTime = 60) => {
     start,
   }
 }
+
+export default useOtpTimer

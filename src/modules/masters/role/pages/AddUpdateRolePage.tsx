@@ -1,13 +1,15 @@
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import useMediaQuery from '@/shared/hooks/useMediaQuery'
-import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
 import { useEffect, useState } from 'react'
-import { decryptId } from '@/shared/utils/crypto'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useAppDispatch } from '@/shared/hooks/hook'
 import { Formik, type FormikProps } from 'formik'
-import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
-import { cleanPayload } from '@/shared/utils/cleanPayload'
+import {
+  cleanPayload,
+  decryptId,
+  MobileStepper,
+  PageHeader,
+  SidebarStepper,
+  useAppDispatch,
+  useMediaQuery,
+} from '@/shared'
 import RoleForm from '../components/RoleForm'
 import { initialValues, type RolesI } from '../types/role.type'
 import { stepFields, stepSchemas } from '../validation/roleSchema'

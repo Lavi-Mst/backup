@@ -1,13 +1,13 @@
-import Button from '@/shared/ui/button/Button'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import PermissionNode from './PermissionNode'
-import { useOpen } from '@/shared/hooks/useOpen'
+import {
+  useOpen,
+  Button,
+  type PermissionsSelectorPropsI,
+  type RoleFormValuesI,
+} from '@/shared'
 import { clsx } from 'clsx'
-import type {
-  PermissionsSelectorPropsI,
-  RoleFormValuesI,
-} from '@/shared/types/permissionSelector.type'
 import { crossCircle, infoCircle } from '@/assets'
 import type { ActionType } from '@/modules/masters/role/types/role.type'
 

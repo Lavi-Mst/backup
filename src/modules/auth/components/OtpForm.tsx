@@ -1,16 +1,20 @@
-import FormProvider from '@/shared/ui/form/FormProvider'
 import AuthForm from './AuthFormLayout'
 import { rightPhoto } from '@/assets'
 import { useEffect, useRef } from 'react'
 import { otpSchema } from '../validation/authSchema'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { clearAuthState, setAuthStep } from '../features/auth.slice'
 import { otpThunk, restOtpThunk } from '../features/auth.thunk'
-import { useOtpTimer } from '@/shared/hooks/useOtpTimer'
 import { useNavigate } from 'react-router-dom'
-import type { OtpPayload } from '@/shared/types/globalAuth.type'
 import { ROUTES } from '@/routes/route.constant'
+import {
+  FormProvider,
+  useAppDispatch,
+  useAppSelector,
+  useOtpTimer,
+  type OtpPayload,
+} from '@/shared'
+
 const OtpForm = () => {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()

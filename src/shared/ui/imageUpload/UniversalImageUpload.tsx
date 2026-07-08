@@ -1,6 +1,6 @@
 import { useCallback, useState, type FC } from 'react'
 import { Eye, Loader, Pencil, Trash2 } from 'lucide-react'
-import { showToast } from '@/shared/services/toast.service'
+import { showToast } from '@/shared'
 import { imageUpload } from '@/assets'
 import { useDropzone } from 'react-dropzone'
 import Modal from '../modal/Modal'

@@ -1,5 +1,5 @@
 import { useFormContext } from 'react-hook-form'
-import Input from '@/shared/ui/input/Input'
+import { Input } from '@/shared'
 
 type Props = {
   name: string

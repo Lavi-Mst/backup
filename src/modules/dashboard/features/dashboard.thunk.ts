@@ -1,4 +1,3 @@
-// import { apiClient } from '@/shared/services/apiClient.service'
 // import { createAsyncThunk } from '@reduxjs/toolkit'
 // import { DASHBOARD_API } from '../constants/dashboard.constant'
 

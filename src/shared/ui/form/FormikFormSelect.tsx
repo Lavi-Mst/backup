@@ -1,5 +1,5 @@
 import { useField } from 'formik'
-import Dropdown from '@/shared/ui/dropdown/Dropdown'
+import { Dropdown } from '@/shared'
 
 type Option = {
   label: string

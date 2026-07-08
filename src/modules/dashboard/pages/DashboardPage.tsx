@@ -1,4 +1,4 @@
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
+import { PageHeader } from '@/shared'
 
 const DashboardPage = () => {
   return (

@@ -4,7 +4,7 @@ import { MASTER_ROLE_PERMISSION } from '@/modules/masters/role/constants/permiss
 import { MASTER_THERAPY_PERMISSION } from '@/modules/masters/therapy/constants/permission.constant'
 import { MASTER_THERAPY_ROOMS_PERMISSION } from '@/modules/masters/therapyRooms/constants/permission.constant'
 
-export const PERMISSIONS = {
+const PERMISSIONS = {
   DASHBOARD: DASHBOARD_PERMISSION,
   MASTER_LOCATION: MASTER_LOCATION_PERMISSION,
   MASTER_THERAPY: MASTER_THERAPY_PERMISSION,
@@ -22,3 +22,5 @@ export type ScreenType = ScreenPermissions['key']
 type ExtractActions<T> = T extends { actions: infer A } ? ValueOf<A> : never
 type ActionPermissions = ExtractActions<ScreenPermissions>
 export type ActionType = ActionPermissions['key']
+
+export default PERMISSIONS

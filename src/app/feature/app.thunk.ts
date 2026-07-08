@@ -1,5 +1,3 @@
-import { apiClient } from '@/shared/services/apiClient.service'
-import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import type { AxiosError } from 'axios'
 import axios from 'axios'
@@ -9,6 +7,8 @@ import type {
   ExitingSearchResponse,
 } from '../type/app.type'
 import { APP_API } from '../constant/app.constant'
+import { apiClient } from '@/shared'
+import type { ApiErrorI, ApiResponseI } from '@/shared'
 
 export const existingSearchThunk = createAsyncThunk<
   ApiResponseI<ExitingSearchResponse>,

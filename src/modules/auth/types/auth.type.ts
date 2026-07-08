@@ -1,4 +1,4 @@
-import type { OtpResponseI } from '@/shared/types/globalAuth.type'
+import type { OtpResponseI } from '@/shared'
 
 export type AuthStep = 'login' | 'forgot' | 'otp' | 'firstTimeChangePass'
 export interface AuthStateI {

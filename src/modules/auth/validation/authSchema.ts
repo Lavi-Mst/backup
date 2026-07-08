@@ -1,4 +1,4 @@
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
+import { LENGTH_CONSTANT } from '@/shared'
 import * as yup from 'yup'
 
 export const loginSchema = yup.object({

@@ -1,8 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
-import { apiClient } from '@/shared/services/apiClient.service'
+import { apiClient, buildQueryParams, ENV } from '@/shared'
 import { MASTER_LOCATION_API } from '../constants/api.constant'
-import { buildQueryParams } from '@/shared/utils/cleanPayload'
-import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
+import type { ApiErrorI, ApiResponseI } from '@/shared'
 import type { AxiosError } from 'axios'
 import axios from 'axios'
 import type {
@@ -13,7 +12,6 @@ import type {
   PlacesAutocompleteResponse,
 } from '../types/location.type'
 import type { dropDownListData } from '@/app/type/app.type'
-import { ENV } from '@/shared/constants/env'
 
 export const getAllLocationsThunk = createAsyncThunk<
   ApiResponseI<LocationListResponse>,

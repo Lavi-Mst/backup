@@ -41,7 +41,7 @@ try {
   throw error
 }
 
-export const ENV = {
+const ENV = {
   API_BASE_URL: env.VITE_API_BASE_URL,
   APP_ENV: env.VITE_APP_ENV,
   SECRET_KEY: env.VITE_SECRET,
@@ -49,3 +49,5 @@ export const ENV = {
   AGENCY_NAME: env.VITE_AGENCY_NAME,
   LOCATION_KEY: env.VITE_LOCATION_API_KEY,
 }
+
+export default ENV

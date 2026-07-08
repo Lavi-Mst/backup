@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { sidebarItems, type SidebarChildItem, type SidebarItem } from './sidebar.config'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
-import { usePermission } from '@/shared/hooks/usePermission'
+import { usePermission } from '@/shared'
 import { backArrow } from '@/assets'
 interface SidebarProps {
   isSideBarOpen: boolean

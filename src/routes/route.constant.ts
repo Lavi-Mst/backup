@@ -1,9 +1,5 @@
-import {
-  PERMISSIONS,
-  type ActionType,
-  type ModuleType,
-  type ScreenType,
-} from '@/shared/constants/permissions'
+import { type ActionType, type ModuleType, type ScreenType } from '@/shared'
+import PERMISSIONS from '@/shared/constants/permissions'
 
 export interface AppRoute {
   path: string

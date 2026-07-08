@@ -32,7 +32,7 @@ const configMap = {
   },
 }
 
-export const ToastContainer = () => {
+const ToastContainer = () => {
   const [toasts, setToasts] = useState<ToastI[]>([])
 
   useEffect(() => {
@@ -76,3 +76,5 @@ export const ToastContainer = () => {
     </div>
   )
 }
+
+export default ToastContainer

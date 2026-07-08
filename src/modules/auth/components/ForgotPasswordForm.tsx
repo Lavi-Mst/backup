@@ -1,16 +1,12 @@
-import FormProvider from '@/shared/ui/form/FormProvider'
-import FormInput from '@/shared/ui/form/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import AuthForm from './AuthFormLayout'
 import { rightPhoto } from '@/assets'
 import { forgotPasswordSchema } from '../validation/authSchema'
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
-import { useAppDispatch } from '@/shared/hooks/hook'
 import { clearAuthState } from '../features/auth.slice'
 import { forgotPassThunk } from '../features/auth.thunk'
 import { useState } from 'react'
 import type { ForgotPassPayload } from '../types/auth.type'
-import { ENV } from '@/shared/constants/env'
+import { ENV, FormInput, FormProvider, LENGTH_CONSTANT, useAppDispatch } from '@/shared'
 
 const ForgotPasswordForm = () => {
   const [isSuccess, setSuccess] = useState(false)

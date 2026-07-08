@@ -4,8 +4,7 @@ import '@styles/theme.css'
 import { Provider } from 'react-redux'
 import { persistor, store } from './store/store'
 import { PersistGate } from 'redux-persist/integration/react'
-import { ToastContainer } from '@/shared/ui/toast/ToastContainer'
-import Loader from '@/shared/ui/loader/Loader'
+import { Loader, ToastContainer } from '@/shared'
 
 function App() {
   return (

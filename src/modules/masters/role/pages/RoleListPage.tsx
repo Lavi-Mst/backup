@@ -1,28 +1,31 @@
-import { archive, noData, pencilEdit } from '@/assets'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import { useTableQuery } from '@/shared/hooks/useTableQuery'
-import Box from '@/shared/ui/card/Box'
-import Button from '@/shared/ui/button/Button'
-import Loader from '@/shared/ui/loader/Loader'
-import Pagination from '@/shared/ui/pagination/Pagination'
-import Table from '@/shared/ui/table/Table'
-import type { Column } from '@/shared/ui/table/table.types'
-import { useNavigate } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
-import InfoCard from '@/shared/ui/card/InfoCard'
-import { Plus } from 'lucide-react'
-import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
-import TooltipText from '@/shared/components/tooltip/TooltipText'
-import { archiveUnarchiveRoleThunk, getAllRoles } from '../features/role.thunk'
-import { useDebounce } from '@/shared/hooks/useDebounce'
-import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
-import { encryptId } from '@/shared/utils/crypto'
+import { archive, noData, pencilEdit } from '@/assets'
+import { useNavigate } from 'react-router-dom'
+import { Plus } from 'lucide-react'
+import { archiveUnarchiveRoleThunk, getAllRoles } from '../features/role.thunk'
 import type { RolesI } from '../types/role.type'
 import clsx from 'clsx'
-import NoData from '@/shared/ui/noData/NoData'
 import { ROLE_FIELDS } from '../constants/fields.constant'
 import { ROUTES } from '@/routes/route.constant'
+import {
+  Box,
+  Button,
+  ConfirmationModal,
+  encryptId,
+  InfoCard,
+  Loader,
+  NoData,
+  PageHeader,
+  Pagination,
+  Table,
+  TooltipText,
+  useAppDispatch,
+  useAppSelector,
+  useArchiveAction,
+  useDebounce,
+  useTableQuery,
+  type Column,
+} from '@/shared'
 const filterOptions = [
   { label: 'Active', value: 'active', group: 'status' },
   { label: 'Inactive', value: 'inactive', group: 'status' },
@@ -75,19 +78,19 @@ const RoleListPage = () => {
 
   const columns: Column<RolesI>[] = [
     {
-      header: 'Room Name',
-      accessor: 'name',
+      header: ROLE_FIELDS.NAME.label,
+      accessor: ROLE_FIELDS.NAME.name,
       sortable: true,
       render: (row) => <p className="text-black m-0">{row[ROLE_FIELDS.NAME.name]}</p>,
     },
     {
-      header: 'Description',
-      accessor: 'description',
+      header: ROLE_FIELDS.DESCRIPTION.label,
+      accessor: ROLE_FIELDS.DESCRIPTION.name,
       render: (row) => <TooltipText text={row[ROLE_FIELDS.DESCRIPTION.name]} />,
     },
     {
-      header: 'Status',
-      accessor: 'isActive',
+      header: ROLE_FIELDS.IS_ACTIVE.label,
+      accessor: ROLE_FIELDS.IS_ACTIVE.name,
       render: (row) => (
         <span
           className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ${
@@ -102,7 +105,7 @@ const RoleListPage = () => {
     },
     {
       header: 'Action',
-      accessor: 'id',
+      accessor: ROLE_FIELDS.ACTIONS.name,
       className: 'text-right',
       headerClassName: 'text-right',
       render: (row) => (

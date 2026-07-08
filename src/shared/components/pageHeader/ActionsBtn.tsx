@@ -1,4 +1,4 @@
-import Button from '@/shared/ui/button/Button'
+import { Button } from '@/shared'
 import clsx from 'clsx'
 import type { ActionBtnI } from './pageHeader.type'
 import FilterDropdown from '../filter/FilterDropdown'

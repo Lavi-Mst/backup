@@ -1,36 +1,35 @@
-import { archive, noData, pencilEdit } from '@/assets'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import { useTableQuery } from '@/shared/hooks/useTableQuery'
-import Box from '@/shared/ui/card/Box'
-import Button from '@/shared/ui/button/Button'
-import Loader from '@/shared/ui/loader/Loader'
-import Pagination from '@/shared/ui/pagination/Pagination'
-import Table from '@/shared/ui/table/Table'
-import type { Column } from '@/shared/ui/table/table.types'
-import { useNavigate } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
-import InfoCard from '@/shared/ui/card/InfoCard'
-import { Plus } from 'lucide-react'
-import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
-import TooltipText from '@/shared/components/tooltip/TooltipText'
 import { useEffect } from 'react'
+import { archive, noData, pencilEdit } from '@/assets'
+import { useNavigate } from 'react-router-dom'
+import { Plus } from 'lucide-react'
 import {
   archiveUnarchiveLocationThunk,
   getAllLocationsThunk,
 } from '../features/location.thunk'
-import { useDebounce } from '@/shared/hooks/useDebounce'
 import type { LocationListI } from '../types/location.type'
-import { encryptId } from '@/shared/utils/crypto'
-import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
-import NoData from '@/shared/ui/noData/NoData'
 import { ROUTES } from '@/routes/route.constant'
-
-const filterOptions = [
-  { label: 'Active', value: 'active', group: 'status' },
-  { label: 'Inactive', value: 'inactive', group: 'status' },
-  { label: 'Archive', value: 'archive', group: 'archive' },
-  { label: 'UnArchive', value: 'unarchive', group: 'archive' },
-]
+import { locationFilterOptions } from '../constants/steps.constant'
+import { LOCATION_FIELDS } from '../constants/fields.constant'
+import {
+  Box,
+  Button,
+  ConfirmationModal,
+  encryptId,
+  getBooleanFilterValue,
+  InfoCard,
+  Loader,
+  NoData,
+  PageHeader,
+  Pagination,
+  Table,
+  TooltipText,
+  useAppDispatch,
+  useAppSelector,
+  useArchiveAction,
+  useDebounce,
+  useTableQuery,
+  type Column,
+} from '@/shared'
 
 const LocationListPage = () => {
   const navigate = useNavigate()
@@ -41,17 +40,8 @@ const LocationListPage = () => {
     useAppSelector((state) => state.masterLocation) || {}
 
   const getLocations = async () => {
-    const isActive = query.filters?.includes('active')
-      ? true
-      : query.filters?.includes('inactive')
-        ? false
-        : undefined
-
-    const isArchived = query.filters?.includes('archive')
-      ? true
-      : query.filters?.includes('unarchive')
-        ? false
-        : undefined
+    const isActive = getBooleanFilterValue(query.filters, 'active', 'inactive')
+    const isArchived = getBooleanFilterValue(query.filters, 'archive', 'unarchive')
 
     dispatch(
       getAllLocationsThunk({
@@ -75,21 +65,29 @@ const LocationListPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, query.page, query.filters, query.limit])
 
+  const handleNavigateAddUpdate = (mode: 'add' | 'update' = 'add', id?: string) => {
+    if (mode === 'add') {
+      navigate(ROUTES.MASTERS.LOCATION.ADD.path)
+    } else {
+      navigate(`${ROUTES.MASTERS.LOCATION.UPDATE.getPath(encryptId(id || ''))}`)
+    }
+  }
+
   const columns: Column<LocationListI>[] = [
     {
-      header: 'Location Name',
-      accessor: 'name',
+      header: LOCATION_FIELDS.NAME.label,
+      accessor: LOCATION_FIELDS.NAME.name,
       sortable: true,
       render: (row) => <p className="text-black m-0">{row.name}</p>,
     },
     {
-      header: 'Description',
-      accessor: 'description',
+      header: LOCATION_FIELDS.DESCRIPTION.label,
+      accessor: LOCATION_FIELDS.DESCRIPTION.name,
       render: (row) => <TooltipText text={row.description} />,
     },
     {
-      header: 'Facility Type',
-      accessor: 'facilityId',
+      header: LOCATION_FIELDS.FACILITY_ID.label,
+      accessor: LOCATION_FIELDS.FACILITY_ID.name,
       render: (row) => (
         <p className="text-sm text-black/70 max-w-[300px] truncate m-0">
           {row.facilityName}
@@ -97,13 +95,13 @@ const LocationListPage = () => {
       ),
     },
     {
-      header: 'Address',
-      accessor: 'facilityAddress',
+      header: LOCATION_FIELDS.FACILITY_ADDRESS.label,
+      accessor: LOCATION_FIELDS.FACILITY_ADDRESS.name,
       render: (row) => <TooltipText text={row.facilityAddress} />,
     },
     {
       header: 'Action',
-      accessor: 'id',
+      accessor: LOCATION_FIELDS.ID.name,
       className: 'text-right',
       headerClassName: 'text-right',
       render: (row) => (
@@ -114,7 +112,7 @@ const LocationListPage = () => {
             className="w-0 h-0"
             icon={pencilEdit}
             onClick={() =>
-              navigate(`${ROUTES.MASTERS.LOCATION.UPDATE.getPath(encryptId(row?.id))}`)
+              handleNavigateAddUpdate('update', row?.[LOCATION_FIELDS.ID.name])
             }
           />
           <Button
@@ -123,7 +121,10 @@ const LocationListPage = () => {
             className="w-0 h-0"
             icon={archive}
             onClick={() => {
-              openArchiveModal(row.id, row?.isArchived)
+              openArchiveModal(
+                row?.[LOCATION_FIELDS.ID.name],
+                row?.[LOCATION_FIELDS.IS_ARCHIVED.name],
+              )
             }}
           />
         </div>
@@ -146,11 +147,11 @@ const LocationListPage = () => {
         showFilter
         selectedFilters={query.filters}
         onApplyFilter={setFilters}
-        filterOptions={filterOptions}
+        filterOptions={locationFilterOptions}
         actions={[
           {
             label: 'Add Location',
-            onClick: () => navigate(ROUTES.MASTERS.LOCATION.ADD.path),
+            onClick: () => handleNavigateAddUpdate(),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
           },
@@ -172,16 +173,16 @@ const LocationListPage = () => {
             data={locationList?.data || []}
             renderCard={(item) => (
               <InfoCard
-                title={item?.name}
+                title={item?.[LOCATION_FIELDS.NAME.name]}
                 showDescription
-                description={item?.description}
+                description={item?.[LOCATION_FIELDS.DESCRIPTION.name]}
                 fields={[
                   {
-                    value: item?.facilityName,
+                    value: item?.[LOCATION_FIELDS.FACILITY_ID.name],
                     label: 'Facility Type',
                   },
                   {
-                    value: item?.facilityAddress,
+                    value: item?.[LOCATION_FIELDS.FACILITY_ADDRESS.name],
                     label: 'Address',
                   },
                 ]}
@@ -189,13 +190,15 @@ const LocationListPage = () => {
                   {
                     icon: pencilEdit,
                     onClick: () =>
-                      navigate(
-                        `${ROUTES.MASTERS.LOCATION.UPDATE.getPath(encryptId(item?.id))}`,
-                      ),
+                      handleNavigateAddUpdate('update', item?.[LOCATION_FIELDS.ID.name]),
                   },
                   {
                     icon: archive,
-                    onClick: () => openArchiveModal(item.id, item.isArchived),
+                    onClick: () =>
+                      openArchiveModal(
+                        item?.[LOCATION_FIELDS.ID.name],
+                        item?.[LOCATION_FIELDS.IS_ARCHIVED.name],
+                      ),
                   },
                 ]}
               />

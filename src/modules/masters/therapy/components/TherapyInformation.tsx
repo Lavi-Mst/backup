@@ -1,15 +1,17 @@
 import { useFormikContext } from 'formik'
 import type { FormValues } from '../types/therapy.type'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import FormikFormInput from '@/shared/ui/form/FormikFormInput'
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
-import Button from '@/shared/ui/button/Button'
-import { useAppSelector } from '@/shared/hooks/hook'
-import FormikFormSelect from '@/shared/ui/form/FormikFormSelect'
-import FormikFormTextarea from '@/shared/ui/form/FormikFormTextarea'
 import { THERAPY_FIELDS } from '../constants/fields.constant'
-import CustomCheckbox from '@/shared/ui/form/CustomCheckBox'
-import { OTHER } from '@/shared/constants/common.constant'
+import {
+  Button,
+  CustomCheckbox,
+  FormikFormInput,
+  FormikFormSelect,
+  FormikFormTextarea,
+  LENGTH_CONSTANT,
+  OTHER,
+  PageHeader,
+  useAppSelector,
+} from '@/shared'
 interface TherapyInformationProps {
   onNext?: () => void
 }
@@ -40,9 +42,9 @@ const TherapyInformation = ({ onNext }: TherapyInformationProps) => {
         />
 
         <FormikFormSelect
-          name={THERAPY_FIELDS.TaxonomyCode.name}
-          label={THERAPY_FIELDS.TaxonomyCode.label}
-          placeholder={`Enter ${THERAPY_FIELDS.TaxonomyCode.label}`}
+          name={THERAPY_FIELDS.TAXONOMY_CODE_ID.name}
+          label={THERAPY_FIELDS.TAXONOMY_CODE_ID.label}
+          placeholder={`Enter ${THERAPY_FIELDS.TAXONOMY_CODE_ID.label}`}
           className="h-8 !rounded-full"
           storeAs="object"
           Required
@@ -63,10 +65,10 @@ const TherapyInformation = ({ onNext }: TherapyInformationProps) => {
         {shouldShowTaxonomyField && (
           <div className="md:col-span-2">
             <FormikFormInput
-              name={THERAPY_FIELDS.TaxonomyCodeOther.name}
-              label={THERAPY_FIELDS.TaxonomyCodeOther.label}
+              name={THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name}
+              label={THERAPY_FIELDS.TAXONOMY_CODE_OTHER.label}
               maxLength={LENGTH_CONSTANT.LIMIT.TAXONOMY_CODE_OTHER}
-              placeholder={`Enter ${THERAPY_FIELDS.TaxonomyCodeOther.name}`}
+              placeholder={`Enter ${THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name}`}
               trim
               Required
               filterType="alphanumeric"

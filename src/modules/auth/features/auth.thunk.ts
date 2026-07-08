@@ -1,8 +1,5 @@
-import { apiClient } from '@/shared/services/apiClient.service'
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { AUTH_API } from '../constants/auth.constant'
-import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
-import type { OtpPayload, OtpResponseI } from '@/shared/types/globalAuth.type'
 import axios, { AxiosError } from 'axios'
 import type {
   ChangePasswordI,
@@ -14,6 +11,8 @@ import type {
   RefreshAccessTokenPayload,
   ResentOtpPayload,
 } from '../types/auth.type'
+import type { ApiErrorI, ApiResponseI, OtpPayload, OtpResponseI } from '@/shared'
+import { apiClient } from '@/shared'
 
 export const loginThunk = createAsyncThunk<
   ApiResponseI<LoginResponseI>,

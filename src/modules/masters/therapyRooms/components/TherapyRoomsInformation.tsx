@@ -16,7 +16,9 @@ const TherapyRoomsInformation = ({ onNext }: TherapyInformationProps) => {
 
   return (
     <div className="space-y-5 md:px-14">
-      <PageHeader title="Therapy Room Information" tooltipText="" className="text-2xl" />
+      <div className="hidden gap-2 items-center md:flex">
+        <PageHeader title="Therapy Room Information" className="text-2xl" />
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Therapy Name */}

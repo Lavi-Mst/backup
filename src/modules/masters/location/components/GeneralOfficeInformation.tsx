@@ -15,12 +15,8 @@ const GeneralOfficeInformation = ({ onNext }: GeneralOfficeInformationProps) => 
 
   return (
     <div className="space-y-5 md:px-14">
-      <div className="flex gap-2 items-center">
-        <PageHeader
-          title="General Office Information"
-          tooltipText=""
-          className="text-2xl"
-        />
+      <div className="hidden gap-2 items-center md:flex">
+        <PageHeader title="General Office Information" className="text-2xl" />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <FormikFormInput

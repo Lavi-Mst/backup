@@ -65,7 +65,12 @@ const MobileMenu = ({ isOpen, close }: MobileMenuProps) => {
       <nav className="p-6 space-y-3">
         <div className="flex justify-between">
           <h2 className="text-2xl mb-5">Menu</h2>
-          <Button className="pb-2" iconOnly icon={<X size={26} />} onClick={close} />
+          <Button
+            className="pb-2"
+            iconOnly
+            icon={<X size={26} color="black" />}
+            onClick={close}
+          />
         </div>
 
         <div className="border rounded-3xl overflow-hidden bg-white">

@@ -137,7 +137,7 @@ const TherapyListPage = () => {
         actions={[
           {
             label: 'Add Therapy',
-            onClick: handleNavigateAddUpdate,
+            onClick: () => handleNavigateAddUpdate(),
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
           },

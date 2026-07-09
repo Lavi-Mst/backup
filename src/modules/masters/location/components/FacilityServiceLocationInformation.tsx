@@ -1,6 +1,9 @@
 import { memo } from 'react'
 import { useFormikContext } from 'formik'
-import type { FormValues, Suggestion } from '../types/location.type'
+import type {
+  FacilityServiceLocationInformationProps,
+  FormValues,
+} from '../types/location.type'
 import { LOCATION_FIELDS } from '../constants/fields.constant'
 import {
   Button,
@@ -10,20 +13,6 @@ import {
   PageHeader,
   useAppSelector,
 } from '@/shared'
-
-type SelectedPlace = {
-  item: Suggestion
-  type: 'facility' | 'taxonomy'
-}
-
-interface FacilityServiceLocationInformationProps {
-  onNext: () => void
-  onPrev: () => void
-  fetchAddressList: Suggestion[]
-  showList: boolean
-  onSelectPlace: (data: SelectedPlace) => Promise<void>
-  setLocationSearchTerm: (arg: string) => void
-}
 
 const FacilityServiceLocationInformation = ({
   onNext,

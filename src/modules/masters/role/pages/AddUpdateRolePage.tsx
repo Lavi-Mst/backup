@@ -18,6 +18,7 @@ import { roleCreateThunk, roleGetById, roleUpdateThunk } from '../features/role.
 import { ROLE_FIELDS } from '../constants/fields.constant'
 import { ROUTES } from '@/routes/route.constant'
 import { mapApiToForm } from '../utils/roleMapper'
+import RoleFormValidation from '../validation/RoleFormValidation'
 
 type StepApi = (values: Partial<RolesI>, formik: FormikProps<RolesI>) => Promise<void>
 const AddUpdateRolePage = () => {
@@ -90,6 +91,16 @@ const AddUpdateRolePage = () => {
             })
             return
           }
+
+          const existingErrors = formik.status?.existingErrors ?? {}
+          const hasExistingErrors = currentFields.some((field) => !!existingErrors[field])
+
+          if (hasExistingErrors) {
+            currentFields.forEach((field) =>
+              formik.setFieldTouched(field as keyof RolesI, true, false),
+            )
+            return
+          }
           const stepValues = Object.fromEntries(
             currentFields.map((field) => [field, formik.values[field as keyof RolesI]]),
           ) as Partial<RolesI>
@@ -110,6 +121,12 @@ const AddUpdateRolePage = () => {
 
         return (
           <div>
+            <RoleFormValidation
+              step={step}
+              initialValues={formInitialValues}
+              isEdit={Boolean(roleParamsId)}
+              values={formik.values}
+            />
             <PageHeader
               title="Add Role"
               titleClassName="text-2xl font-semibold"

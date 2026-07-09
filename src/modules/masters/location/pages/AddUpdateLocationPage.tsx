@@ -33,11 +33,13 @@ import {
   useMediaQuery,
   MobileStepper,
 } from '@/shared'
+import LocationFormValidation from '../validation/LocationFormValidation'
 
 type StepApi = (
   values: Partial<FormValues>,
   formik: FormikProps<FormValues>,
 ) => Promise<void>
+
 const AddUpdateLocationPage = () => {
   const { id } = useParams<{ id?: string }>()
   const [step, setStep] = useState(0)
@@ -168,6 +170,7 @@ const AddUpdateLocationPage = () => {
       onSubmit={() => {}}
     >
       {(formik) => {
+        console.log('formik', formik)
         const handleSetSearchPlace = async ({
           item,
           type,
@@ -237,6 +240,16 @@ const AddUpdateLocationPage = () => {
             })
             return
           }
+
+          const existingErrors = formik.status?.existingErrors ?? {}
+          const hasExistingErrors = currentFields.some((field) => !!existingErrors[field])
+
+          if (hasExistingErrors) {
+            currentFields.forEach((field) =>
+              formik.setFieldTouched(field as keyof FormValues, true, false),
+            )
+            return
+          }
           const stepValues = Object.fromEntries(
             currentFields.map((field) => [
               field,
@@ -281,7 +294,13 @@ const AddUpdateLocationPage = () => {
         }
 
         return (
-          <div className="">
+          <div>
+            <LocationFormValidation
+              step={step}
+              initialValues={formInitialValues}
+              isEdit={Boolean(locationParamsId)}
+              values={formik.values}
+            />
             <PageHeader
               title={locationParamsId ? 'Update Location' : 'Add Location'}
               titleClassName="text-2xl font-semibold"

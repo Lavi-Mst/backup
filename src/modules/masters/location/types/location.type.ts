@@ -167,3 +167,29 @@ export const initialValues: FormValues = {
   [LOCATION_FIELDS.BILLING_CITY.name]: '',
   [LOCATION_FIELDS.BILLING_ZIP_CODE.name]: '',
 }
+
+type SelectedPlace = {
+  item: Suggestion
+  type: 'facility' | 'taxonomy'
+}
+export interface BillingProviderInformationProps {
+  onNext: () => void
+  onPrev: () => void
+  fetchAddressList: Suggestion[]
+  showList: boolean
+  onSelectPlace: (data: SelectedPlace) => Promise<void>
+  setLocationSearchTerm: (arg: string) => void
+}
+
+export interface FacilityServiceLocationInformationProps {
+  onNext: () => void
+  onPrev: () => void
+  fetchAddressList: Suggestion[]
+  showList: boolean
+  onSelectPlace: (data: SelectedPlace) => Promise<void>
+  setLocationSearchTerm: (arg: string) => void
+}
+
+export interface GeneralOfficeInformationProps {
+  onNext?: () => void
+}

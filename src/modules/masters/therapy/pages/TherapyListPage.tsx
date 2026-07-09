@@ -29,13 +29,7 @@ import {
   useTableQuery,
   type Column,
 } from '@/shared'
-
-const filterOptions = [
-  { label: 'Active', value: 'active', group: 'status' },
-  { label: 'Inactive', value: 'inactive', group: 'status' },
-  { label: 'Archive', value: 'archive', group: 'archive' },
-  { label: 'UnArchive', value: 'unarchive', group: 'archive' },
-]
+import { therapyFilterOptions } from '../constants/steps.constant'
 
 const TherapyListPage = () => {
   const navigate = useNavigate()
@@ -71,6 +65,14 @@ const TherapyListPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, query.page, query.filters, query.limit])
 
+  const handleNavigateAddUpdate = (mode: 'add' | 'update' = 'add', id?: string) => {
+    if (mode === 'add') {
+      navigate(ROUTES.MASTERS.THERAPY.ADD.path)
+    } else {
+      navigate(`${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(id || ''))}`)
+    }
+  }
+
   const columns: Column<TherapyListI>[] = [
     {
       header: THERAPY_FIELDS.NAME.label,
@@ -96,9 +98,7 @@ const TherapyListPage = () => {
             className="w-0 h-0"
             icon={pencilEdit}
             onClick={() =>
-              navigate(
-                `${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(row?.[THERAPY_FIELDS.ID.name]))}`,
-              )
+              handleNavigateAddUpdate('update', row?.[THERAPY_FIELDS.ID.name])
             }
           />
           <Button
@@ -133,11 +133,11 @@ const TherapyListPage = () => {
         showFilter
         selectedFilters={query.filters}
         onApplyFilter={setFilters}
-        filterOptions={filterOptions}
+        filterOptions={therapyFilterOptions}
         actions={[
           {
             label: 'Add Therapy',
-            onClick: () => navigate(ROUTES.MASTERS.THERAPY.ADD.path),
+            onClick: handleNavigateAddUpdate,
             // disabled: !hasAddAccess,
             icon: <Plus size={16} />,
           },
@@ -166,9 +166,7 @@ const TherapyListPage = () => {
                   {
                     icon: pencilEdit,
                     onClick: () =>
-                      navigate(
-                        `${ROUTES.MASTERS.THERAPY.UPDATE.getPath(encryptId(item?.[THERAPY_FIELDS.ID.name]))}`,
-                      ),
+                      handleNavigateAddUpdate('update', item?.[THERAPY_FIELDS.ID.name]),
                   },
                   {
                     icon: archive,

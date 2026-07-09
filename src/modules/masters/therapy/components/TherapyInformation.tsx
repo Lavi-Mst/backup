@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik'
-import type { FormValues } from '../types/therapy.type'
+import type { FormValues, TherapyInformationProps } from '../types/therapy.type'
 import { THERAPY_FIELDS } from '../constants/fields.constant'
 import {
   Button,
@@ -12,9 +12,7 @@ import {
   PageHeader,
   useAppSelector,
 } from '@/shared'
-interface TherapyInformationProps {
-  onNext?: () => void
-}
+
 const TherapyInformation = ({ onNext }: TherapyInformationProps) => {
   const { isValid, isSubmitting, setFieldValue, values } = useFormikContext<FormValues>()
   const { taxonomyCode } = useAppSelector((state) => state?.app?.dropdownList) || {}

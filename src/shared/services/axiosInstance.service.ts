@@ -4,7 +4,6 @@ import showToast from './toast.service'
 
 let accessToken: string | null = null
 let onUnauthorized: (() => void) | null = null
-// let refreshToken: (() => void) | null = null
 let refreshToken: (() => Promise<string>) | null = null
 
 export const setAccessToken = (token: string | null) => {

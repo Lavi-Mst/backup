@@ -35,3 +35,7 @@ export type GetTherapyRoomListPayload = {
   search?: string
   isActive?: boolean
 }
+
+export interface TherapyInformationProps {
+  onNext?: () => void
+}

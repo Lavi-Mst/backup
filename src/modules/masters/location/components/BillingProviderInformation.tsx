@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik'
-import type { FormValues, Suggestion } from '../types/location.type'
+import type { BillingProviderInformationProps, FormValues } from '../types/location.type'
 import { LOCATION_FIELDS } from '../constants/fields.constant'
 import {
   Button,
@@ -10,18 +10,7 @@ import {
   PageHeader,
   useAppSelector,
 } from '@/shared'
-type SelectedPlace = {
-  item: Suggestion
-  type: 'facility' | 'taxonomy'
-}
-interface BillingProviderInformationProps {
-  onNext: () => void
-  onPrev: () => void
-  fetchAddressList: Suggestion[]
-  showList: boolean
-  onSelectPlace: (data: SelectedPlace) => Promise<void>
-  setLocationSearchTerm: (arg: string) => void
-}
+
 const BillingProviderInformation = ({
   onNext,
   onPrev,
@@ -31,7 +20,6 @@ const BillingProviderInformation = ({
   setLocationSearchTerm,
 }: BillingProviderInformationProps) => {
   const { isValid, isSubmitting, values } = useFormikContext<FormValues>()
-
   const { country, state, taxonomyCode } =
     useAppSelector((state) => state?.app?.dropdownList) || {}
 

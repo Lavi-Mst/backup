@@ -64,3 +64,7 @@ export interface PermissionModuleI {
   displayOrder: number
   screens: PermissionScreenI[]
 }
+
+export interface RoleFormProps {
+  onNext?: () => void
+}

@@ -64,3 +64,7 @@ export interface TaxonomyCodeI {
   title: string
   isArchived: boolean
 }
+
+export interface TherapyInformationProps {
+  onNext?: () => void
+}

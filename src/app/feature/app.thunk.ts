@@ -3,22 +3,22 @@ import type { AxiosError } from 'axios'
 import axios from 'axios'
 import type {
   dropDownListData,
-  ExitingSearchPayload,
-  ExitingSearchResponse,
+  ExitingFieldPayload,
+  ExitingFieldResponse,
 } from '../type/app.type'
 import { APP_API } from '../constant/app.constant'
 import { apiClient } from '@/shared'
 import type { ApiErrorI, ApiResponseI } from '@/shared'
 
-export const existingSearchThunk = createAsyncThunk<
-  ApiResponseI<ExitingSearchResponse>,
-  ExitingSearchPayload,
+export const existingFieldThunk = createAsyncThunk<
+  ApiResponseI<ExitingFieldResponse>,
+  ExitingFieldPayload,
   { rejectValue: ApiErrorI }
->('existingSearchThunk', async (payload, { rejectWithValue }) => {
+>('existingFieldThunk', async (payload, { rejectWithValue }) => {
   try {
-    const response = await apiClient.publicPost<
-      ApiResponseI<ExitingSearchResponse>,
-      ExitingSearchPayload
+    const response = await apiClient.post<
+      ApiResponseI<ExitingFieldResponse>,
+      ExitingFieldPayload
     >(APP_API.EXISTING_SEARCH, payload)
 
     return response.data

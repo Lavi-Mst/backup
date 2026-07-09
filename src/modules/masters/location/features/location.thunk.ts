@@ -81,22 +81,19 @@ export const fetchPlaceSuggestions = createAsyncThunk<
 
   async ({ searchText }, { rejectWithValue }) => {
     try {
-      const response = await fetch(
-        'https://places.googleapis.com/v1/places:autocomplete',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Goog-Api-Key': ENV.LOCATION_KEY,
-            'X-Goog-FieldMask':
-              'suggestions.placePrediction.placeId,suggestions.placePrediction.text',
-          },
-          body: JSON.stringify({
-            input: searchText,
-            includeQueryPredictions: false,
-          }),
+      const response = await fetch(`${ENV.GOOGLE_APIS}:autocomplete`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Goog-Api-Key': ENV.LOCATION_KEY,
+          'X-Goog-FieldMask':
+            'suggestions.placePrediction.placeId,suggestions.placePrediction.text',
         },
-      )
+        body: JSON.stringify({
+          input: searchText,
+          includeQueryPredictions: false,
+        }),
+      })
       if (!response.ok) {
         const error = await response.json()
         return rejectWithValue(error)
@@ -123,7 +120,7 @@ export const fetchLocationById = createAsyncThunk<
 
   async ({ placeId }, { rejectWithValue }) => {
     try {
-      const response = await fetch(`https://places.googleapis.com/v1/places/${placeId}`, {
+      const response = await fetch(`${ENV.GOOGLE_APIS}/${placeId}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',

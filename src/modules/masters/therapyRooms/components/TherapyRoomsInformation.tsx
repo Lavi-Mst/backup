@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik'
-import type { TherapyRoomsI } from '../types/therapyRooms.type'
+import type { TherapyInformationProps, TherapyRoomsI } from '../types/therapyRooms.type'
 import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
 import {
   Button,
@@ -10,9 +10,6 @@ import {
   PageHeader,
 } from '@/shared'
 
-interface TherapyInformationProps {
-  onNext?: () => void
-}
 const TherapyRoomsInformation = ({ onNext }: TherapyInformationProps) => {
   const { isValid, isSubmitting, setFieldValue, values } =
     useFormikContext<TherapyRoomsI>()

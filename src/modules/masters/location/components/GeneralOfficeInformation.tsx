@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik'
-import type { FormValues } from '../types/location.type'
+import type { FormValues, GeneralOfficeInformationProps } from '../types/location.type'
 import { LOCATION_FIELDS } from '../constants/fields.constant'
 import {
   Button,
@@ -9,10 +9,6 @@ import {
   LENGTH_CONSTANT,
   PageHeader,
 } from '@/shared'
-
-interface GeneralOfficeInformationProps {
-  onNext?: () => void
-}
 
 const GeneralOfficeInformation = ({ onNext }: GeneralOfficeInformationProps) => {
   const { isValid, isSubmitting } = useFormikContext<FormValues>()

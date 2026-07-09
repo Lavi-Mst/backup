@@ -1,5 +1,5 @@
 import { useFormikContext } from 'formik'
-import type { PermissionModuleI, RolesI } from '../types/role.type'
+import type { PermissionModuleI, RoleFormProps, RolesI } from '../types/role.type'
 import { ROLE_FIELDS } from '../constants/fields.constant'
 import { useEffect } from 'react'
 import { getAllPermissionListing } from '../features/role.thunk'
@@ -15,10 +15,7 @@ import {
   PermissionsSelector,
 } from '@/shared'
 
-interface TherapyInformationProps {
-  onNext?: () => void
-}
-const RoleForm = ({ onNext }: TherapyInformationProps) => {
+const RoleForm = ({ onNext }: RoleFormProps) => {
   const dispatch = useAppDispatch()
   const { permissionListing, roleGetById, loading } = useAppSelector(
     (state) => state.masterRole,

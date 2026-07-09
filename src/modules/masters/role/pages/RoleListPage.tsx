@@ -12,6 +12,7 @@ import {
   Button,
   ConfirmationModal,
   encryptId,
+  getBooleanFilterValue,
   InfoCard,
   Loader,
   NoData,
@@ -26,12 +27,7 @@ import {
   useTableQuery,
   type Column,
 } from '@/shared'
-const filterOptions = [
-  { label: 'Active', value: 'active', group: 'status' },
-  { label: 'Inactive', value: 'inactive', group: 'status' },
-  { label: 'Archive', value: 'archive', group: 'archive' },
-  { label: 'UnArchive', value: 'unarchive', group: 'archive' },
-]
+import { roleFilterOptions } from '../constants/steps.constant'
 
 const RoleListPage = () => {
   const navigate = useNavigate()
@@ -42,17 +38,8 @@ const RoleListPage = () => {
     useAppSelector((state) => state.masterRole) || {}
 
   const getRoles = async () => {
-    const isActive = query.filters?.includes('active')
-      ? true
-      : query.filters?.includes('inactive')
-        ? false
-        : undefined
-
-    const isArchived = query.filters?.includes('archive')
-      ? true
-      : query.filters?.includes('unarchive')
-        ? false
-        : undefined
+    const isActive = getBooleanFilterValue(query.filters, 'active', 'inactive')
+    const isArchived = getBooleanFilterValue(query.filters, 'archive', 'unarchive')
 
     dispatch(
       getAllRoles({
@@ -157,7 +144,7 @@ const RoleListPage = () => {
         showFilter
         selectedFilters={query.filters}
         onApplyFilter={setFilters}
-        filterOptions={filterOptions}
+        filterOptions={roleFilterOptions}
         actions={[
           {
             label: 'Add Role',

@@ -10,7 +10,23 @@
 body {
   font-family: 'Poppins', sans-serif;
 }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
 
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;

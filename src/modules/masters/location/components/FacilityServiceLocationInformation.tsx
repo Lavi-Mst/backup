@@ -28,11 +28,10 @@ const FacilityServiceLocationInformation = ({
 
   return (
     <div className=" relative space-y-3 md:px-14">
-      <div className="flex items-center gap-2">
+      <div className="hidden gap-2 items-center md:flex">
         <PageHeader
           title=" Facility Service Location Information / Box 32"
           isToolTip={true}
-          tooltipText=""
         />
       </div>
 

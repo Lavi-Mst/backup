@@ -32,28 +32,28 @@ export const sidebarItems: SidebarItem[] = [
     icon: DashboardIcon,
     children: [
       {
-        label: 'Master Location',
+        label: 'Location',
         key: 'master-location',
         icon: DashboardIcon,
         path: ROUTES.MASTERS.LOCATION.LIST.path,
         permissions: PERMISSIONS.MASTER_LOCATION.module,
       },
       {
-        label: 'Master Therapy',
+        label: 'Therapy',
         key: 'master-therapy',
         icon: DashboardIcon,
         path: ROUTES.MASTERS.THERAPY.LIST.path,
         permissions: PERMISSIONS.MASTER_THERAPY.module,
       },
       {
-        label: 'Master Therapy Rooms',
+        label: 'Therapy Rooms',
         key: 'master-therapy-rooms',
         icon: DashboardIcon,
         path: ROUTES.MASTERS.THERAPY_ROOMS.LIST.path,
         permissions: PERMISSIONS.MASTER_THERAPY_ROOMS.module,
       },
       {
-        label: 'Master Role',
+        label: 'Role',
         key: 'master-role',
         icon: DashboardIcon,
         path: ROUTES.MASTERS.ROLE.LIST.path,

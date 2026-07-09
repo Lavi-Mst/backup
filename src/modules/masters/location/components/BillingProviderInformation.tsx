@@ -35,7 +35,7 @@ const BillingProviderInformation = ({
 
   return (
     <div className=" relative space-y-3 md:px-14">
-      <div className="flex items-center gap-2">
+      <div className="hidden gap-2 items-center md:flex">
         <PageHeader
           title="Billing Provider Information / Box33"
           isToolTip={true}
@@ -43,7 +43,7 @@ const BillingProviderInformation = ({
         />
       </div>
       {/* Facility Type + NPI */}
-      <div className=" lg:flex gap-3">
+      <div className="lg:flex gap-5">
         <FormikFormSelect
           name={LOCATION_FIELDS.TAXONOMY_CODE_ID.name}
           label={LOCATION_FIELDS.TAXONOMY_CODE_ID.label}

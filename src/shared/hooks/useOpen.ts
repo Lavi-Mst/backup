@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export const useOpen = () => {
+const useOpen = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false)
 
   function openModal() {
@@ -22,3 +22,5 @@ export const useOpen = () => {
     toggle,
   }
 }
+
+export default useOpen

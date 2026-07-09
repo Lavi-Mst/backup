@@ -1,26 +1,18 @@
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
-import Button from '@/shared/ui/button/Button'
-import FormikFormInput from '@/shared/ui/form/FormikFormInput'
-import FormikFormSelect from '@/shared/ui/form/FormikFormSelect'
-import { useFormikContext } from 'formik'
-import type { FormValues, Suggestion } from '../types/location.type'
 import { memo } from 'react'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import { useAppSelector } from '@/shared/hooks/hook'
-
-type SelectedPlace = {
-  item: Suggestion
-  type: 'facility' | 'taxonomy'
-}
-
-interface FacilityServiceLocationInformationProps {
-  onNext: () => void
-  onPrev: () => void
-  fetchAddressList: Suggestion[]
-  showList: boolean
-  onSelectPlace: (data: SelectedPlace) => Promise<void>
-  setLocationSearchTerm: (arg: string) => void
-}
+import { useFormikContext } from 'formik'
+import type {
+  FacilityServiceLocationInformationProps,
+  FormValues,
+} from '../types/location.type'
+import { LOCATION_FIELDS } from '../constants/fields.constant'
+import {
+  Button,
+  FormikFormInput,
+  FormikFormSelect,
+  LENGTH_CONSTANT,
+  PageHeader,
+  useAppSelector,
+} from '@/shared'
 
 const FacilityServiceLocationInformation = ({
   onNext,
@@ -47,10 +39,10 @@ const FacilityServiceLocationInformation = ({
       {/* Facility Type + NPI */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <FormikFormSelect
-          name="facilityId"
-          label="Facility type"
-          Required
-          placeholder="Select Facility type"
+          name={LOCATION_FIELDS.FACILITY_ID.name}
+          label={LOCATION_FIELDS.FACILITY_ID.label}
+          Required={LOCATION_FIELDS.FACILITY_ID.required}
+          placeholder={`Select ${LOCATION_FIELDS.FACILITY_ID.label}`}
           className="h-8 !rounded-full"
           options={
             facility?.map((item: { title: string; id: string; code: string }) => ({
@@ -63,37 +55,37 @@ const FacilityServiceLocationInformation = ({
         />
 
         <FormikFormInput
-          name="facilityNpiNumber"
-          label="Facility NPI Number"
+          name={LOCATION_FIELDS.FACILITY_NPI_NUMBER.name}
+          label={LOCATION_FIELDS.FACILITY_NPI_NUMBER.label}
           trim
-          Required
+          Required={LOCATION_FIELDS.FACILITY_NPI_NUMBER.required}
           filterType="number"
           maxLength={LENGTH_CONSTANT.LIMIT.NPI_NO}
           className="h-8 !rounded-full"
-          placeholder="Enter"
+          placeholder={`Enter ${LOCATION_FIELDS.FACILITY_NPI_NUMBER.label}`}
         />
       </div>
       {/* Facility Name */}
       <FormikFormInput
-        name="facilityName"
-        label="Facility Name"
+        name={LOCATION_FIELDS.FACILITY_NAME.name}
+        label={LOCATION_FIELDS.FACILITY_NAME.label}
         trim
-        Required
+        Required={LOCATION_FIELDS.FACILITY_NAME.required}
         toolTip={'(Name of Business)'}
         maxLength={LENGTH_CONSTANT.LIMIT.FACILITY_NAME}
         className="h-8 !rounded-full"
-        placeholder="Enter Facility Name"
+        placeholder={`Enter ${LOCATION_FIELDS.FACILITY_NAME.label}`}
       />
 
       {/* Location */}
       <FormikFormInput
-        name="facilityAddress"
-        label="Location"
+        name={LOCATION_FIELDS.FACILITY_ADDRESS.name}
+        label={LOCATION_FIELDS.FACILITY_ADDRESS.label}
         trim
-        Required
+        Required={LOCATION_FIELDS.FACILITY_ADDRESS.required}
         maxLength={LENGTH_CONSTANT.LIMIT.MAX_ADDRESS}
         className="h-8 !rounded-full"
-        placeholder="Enter Location"
+        placeholder={`Enter ${LOCATION_FIELDS.FACILITY_ADDRESS.label}`}
         onChange={(value) => setLocationSearchTerm(value)}
       />
       {showList && (
@@ -119,19 +111,19 @@ const FacilityServiceLocationInformation = ({
       {/* Apt  */}
       <div className=" grid grid-cols-1 lg:grid-cols-2 gap-5">
         <FormikFormInput
-          name="facilityAddressApt"
-          label="Apt/Unit"
+          name={LOCATION_FIELDS.FACILITY_ADDRESS_APT.name}
+          label={LOCATION_FIELDS.FACILITY_ADDRESS_APT.label}
           trim
           maxLength={LENGTH_CONSTANT.LIMIT.MAX_APT_UNIT}
           className="h-8 !rounded-full"
-          placeholder="Enter Apt/Unit"
+          placeholder={`Enter ${LOCATION_FIELDS.FACILITY_ADDRESS_APT.label}`}
         />
         {/* Country */}
         <FormikFormSelect
-          name="facilityCountryId"
-          label="Country"
-          Required
-          placeholder="Select Country"
+          name={LOCATION_FIELDS.FACILITY_COUNTRY_ID.name}
+          label={LOCATION_FIELDS.FACILITY_COUNTRY_ID.label}
+          Required={LOCATION_FIELDS.FACILITY_COUNTRY_ID.required}
+          placeholder={`Select ${LOCATION_FIELDS.FACILITY_COUNTRY_ID.label}`}
           className="h-8 !rounded-full"
           options={
             country?.map((state: { title: string; id: string }) => ({
@@ -145,20 +137,20 @@ const FacilityServiceLocationInformation = ({
       {/* City + State + ZIP */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <FormikFormInput
-          name="facilityCity"
-          label="City"
+          name={LOCATION_FIELDS.FACILITY_CITY.name}
+          label={LOCATION_FIELDS.FACILITY_CITY.label}
           trim
-          Required
+          Required={LOCATION_FIELDS.FACILITY_CITY.required}
           className="h-8 !rounded-full"
           maxLength={LENGTH_CONSTANT.LIMIT.MAX_CITY}
-          placeholder="Enter City"
+          placeholder={`Enter ${LOCATION_FIELDS.FACILITY_CITY.label}`}
         />
 
         <FormikFormSelect
-          name="facilityStateId"
-          label="State"
-          placeholder="Select State"
-          Required
+          name={LOCATION_FIELDS.FACILITY_STATE_ID.name}
+          label={LOCATION_FIELDS.FACILITY_STATE_ID.label}
+          placeholder={`Select ${LOCATION_FIELDS.FACILITY_STATE_ID.label}`}
+          Required={LOCATION_FIELDS.FACILITY_STATE_ID.required}
           className="h-8 !rounded-full"
           options={
             state?.map((state: { title: string; id: string }) => ({
@@ -169,14 +161,14 @@ const FacilityServiceLocationInformation = ({
         />
 
         <FormikFormInput
-          name="facilityZipCode"
-          label="ZIP Code"
+          name={LOCATION_FIELDS.FACILITY_ZIP_CODE.name}
+          label={LOCATION_FIELDS.FACILITY_ZIP_CODE.label}
           trim
-          Required
+          Required={LOCATION_FIELDS.FACILITY_ZIP_CODE.required}
           filterType="number"
           maxLength={LENGTH_CONSTANT.LIMIT.ZIP_CODE}
           className="h-8 !rounded-full"
-          placeholder="Enter Zip Code"
+          placeholder={`Enter ${LOCATION_FIELDS.FACILITY_ZIP_CODE.label}`}
         />
       </div>
 

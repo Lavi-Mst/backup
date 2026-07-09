@@ -1,10 +1,10 @@
-import { useAppSelector } from '@/shared/hooks/hook'
 import LoginForm from '../components/LoginForm'
 import OtpForm from '../components/OtpForm'
 import ForgotPasswordForm from '../components/ForgotPasswordForm'
 import type { AuthStep } from '../types/auth.type'
 import type { JSX } from 'react'
 import RestPasswordForm from '../components/RestPasswordForm'
+import { useAppSelector } from '@/shared'
 
 const authComponentMap: Record<AuthStep, JSX.Element> = {
   login: <LoginForm />,

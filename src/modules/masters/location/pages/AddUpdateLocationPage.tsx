@@ -1,12 +1,7 @@
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import GeneralOfficeInformation from '../components/GeneralOfficeInformation'
-import useMediaQuery from '@/shared/hooks/useMediaQuery'
-import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
-import { steps } from '../constants/steps.constant'
 import { useEffect, useState } from 'react'
-import { decryptId } from '@/shared/utils/crypto'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
+import GeneralOfficeInformation from '../components/GeneralOfficeInformation'
+import { steps } from '../constants/steps.constant'
 import {
   initialValues,
   type FormValues,
@@ -15,10 +10,7 @@ import {
 } from '../types/location.type'
 import { Formik, type FormikProps } from 'formik'
 import { stepFields, stepSchemas } from '../validation/location.validation'
-import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
-import { cleanPayload } from '@/shared/utils/cleanPayload'
 import FacilityServiceLocationInformation from '../components/FacilityServiceLocationInformation'
-import useAddressSearch from '@/shared/hooks/useAddressSearch'
 import BillingProviderInformation from '../components/BillingProviderInformation'
 import {
   fetchLocationById,
@@ -26,19 +18,32 @@ import {
   locationCreateUpdateThunk,
   locationGetById,
 } from '../features/location.thunk'
-import formatLocationData from '@/shared/utils/formatLocationData'
 import { ROUTES } from '@/routes/route.constant'
 import { mapApiToForm } from '../utils/locationMapper'
+import { LOCATION_FIELDS } from '../constants/fields.constant'
+import {
+  cleanPayload,
+  decryptId,
+  formatLocationData,
+  PageHeader,
+  SidebarStepper,
+  useAddressSearch,
+  useAppDispatch,
+  useAppSelector,
+  useMediaQuery,
+  MobileStepper,
+} from '@/shared'
+import LocationFormValidation from '../validation/LocationFormValidation'
 
 type StepApi = (
   values: Partial<FormValues>,
   formik: FormikProps<FormValues>,
 ) => Promise<void>
+
 const AddUpdateLocationPage = () => {
   const { id } = useParams<{ id?: string }>()
   const [step, setStep] = useState(0)
   const navigate = useNavigate()
-
   const dispatch = useAppDispatch()
   const DEFAULT_ID = '00000000-0000-0000-0000-000000000000'
   const locationParamsId = id ? decryptId(id) : undefined
@@ -74,31 +79,31 @@ const AddUpdateLocationPage = () => {
     //step1: GeneralOfficeInformation
     async (values, formik) => {
       const payload = cleanPayload({
-        id: locationId,
-        taxId: values.taxId,
-        description: values.description,
-        endTime: values.endTime,
-        ext: values.ext,
-        name: values.name,
-        phoneNo: values.phoneNo,
-        startTime: values.startTime,
-        completionStep: '1',
+        [LOCATION_FIELDS.ID.name]: locationId,
+        [LOCATION_FIELDS.TAX_ID.name]: values.taxId,
+        [LOCATION_FIELDS.DESCRIPTION.name]: values.description,
+        [LOCATION_FIELDS.END_TIME.name]: values.endTime,
+        [LOCATION_FIELDS.EXT.name]: values.ext,
+        [LOCATION_FIELDS.NAME.name]: values.name,
+        [LOCATION_FIELDS.PHONE.name]: values.phoneNo,
+        [LOCATION_FIELDS.START_TIME.name]: values.startTime,
+        [LOCATION_FIELDS.COMPLETION_STEP.name]: '1',
       })
       await updateLocationAndForm(payload, formik, 1)
     },
     async (values, formik) => {
       const payload = cleanPayload({
-        id: locationId,
-        facilityId: values.facilityId,
-        facilityNpiNumber: values.facilityNpiNumber,
-        facilityName: values.facilityName,
-        facilityAddress: values.facilityAddress,
-        facilityAddressApt: values.facilityAddressApt,
-        facilityCountryId: values.facilityCountryId,
-        facilityCity: values.facilityCity,
-        facilityStateId: values.facilityStateId,
-        facilityZipCode: values.facilityZipCode,
-        completionStep: '2',
+        [LOCATION_FIELDS.ID.name]: locationId,
+        [LOCATION_FIELDS.FACILITY_ID.name]: values.facilityId,
+        [LOCATION_FIELDS.FACILITY_NPI_NUMBER.name]: values.facilityNpiNumber,
+        [LOCATION_FIELDS.FACILITY_NAME.name]: values.facilityName,
+        [LOCATION_FIELDS.FACILITY_ADDRESS.name]: values.facilityAddress,
+        [LOCATION_FIELDS.FACILITY_ADDRESS_APT.name]: values.facilityAddressApt,
+        [LOCATION_FIELDS.FACILITY_COUNTRY_ID.name]: values.facilityCountryId,
+        [LOCATION_FIELDS.FACILITY_CITY.name]: values.facilityCity,
+        [LOCATION_FIELDS.FACILITY_STATE_ID.name]: values.facilityStateId,
+        [LOCATION_FIELDS.FACILITY_ZIP_CODE.name]: values.facilityZipCode,
+        [LOCATION_FIELDS.COMPLETION_STEP.name]: '2',
       })
       await updateLocationAndForm(payload, formik, 2)
     },
@@ -109,18 +114,18 @@ const AddUpdateLocationPage = () => {
           item.code?.toLowerCase().includes('other'),
       )
       const payload = {
-        id: locationId,
-        taxonomyCodeId: values.taxonomyCodeId?.value,
-        billingProviderTaxonomyCode: existingTaxonomyCode
+        [LOCATION_FIELDS.ID.name]: locationId,
+        [LOCATION_FIELDS.TAXONOMY_CODE_ID.name]: values.taxonomyCodeId?.value,
+        [LOCATION_FIELDS.BILLING_PROVIDER_TAXONOMY_CODE.name]: existingTaxonomyCode
           ? values.billingProviderTaxonomyCode
           : null,
-        billingNpiNumber: values.billingNpiNumber,
-        billingAddress: values.billingAddress,
-        billingAddressApt: values.billingAddressApt,
-        billingCountryId: values.billingCountryId,
-        billingCity: values.billingCity,
-        billingStateId: values.billingStateId,
-        billingZipCode: values.billingZipCode,
+        [LOCATION_FIELDS.BILLING_NPI_NUMBER.name]: values.billingNpiNumber,
+        [LOCATION_FIELDS.BILLING_ADDRESS.name]: values.billingAddress,
+        [LOCATION_FIELDS.BILLING_ADDRESS_APT.name]: values.billingAddressApt,
+        [LOCATION_FIELDS.BILLING_COUNTRY_ID.name]: values.billingCountryId,
+        [LOCATION_FIELDS.BILLING_CITY.name]: values.billingCity,
+        [LOCATION_FIELDS.BILLING_STATE_ID.name]: values.billingStateId,
+        [LOCATION_FIELDS.BILLING_ZIP_CODE.name]: values.billingZipCode,
       }
       await updateLocationAndForm(payload, formik, 3)
     },
@@ -165,6 +170,7 @@ const AddUpdateLocationPage = () => {
       onSubmit={() => {}}
     >
       {(formik) => {
+        console.log('formik', formik)
         const handleSetSearchPlace = async ({
           item,
           type,
@@ -203,19 +209,19 @@ const AddUpdateLocationPage = () => {
             const countryId = countryData?.id
 
             if (type === 'facility') {
-              formik.setFieldValue('facilityAddress', address)
-              formik.setFieldValue('facilityZipCode', zipCode)
-              formik.setFieldValue('facilityCountryId', countryId)
-              formik.setFieldValue('facilityStateId', stateId)
-              formik.setFieldValue('facilityCity', city)
+              formik.setFieldValue(LOCATION_FIELDS.FACILITY_ADDRESS.name, address)
+              formik.setFieldValue(LOCATION_FIELDS.FACILITY_ZIP_CODE.name, zipCode)
+              formik.setFieldValue(LOCATION_FIELDS.FACILITY_COUNTRY_ID.name, countryId)
+              formik.setFieldValue(LOCATION_FIELDS.FACILITY_STATE_ID.name, stateId)
+              formik.setFieldValue(LOCATION_FIELDS.FACILITY_CITY.name, city)
             }
 
             if (type === 'taxonomy') {
-              formik.setFieldValue('billingAddress', address)
-              formik.setFieldValue('billingZipCode', zipCode)
-              formik.setFieldValue('billingCountryId', countryId)
-              formik.setFieldValue('billingStateId', stateId)
-              formik.setFieldValue('billingCity', city)
+              formik.setFieldValue(LOCATION_FIELDS.BILLING_ADDRESS.name, address)
+              formik.setFieldValue(LOCATION_FIELDS.BILLING_ZIP_CODE.name, zipCode)
+              formik.setFieldValue(LOCATION_FIELDS.BILLING_COUNTRY_ID.name, countryId)
+              formik.setFieldValue(LOCATION_FIELDS.BILLING_STATE_ID.name, stateId)
+              formik.setFieldValue(LOCATION_FIELDS.BILLING_CITY.name, city)
             }
           } catch (error) {
             console.error('Failed to fetch location:', error)
@@ -232,6 +238,16 @@ const AddUpdateLocationPage = () => {
             currentFields.forEach((field) => {
               formik.setFieldTouched(field as keyof FormValues, true)
             })
+            return
+          }
+
+          const existingErrors = formik.status?.existingErrors ?? {}
+          const hasExistingErrors = currentFields.some((field) => !!existingErrors[field])
+
+          if (hasExistingErrors) {
+            currentFields.forEach((field) =>
+              formik.setFieldTouched(field as keyof FormValues, true, false),
+            )
             return
           }
           const stepValues = Object.fromEntries(
@@ -278,7 +294,13 @@ const AddUpdateLocationPage = () => {
         }
 
         return (
-          <div className="">
+          <div>
+            <LocationFormValidation
+              step={step}
+              initialValues={formInitialValues}
+              isEdit={Boolean(locationParamsId)}
+              values={formik.values}
+            />
             <PageHeader
               title={locationParamsId ? 'Update Location' : 'Add Location'}
               titleClassName="text-2xl font-semibold"

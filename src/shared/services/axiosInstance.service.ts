@@ -1,10 +1,9 @@
 import axios from 'axios'
-import { ENV } from '../constants/env'
-import { showToast } from './toast.service'
+import ENV from '../constants/env'
+import showToast from './toast.service'
 
 let accessToken: string | null = null
 let onUnauthorized: (() => void) | null = null
-// let refreshToken: (() => void) | null = null
 let refreshToken: (() => Promise<string>) | null = null
 
 export const setAccessToken = (token: string | null) => {
@@ -15,9 +14,6 @@ export const setUnauthorizedHandler = (handler: () => void) => {
   onUnauthorized = handler
 }
 
-// export const setRefreshAccessToken = (handler: () => void) => {
-//   refreshToken = handler
-// }
 export const setRefreshAccessToken = (handler: () => Promise<string>) => {
   refreshToken = handler
 }
@@ -86,27 +82,6 @@ axiosInstance.interceptors.response.use(
 
     return response
   },
-  // async (error) => {
-  //   if (!error.response) {
-  //     showToast('Network error. Please check your internet connection.', 'error')
-  //     return Promise.reject(error)
-  //   }
-  //   const message =
-  //     error.response?.data?.message ||
-  //     error.response?.data?.error ||
-  //     'Something went wrong'
-  //   const isTokenExpired = error.response?.data?.data?.tokenExpired
-
-  //   if (error.response?.status && message) {
-  //     showToast(message, 'error')
-  //     if (isTokenExpired) {
-  //       refreshToken?.()
-  //     } else if (error.response?.status === 401) {
-  //       onUnauthorized?.()
-  //     }
-  //   }
-  //   return Promise.reject(error)
-  // },
   async (error) => {
     if (!error.response) {
       showToast('Network error. Please check your internet connection.', 'error')
@@ -150,7 +125,6 @@ axiosInstance.interceptors.response.use(
 
         processQueue(null, newAccessToken)
 
-        // originalRequest.headers.Authorization = `Bearer ${newAccessToken}`
         originalRequest.headers = {
           ...originalRequest.headers,
           Authorization: `Bearer ${newAccessToken}`,

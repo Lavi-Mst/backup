@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useDebounce } from './useDebounce'
+import useDebounce from './useDebounce'
 import { useAppDispatch } from './hook'
 import { fetchPlaceSuggestions } from '@/modules/masters/location/features/location.thunk'
 import type {

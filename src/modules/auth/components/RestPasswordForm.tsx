@@ -1,13 +1,8 @@
-import FormProvider from '@/shared/ui/form/FormProvider'
-import FormInput from '@/shared/ui/form/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import AuthForm from './AuthFormLayout'
 import { lockIcon, rightPhoto } from '@/assets'
 import { passwordSchema } from '../validation/authSchema'
 import { useLocation, useNavigate } from 'react-router-dom'
-import PasswordRequirements from '@/shared/utils/passwordRequired/password-required'
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { clearAuthState } from '../features/auth.slice'
 import { firstTimeChangePassThunk, restPassThunk } from '../features/auth.thunk'
 import type {
@@ -15,6 +10,14 @@ import type {
   FirstTimeChangePassPayload,
 } from '../types/auth.type'
 import { ROUTES } from '@/routes/route.constant'
+import {
+  FormInput,
+  FormProvider,
+  LENGTH_CONSTANT,
+  useAppDispatch,
+  useAppSelector,
+  PasswordRequirements,
+} from '@/shared'
 
 function RestPasswordForm({ isFirstTimeLogin }: { isFirstTimeLogin: boolean }) {
   const dispatch = useAppDispatch()

@@ -1,13 +1,15 @@
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import useMediaQuery from '@/shared/hooks/useMediaQuery'
-import SidebarStepper from '@/shared/ui/sideStepper/SidebarStepper'
 import { useEffect, useState } from 'react'
-import { decryptId } from '@/shared/utils/crypto'
 import { useNavigate, useParams } from 'react-router-dom'
-import { useAppDispatch } from '@/shared/hooks/hook'
 import { Formik, type FormikProps } from 'formik'
-import MobileStepper from '@/shared/ui/mobileStepper/MobileSideBar'
-import { cleanPayload } from '@/shared/utils/cleanPayload'
+import {
+  cleanPayload,
+  decryptId,
+  MobileStepper,
+  PageHeader,
+  SidebarStepper,
+  useAppDispatch,
+  useMediaQuery,
+} from '@/shared'
 import RoleForm from '../components/RoleForm'
 import { initialValues, type RolesI } from '../types/role.type'
 import { stepFields, stepSchemas } from '../validation/roleSchema'
@@ -16,6 +18,7 @@ import { roleCreateThunk, roleGetById, roleUpdateThunk } from '../features/role.
 import { ROLE_FIELDS } from '../constants/fields.constant'
 import { ROUTES } from '@/routes/route.constant'
 import { mapApiToForm } from '../utils/roleMapper'
+import RoleFormValidation from '../validation/RoleFormValidation'
 
 type StepApi = (values: Partial<RolesI>, formik: FormikProps<RolesI>) => Promise<void>
 const AddUpdateRolePage = () => {
@@ -88,6 +91,16 @@ const AddUpdateRolePage = () => {
             })
             return
           }
+
+          const existingErrors = formik.status?.existingErrors ?? {}
+          const hasExistingErrors = currentFields.some((field) => !!existingErrors[field])
+
+          if (hasExistingErrors) {
+            currentFields.forEach((field) =>
+              formik.setFieldTouched(field as keyof RolesI, true, false),
+            )
+            return
+          }
           const stepValues = Object.fromEntries(
             currentFields.map((field) => [field, formik.values[field as keyof RolesI]]),
           ) as Partial<RolesI>
@@ -108,6 +121,12 @@ const AddUpdateRolePage = () => {
 
         return (
           <div>
+            <RoleFormValidation
+              step={step}
+              initialValues={formInitialValues}
+              isEdit={Boolean(roleParamsId)}
+              values={formik.values}
+            />
             <PageHeader
               title="Add Role"
               titleClassName="text-2xl font-semibold"

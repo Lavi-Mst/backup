@@ -12,7 +12,6 @@ export const ROLE_FIELDS = {
   DESCRIPTION: {
     name: 'description',
     label: 'Description',
-    required: false,
   },
   IS_ACTIVE: {
     name: 'isActive',

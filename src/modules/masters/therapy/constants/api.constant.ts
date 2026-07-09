@@ -1,4 +1,4 @@
-import { BASE_AGENCY_URL } from '@/shared/constants/common.constant'
+import { BASE_AGENCY_URL } from '@/shared'
 
 export const MASTER_THERAPY_API = {
   GET_ALL_THERAPY: `${BASE_AGENCY_URL}/therapy/getAllTherapies`,

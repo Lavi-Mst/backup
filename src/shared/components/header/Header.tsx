@@ -4,12 +4,15 @@ import SettingsIcon from '@/assets/svgComponents/SettingSvg'
 import UserProfileIcon from '@/assets/svgComponents/UserProfileSvg'
 import { clearAuthState } from '@/modules/auth/features/auth.slice'
 import { logoutThunk } from '@/modules/auth/features/auth.thunk'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
-import { useOpen } from '@/shared/hooks/useOpen'
-import Button from '@/shared/ui/button/Button'
-import Loader from '@/shared/ui/loader/Loader'
-import ChangePasswordModal from '@/shared/ui/modal/ChangePasswordModal'
-import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
+import {
+  Button,
+  ChangePasswordModal,
+  ConfirmationModal,
+  Loader,
+  useAppDispatch,
+  useAppSelector,
+  useOpen,
+} from '@/shared'
 import { useEffect, useRef, useState } from 'react'
 
 interface HeaderProps {

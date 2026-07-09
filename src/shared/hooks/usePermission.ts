@@ -11,7 +11,7 @@ type PermissionMap = Map<string, Map<string, Set<string>>>
 
 const normalize = (value: string) => value.trim().toLowerCase()
 
-export const usePermission = () => {
+const usePermission = () => {
   const permissions = useAppSelector((state) => state.auth?.data?.role?.permissions)
 
   const permissionMap = useMemo<PermissionMap>(() => {
@@ -63,3 +63,5 @@ export const usePermission = () => {
     hasActionAccess,
   }
 }
+
+export default usePermission

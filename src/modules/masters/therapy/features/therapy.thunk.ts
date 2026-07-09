@@ -1,10 +1,9 @@
-import { apiClient } from '@/shared/services/apiClient.service'
-import type { ApiErrorI, ApiResponseI } from '@/shared/types/api.type'
+import axios from 'axios'
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import type { AxiosError } from 'axios'
-import axios from 'axios'
 import { MASTER_THERAPY_API } from '../constants/api.constant'
-import { buildQueryParams } from '@/shared/utils/cleanPayload'
+import { apiClient, buildQueryParams } from '@/shared'
+import type { ApiErrorI, ApiResponseI } from '@/shared'
 import type {
   GetTherapyListPayload,
   TherapyI,

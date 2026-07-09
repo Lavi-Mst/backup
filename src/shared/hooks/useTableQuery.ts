@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 type SortOrder = 'asc' | 'desc'
 
-export const useTableQuery = () => {
+const useTableQuery = () => {
   const [query, setQuery] = useState({
     search: '',
     page: 1,
@@ -53,3 +53,5 @@ export const useTableQuery = () => {
     setLimit,
   }
 }
+
+export default useTableQuery

@@ -1,7 +1,6 @@
 import { combineReducers } from '@reduxjs/toolkit'
 import { persistReducer } from 'redux-persist'
 import { encryptTransform } from 'redux-persist-transform-encrypt'
-import { ENV } from '@/shared/constants/env'
 import { storage } from './storage'
 import AuthReducer from '@modules/auth/features/auth.slice'
 import DashboardReducer from '@modules/dashboard/features/dashboard.slice'
@@ -10,6 +9,7 @@ import MasterLocationReducer from '@/modules/masters/location/features/location.
 import MasterTherapyReducer from '@/modules/masters/therapy/features/therapy.slice'
 import MasterTherapyRoomsReducer from '@/modules/masters/therapyRooms/features/therapyRooms.slice'
 import MasterRole from '@/modules/masters/role/features/role.slice'
+import { ENV } from '@/shared'
 
 const encrypt = encryptTransform({
   secretKey: ENV.SECRET_KEY ?? 'agency-pfp-key',

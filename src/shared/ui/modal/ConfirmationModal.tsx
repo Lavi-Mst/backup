@@ -31,12 +31,12 @@ const ConfirmationModal = ({
       onClose={closeModal}
       title={title}
       showCloseIcon={showCloseIcon}
-      childClassName="mt-0"
+      childClassName="mt-1"
       mobileBottomSheet={true}
     >
       <p>{text}</p>
 
-      <div className={`mt-4 flex justify-${align} gap-2`}>
+      <div className={`pt-3 flex justify-${align} gap-2`}>
         <Button
           onClick={() => {
             if (onCancel) {

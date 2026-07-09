@@ -1,15 +1,11 @@
-import FormProvider from '@/shared/ui/form/FormProvider'
-import FormInput from '@/shared/ui/form/FormInput'
 import { yupResolver } from '@hookform/resolvers/yup'
 import AuthForm from './AuthFormLayout'
 import { rightPhoto } from '@/assets'
 import { loginSchema } from '../validation/authSchema'
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
-import { useAppDispatch } from '@/shared/hooks/hook'
 import { setAuthStep } from '../features/auth.slice'
 import { loginThunk } from '../features/auth.thunk'
 import type { LoginPayload } from '../types/auth.type'
-import { ENV } from '@/shared/constants/env'
+import { ENV, FormInput, FormProvider, LENGTH_CONSTANT, useAppDispatch } from '@/shared'
 
 const LoginForm = () => {
   const dispatch = useAppDispatch()

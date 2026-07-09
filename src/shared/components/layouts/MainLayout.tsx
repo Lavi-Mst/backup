@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import MobileMenu from '../sidebar/MobileMenu'
 import Sidebar from '../sidebar/Sidebar'
 import Header from '../header/Header'
-import { useOpen } from '@/shared/hooks/useOpen'
+import { useOpen } from '@/shared'
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const {

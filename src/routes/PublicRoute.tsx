@@ -1,6 +1,6 @@
-import { useAppSelector } from '@/shared/hooks/hook'
 import { Navigate } from 'react-router-dom'
 import { ROUTES } from './route.constant'
+import { useAppSelector } from '@/shared'
 
 const PublicRoute = ({ children }: { children: React.ReactNode }) => {
   const state = useAppSelector((state) => state.auth?.data)

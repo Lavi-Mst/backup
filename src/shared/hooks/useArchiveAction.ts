@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import type { AsyncThunk } from '@reduxjs/toolkit'
-
-import { useOpen } from '@/shared/hooks/useOpen'
-import { useAppDispatch } from '@/shared/hooks/hook'
+import useOpen from './useOpen'
+import { useAppDispatch } from './hook'
 
 interface ArchiveItem {
   id: string
@@ -19,14 +18,12 @@ interface Props<TResponse extends { statusCode: number }> {
   onSuccess?: (response: TResponse) => void
 }
 
-export const useArchiveAction = <TResponse extends { statusCode: number }>({
+const useArchiveAction = <TResponse extends { statusCode: number }>({
   archiveThunk,
   onSuccess,
 }: Props<TResponse>) => {
   const dispatch = useAppDispatch()
-
   const [archiveData, setArchiveData] = useState<ArchiveItem | null>(null)
-
   const { isOpen, openModal, closeModal } = useOpen()
 
   const openArchiveModal = (id: string, isArchived: boolean) => {
@@ -59,3 +56,5 @@ export const useArchiveAction = <TResponse extends { statusCode: number }>({
     handleArchiveToggle,
   }
 }
+
+export default useArchiveAction

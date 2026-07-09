@@ -20,6 +20,8 @@
       "@constants/*": ["./src/shared/constants/*"],
       "@hooks/*": ["./src/shared/hooks/*"],
       "@services/*": ["./src/shared/services/*"],
+      "@types/*": ["./src/shared/types/*"],
+      "@ui/*": ["./src/shared/ui/*"],
       "@utils/*": ["./src/shared/utils/*"]
     },
 

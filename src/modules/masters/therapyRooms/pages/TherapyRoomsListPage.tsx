@@ -1,31 +1,35 @@
 import { useNavigate } from 'react-router-dom'
 import { archive, noData, pencilEdit } from '@/assets'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import { useTableQuery } from '@/shared/hooks/useTableQuery'
-import Box from '@/shared/ui/card/Box'
-import Button from '@/shared/ui/button/Button'
-import Loader from '@/shared/ui/loader/Loader'
-import Pagination from '@/shared/ui/pagination/Pagination'
-import Table from '@/shared/ui/table/Table'
-import type { Column } from '@/shared/ui/table/table.types'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
-import InfoCard from '@/shared/ui/card/InfoCard'
 import { Plus } from 'lucide-react'
-import ConfirmationModal from '@/shared/ui/modal/ConfirmationModal'
-import TooltipText from '@/shared/components/tooltip/TooltipText'
 import {
   archiveUnarchiveTherapyRoomThunk,
   getAllTherapiesRoomThunk,
 } from '../features/therapyRooms.thunk'
-import { useDebounce } from '@/shared/hooks/useDebounce'
-import { useArchiveAction } from '@/shared/hooks/useArchiveAction'
 import { useEffect } from 'react'
-import { encryptId } from '@/shared/utils/crypto'
 import type { TherapyRoomsI } from '../types/therapyRooms.type'
 import { filterOptions, NoDataContent } from '../constants/constant'
-import { getBooleanFilterValue } from '@/shared/utils/filter'
-import NoData from '@/shared/ui/noData/NoData'
 import { ROUTES } from '@/routes/route.constant'
+import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
+import {
+  Box,
+  Button,
+  ConfirmationModal,
+  encryptId,
+  getBooleanFilterValue,
+  InfoCard,
+  Loader,
+  NoData,
+  PageHeader,
+  Pagination,
+  Table,
+  TooltipText,
+  useAppDispatch,
+  useAppSelector,
+  useArchiveAction,
+  useDebounce,
+  useTableQuery,
+  type Column,
+} from '@/shared'
 
 const TherapyRoomsListPage = () => {
   const navigate = useNavigate()
@@ -61,26 +65,36 @@ const TherapyRoomsListPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, query.page, query.filters, query.limit])
 
+  const handleNavigateAddUpdate = (mode: 'add' | 'update' = 'add', id?: string) => {
+    if (mode === 'add') {
+      navigate(ROUTES.MASTERS.THERAPY_ROOMS.ADD.path)
+    } else {
+      navigate(`${ROUTES.MASTERS.THERAPY_ROOMS.UPDATE.getPath(encryptId(id || ''))}`)
+    }
+  }
+
   const columns: Column<TherapyRoomsI>[] = [
     {
-      header: 'Room Name',
-      accessor: 'name',
+      header: THERAPY_ROOM_FIELDS.NAME.label,
+      accessor: THERAPY_ROOM_FIELDS.NAME.name,
       sortable: true,
-      render: (row) => <p className="text-black m-0">{row.name}</p>,
+      render: (row) => (
+        <p className="text-black m-0">{row[THERAPY_ROOM_FIELDS.NAME.name]}</p>
+      ),
     },
     {
-      header: 'Description',
-      accessor: 'description',
-      render: (row) => <TooltipText text={row.description} />,
+      header: THERAPY_ROOM_FIELDS.DESCRIPTION.label,
+      accessor: THERAPY_ROOM_FIELDS.DESCRIPTION.name,
+      render: (row) => <TooltipText text={row[THERAPY_ROOM_FIELDS.DESCRIPTION.name]} />,
     },
     {
-      header: 'Room Capacity',
-      accessor: 'capacity',
-      render: (row) => <TooltipText text={row?.capacity} />,
+      header: THERAPY_ROOM_FIELDS.CAPACITY.label,
+      accessor: THERAPY_ROOM_FIELDS.CAPACITY.name,
+      render: (row) => <TooltipText text={row?.[THERAPY_ROOM_FIELDS.CAPACITY.name]} />,
     },
     {
       header: 'Action',
-      accessor: 'id',
+      accessor: THERAPY_ROOM_FIELDS.ID.name,
       className: 'text-right',
       headerClassName: 'text-right',
       render: (row) => (
@@ -105,14 +119,6 @@ const TherapyRoomsListPage = () => {
       ),
     },
   ]
-
-  const handleNavigateAddUpdate = (mode: 'add' | 'update' = 'add', id?: string) => {
-    if (mode === 'add') {
-      navigate(ROUTES.MASTERS.THERAPY_ROOMS.ADD.path)
-    } else {
-      navigate(`${ROUTES.MASTERS.THERAPY_ROOMS.UPDATE.getPath(encryptId(id || ''))}`)
-    }
-  }
 
   return (
     <div className="min-h-[87vh]  flex flex-col">
@@ -156,24 +162,31 @@ const TherapyRoomsListPage = () => {
             data={therapyRoomList?.data || []}
             renderCard={(item) => (
               <InfoCard
-                title={item?.name}
-                description={item?.description}
+                title={item?.[THERAPY_ROOM_FIELDS.NAME.name]}
+                description={item?.[THERAPY_ROOM_FIELDS.DESCRIPTION.name]}
                 showDescription
                 fields={[
                   {
                     label: 'Capacity',
-                    value: item?.capacity,
+                    value: item?.[THERAPY_ROOM_FIELDS.CAPACITY.name],
                   },
                 ]}
                 actions={[
                   {
                     icon: pencilEdit,
-                    onClick: () => handleNavigateAddUpdate('update', item?.id),
+                    onClick: () =>
+                      handleNavigateAddUpdate(
+                        'update',
+                        item?.[THERAPY_ROOM_FIELDS.ID.name],
+                      ),
                   },
                   {
                     icon: archive,
                     onClick: () =>
-                      openArchiveModal(item?.id ?? '', item.isArchived ?? false),
+                      openArchiveModal(
+                        item?.[THERAPY_ROOM_FIELDS.ID.name] ?? '',
+                        item?.[THERAPY_ROOM_FIELDS.IS_ARCHIVED.name] ?? false,
+                      ),
                   },
                 ]}
               />

@@ -1,9 +1,7 @@
 import { useState, useEffect, type ReactNode } from 'react'
 import clsx from 'clsx'
-
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import type { IconPropsI } from '@/shared/types/svg.type'
-
+import type { IconPropsI } from '@/shared'
 
 interface Step {
   id: string
@@ -17,7 +15,7 @@ interface Props {
   steps: Step[]
   children: ReactNode
 }
-const MobileStepper = ({ currentStep, setStep, children, id,steps }: Props) => {
+const MobileStepper = ({ currentStep, setStep, children, id, steps }: Props) => {
   const [openIndex, setOpenIndex] = useState(currentStep)
 
   useEffect(() => {
@@ -46,7 +44,9 @@ const MobileStepper = ({ currentStep, setStep, children, id,steps }: Props) => {
               onClick={() => toggle(index)}
               className={clsx(
                 'flex justify-between items-center px-6 py-4 ',
-                canNavigate ? 'cursor-pointer' : 'cursor-not-allowed opacity-50 border-t-2',
+                canNavigate
+                  ? 'cursor-pointer'
+                  : 'cursor-not-allowed opacity-50 border-t-2',
                 isCurrent && 'bg-primary/10',
               )}
             >

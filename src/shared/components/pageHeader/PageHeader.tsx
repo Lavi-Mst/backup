@@ -1,15 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
-import { useOpen } from '@/shared/hooks/useOpen'
-import Button from '@/shared/ui/button/Button'
+import { Button, Input, LENGTH_CONSTANT, useOpen } from '@/shared'
 import { Search } from 'lucide-react'
 import type { PageHeaderPropsI } from './pageHeader.type'
-import Input from '@/shared/ui/input/Input'
 import { leftArrow } from '@/assets'
-
 import ActionsBtn from './ActionsBtn'
 import TooltipText from '../tooltip/TooltipText'
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
 const PageHeader: React.FC<PageHeaderPropsI> = ({
   title,
   breadcrumbs,
@@ -119,19 +115,6 @@ const PageHeader: React.FC<PageHeaderPropsI> = ({
             !showSearch && 'justify-end',
           )}
         >
-          {/* Desktop Search */}
-          {/* {showSearch && (
-            <div className="hidden md:block w-[320px] md:w-[240px] lg:w-[380px] min-w-[260px]">
-              <Input
-                value={searchValue}
-                onChange={(e) => onSearchChange?.(e.target.value)}
-                placeholder="Search"
-                className="h-[44px] w-full !rounded-[32px] !bg-gray-100 !text-black/80 !border-gray-100 placeholder:!text-black/80"
-                inputStartIcon={<Search size={14} className="text-black/80" />}
-              />
-            </div>
-          )} */}
-
           {showSearch && (
             <div
               className={clsx(

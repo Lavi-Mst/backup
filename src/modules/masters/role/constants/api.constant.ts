@@ -1,7 +1,4 @@
-import {
-  BASE_AGENCY_PERMISSION,
-  BASE_SUPER_ADMIN_PERMISSION,
-} from '@/shared/constants/common.constant'
+import { BASE_AGENCY_PERMISSION, BASE_SUPER_ADMIN_PERMISSION } from '@/shared'
 
 const Module = `role`
 

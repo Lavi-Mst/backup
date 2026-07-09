@@ -1,4 +1,4 @@
-import type { PaginationI } from '@/shared/types/api.type'
+import type { PaginationI } from '@/shared'
 import { THERAPY_ROOM_FIELDS } from '../constants/fields.constant'
 
 export interface MasterTherapyRoomsStateI {
@@ -34,4 +34,8 @@ export type GetTherapyRoomListPayload = {
   limit: number
   search?: string
   isActive?: boolean
+}
+
+export interface TherapyInformationProps {
+  onNext?: () => void
 }

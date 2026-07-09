@@ -9,13 +9,14 @@ export const THERAPY_FIELDS = {
     validationMsg: 'Please enter Therapy Name',
     required: true,
   },
-  TaxonomyCode: {
+  TAXONOMY_CODE_ID: {
     name: 'taxonomyCodeId',
     label: 'Taxonomy Code',
     validationMsg: 'Please enter Taxonomy Code',
     required: true,
   },
-  TaxonomyCodeOther: {
+
+  TAXONOMY_CODE_OTHER: {
     name: 'taxonomyCodeOther',
     label: 'Billing Provider Taxonomy Code',
     validationMsg: 'Please enter Billing Provider Taxonomy Code',

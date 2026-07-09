@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import type { DropdownProps } from './dropdown.types'
 import Checkbox from '../checkbox/Checkbox'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import { useOpen } from '@/shared/hooks/useOpen'
+import { useOpen } from '@/shared'
 
 const Dropdown = <T extends Record<string, unknown>>(props: DropdownProps<T>) => {
   const {
@@ -124,14 +124,10 @@ const Dropdown = <T extends Record<string, unknown>>(props: DropdownProps<T>) =>
 
   return (
     <div ref={containerRef} className="w-full  z-40 flex flex-col  relative">
-      <div className='flex '>
+      <div className="flex ">
         {label && <label className="text-xs font-medium">{label}</label>}
-         {Required && (
-            <span className="text-red-500 text-sm font-bold  mt-[1px] ">*</span>
-          )}
-
+        {Required && <span className="text-red-500 text-sm font-bold  mt-[1px] ">*</span>}
       </div>
-      
 
       <div
         onClick={() => !disabled && toggle()}

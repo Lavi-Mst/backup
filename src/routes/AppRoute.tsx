@@ -3,17 +3,18 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import PrivateRoute from './PrivateRoute'
 import PublicRoute from './PublicRoute'
 import { appRoutes } from './CombinedRoutes'
-import MainLayout from '@/shared/components/layouts/MainLayout'
-import Loader from '@/shared/ui/loader/Loader'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
-import {
-  setAccessToken,
-  setRefreshAccessToken,
-  setUnauthorizedHandler,
-} from '@/shared/services/axiosInstance.service'
 import { clearAuthState } from '@/modules/auth/features/auth.slice'
 import { refreshAccessToken } from '@/modules/auth/features/auth.thunk'
 import { ROUTES } from './route.constant'
+import {
+  Loader,
+  MainLayout,
+  setAccessToken,
+  setRefreshAccessToken,
+  setUnauthorizedHandler,
+  useAppDispatch,
+  useAppSelector,
+} from '@/shared'
 
 const NotFound = lazy(() => import('@/shared/components/notFound/NotFound'))
 const Unauthorized = lazy(() => import('@/shared/components/unAuthorized/UnAuthorized'))

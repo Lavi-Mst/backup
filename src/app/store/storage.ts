@@ -1,4 +1,4 @@
-import type { StorageTypeI } from '@/shared/types/redux.type'
+import type { StorageTypeI } from '@/shared'
 
 const createStorage = (): StorageTypeI => {
   if (typeof window === 'undefined') {

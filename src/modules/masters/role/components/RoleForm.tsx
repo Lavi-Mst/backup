@@ -1,21 +1,21 @@
 import { useFormikContext } from 'formik'
-import type { PermissionModuleI, RolesI } from '../types/role.type'
-import PageHeader from '@/shared/components/pageHeader/PageHeader'
-import FormikFormInput from '@/shared/ui/form/FormikFormInput'
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
-import Button from '@/shared/ui/button/Button'
+import type { PermissionModuleI, RoleFormProps, RolesI } from '../types/role.type'
 import { ROLE_FIELDS } from '../constants/fields.constant'
-import PermissionsSelector from '@/shared/components/permissionSelector/PermissionSelector'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
 import { useEffect } from 'react'
 import { getAllPermissionListing } from '../features/role.thunk'
-import CustomCheckbox from '@/shared/ui/form/CustomCheckBox'
-import Loader from '@/shared/ui/loader/Loader'
+import {
+  Button,
+  CustomCheckbox,
+  FormikFormInput,
+  LENGTH_CONSTANT,
+  Loader,
+  PageHeader,
+  useAppDispatch,
+  useAppSelector,
+  PermissionsSelector,
+} from '@/shared'
 
-interface TherapyInformationProps {
-  onNext?: () => void
-}
-const RoleForm = ({ onNext }: TherapyInformationProps) => {
+const RoleForm = ({ onNext }: RoleFormProps) => {
   const dispatch = useAppDispatch()
   const { permissionListing, roleGetById, loading } = useAppSelector(
     (state) => state.masterRole,
@@ -39,7 +39,7 @@ const RoleForm = ({ onNext }: TherapyInformationProps) => {
           name={ROLE_FIELDS.NAME.name}
           label={ROLE_FIELDS.NAME.label}
           trimStart
-          Required
+          Required={ROLE_FIELDS.NAME.required}
           maxLength={LENGTH_CONSTANT.LIMIT.MAX_NAME}
           placeholder={`Enter ${ROLE_FIELDS.NAME.label}`}
           className="h-8 !rounded-full"

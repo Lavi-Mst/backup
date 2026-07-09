@@ -1,4 +1,4 @@
-import type { IconPropsI } from '@/shared/types/svg.type'
+import type { IconPropsI } from '@/shared'
 
 const FacilityIcon: React.FC<IconPropsI> = ({
   width = 14,

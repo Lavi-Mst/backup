@@ -5,9 +5,7 @@ import Modal from './Modal'
 import { lockIcon } from '@/assets'
 import Button from '../button/Button'
 import * as yup from 'yup'
-import PasswordRequirements from '@/shared/utils/passwordRequired/password-required'
-import { useAppDispatch } from '@/shared/hooks/hook'
-import { LENGTH_CONSTANT } from '@/shared/constants/length_constant'
+import { LENGTH_CONSTANT, PasswordRequirements, useAppDispatch } from '@/shared'
 import { changePasswordThunk } from '@/modules/auth/features/auth.thunk'
 
 const validationSchema = yup.object({

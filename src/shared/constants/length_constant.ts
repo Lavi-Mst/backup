@@ -1,30 +1,32 @@
-export const LENGTH_CONSTANT = {
+const LENGTH_CONSTANT = {
   LIMIT: {
     MAX_PASSWORD: 30,
     MIN_PASSWORD: 16,
     MAX_EMAIL: 100,
     MAX_USERNAME: 50,
     OTP: 1,
-    ROLE_NAME:100,
+    ROLE_NAME: 100,
     MAX_NUMBER: 15,
     MAX_NAME: 100,
-    FACILITY_NAME:200,
+    FACILITY_NAME: 200,
     DESCRIPTION: 300,
     MAX_ADDRESS: 150,
-    MAX_CITY:50,
+    MAX_CITY: 50,
     MAX_APT_UNIT: 150,
     ZIP_CODE: 10,
-    NPI_NO:10,
+    NPI_NO: 10,
     PHONE: 10,
     FAX: 15,
-    TAX_ID:9,
-    EXT:10,
-    MAX_MSA:30,
-    MIN_LENGTH :3,
+    TAX_ID: 9,
+    EXT: 10,
+    MAX_MSA: 30,
+    MIN_LENGTH: 3,
     MAX_IMAGE_SIZE: 5,
-    SEARCH:100,
-    THERAPY_NAME:100,
-    TAXONOMY_CODE_OTHER:100,
-    TEXT_AREA_ROW:3
+    SEARCH: 100,
+    THERAPY_NAME: 100,
+    TAXONOMY_CODE_OTHER: 100,
+    TEXT_AREA_ROW: 3,
   },
-} as const 
+} as const
+
+export default LENGTH_CONSTANT

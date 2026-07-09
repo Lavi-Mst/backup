@@ -1,12 +1,17 @@
 import { clearAuthState } from '@/modules/auth/features/auth.slice'
-import MainLayout from '@/shared/components/layouts/MainLayout'
-import Unauthorized from '@/shared/components/unAuthorized/UnAuthorized'
-import type { ActionType, ModuleType, ScreenType } from '@/shared/constants/permissions'
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/hook'
-import { usePermission } from '@/shared/hooks/usePermission'
 import { useEffect } from 'react'
 import { Navigate } from 'react-router-dom'
 import { ROUTES } from './route.constant'
+import {
+  MainLayout,
+  UnAuthorized,
+  useAppDispatch,
+  useAppSelector,
+  usePermission,
+  type ActionType,
+  type ModuleType,
+  type ScreenType,
+} from '@/shared'
 
 type PermissionConfig = {
   module: ModuleType
@@ -43,7 +48,7 @@ const PrivateRoute = ({ children, permissions }: Props) => {
     if (!hasAccess) {
       return (
         <MainLayout>
-          <Unauthorized />
+          <UnAuthorized />
         </MainLayout>
       )
     }

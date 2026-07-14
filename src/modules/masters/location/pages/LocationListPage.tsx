@@ -204,14 +204,15 @@ const LocationListPage = () => {
               />
             )}
           />
-
-          <Pagination
-            currentPage={query.page}
-            totalPages={locationList?.pagination?.totalPages || 1}
-            onPageChange={setPage}
-            limit={query.limit}
-            onLimitChange={setLimit}
-          />
+          <div className="mt-3">
+            <Pagination
+              currentPage={query.page}
+              totalPages={locationList?.pagination?.totalPages || 1}
+              onPageChange={setPage}
+              limit={query.limit}
+              onLimitChange={setLimit}
+            />
+          </div>
         </>
       )}
       <ConfirmationModal

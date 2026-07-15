@@ -1,6 +1,7 @@
 import { useExistingFieldValidation } from '@/shared'
 import { LOCATION_FIELDS } from '../constants/fields.constant'
 import type { FormValues } from '../types/location.type'
+import { formatLabel } from '@/shared/utils/conversion'
 
 interface Props {
   step: number
@@ -24,7 +25,7 @@ const LocationFormValidation = ({ step, initialValues, isEdit, values }: Props) 
   useExistingFieldValidation<FormValues>({
     enabled: step === 1,
     module: 'Location',
-    field: LOCATION_FIELDS.FACILITY_NAME.name,
+    field: formatLabel(LOCATION_FIELDS.FACILITY_NAME.name),
     formikField: LOCATION_FIELDS.FACILITY_NAME.name,
     value: values?.[LOCATION_FIELDS.FACILITY_NAME.name],
     initialValue: initialValues?.[LOCATION_FIELDS.FACILITY_NAME.name],

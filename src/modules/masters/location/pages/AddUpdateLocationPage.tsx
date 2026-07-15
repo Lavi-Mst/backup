@@ -298,7 +298,7 @@ const AddUpdateLocationPage = () => {
             <LocationFormValidation
               step={step}
               initialValues={formInitialValues}
-              isEdit={Boolean(locationParamsId)}
+              isEdit={Boolean(locationId === DEFAULT_ID ? undefined : locationId)}
               values={formik.values}
             />
             <PageHeader

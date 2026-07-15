@@ -43,7 +43,7 @@ const BillingProviderInformation = ({
         />
       </div>
       {/* Facility Type + NPI */}
-      <div className="lg:flex gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-5">
         <FormikFormSelect
           name={LOCATION_FIELDS.TAXONOMY_CODE_ID.name}
           label={LOCATION_FIELDS.TAXONOMY_CODE_ID.label}
@@ -144,7 +144,7 @@ const BillingProviderInformation = ({
         />
       </div>
       {/* City + State + ZIP */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3 gap-5">
         <FormikFormInput
           name={LOCATION_FIELDS.BILLING_CITY.name}
           label={LOCATION_FIELDS.BILLING_CITY.label}
@@ -182,7 +182,8 @@ const BillingProviderInformation = ({
           disabled={!isValid && isSubmitting}
           type="button"
           btnStyle="Secondary"
-          className="h-8 w-full md:w-[120px]"
+          className="w-1/2 md:w-auto"
+          radius="pill"
           buttonText="Previous"
         />
         <Button
@@ -190,7 +191,8 @@ const BillingProviderInformation = ({
           disabled={!isValid && isSubmitting}
           type="button"
           btnStyle="Primary"
-          className="h-8 w-full md:w-[100px]"
+          className="w-1/2 md:w-auto"
+          radius="pill"
           buttonText="Next"
         />
       </div>

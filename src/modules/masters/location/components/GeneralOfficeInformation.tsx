@@ -18,7 +18,7 @@ const GeneralOfficeInformation = ({ onNext }: GeneralOfficeInformationProps) => 
       <div className="hidden gap-2 items-center md:flex">
         <PageHeader title="General Office Information" className="text-2xl" />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3 gap-5">
         <FormikFormInput
           name={LOCATION_FIELDS.TAX_ID.name}
           label={LOCATION_FIELDS.TAX_ID.label}
@@ -50,7 +50,7 @@ const GeneralOfficeInformation = ({ onNext }: GeneralOfficeInformationProps) => 
           placeholder={`Enter ${LOCATION_FIELDS.EXT.label}`}
         />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-5">
         <CustomTimePicker
           name={LOCATION_FIELDS.START_TIME.name}
           label={LOCATION_FIELDS.START_TIME.label}
@@ -88,8 +88,9 @@ const GeneralOfficeInformation = ({ onNext }: GeneralOfficeInformationProps) => 
           disabled={!isValid && isSubmitting}
           type="button"
           btnStyle="Primary"
-          className="h-12 w-28 !rounded-3xl"
+          radius="pill"
           buttonText="Next"
+          className="w-1/2 md:w-auto"
         />
       </div>
     </div>

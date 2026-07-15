@@ -19,6 +19,7 @@ import {
   useAppSelector,
   useMediaQuery,
 } from '@/shared'
+import TherapyFormValidation from '../validation/TherapyFormValidation'
 
 type StepApi = (
   values: Partial<FormValues>,
@@ -107,6 +108,15 @@ const AddUpdateTherapyPage = () => {
             })
             return
           }
+          const existingErrors = formik.status?.existingErrors ?? {}
+          const hasExistingErrors = currentFields.some((field) => !!existingErrors[field])
+
+          if (hasExistingErrors) {
+            currentFields.forEach((field) =>
+              formik.setFieldTouched(field as keyof FormValues, true, false),
+            )
+            return
+          }
           const stepValues = Object.fromEntries(
             currentFields.map((field) => [
               field,
@@ -129,7 +139,13 @@ const AddUpdateTherapyPage = () => {
         }
 
         return (
-          <div className="">
+          <div>
+            <TherapyFormValidation
+              step={step}
+              initialValues={formInitialValues}
+              isEdit={Boolean(therapyParamsId)}
+              values={formik.values}
+            />
             <PageHeader
               title={therapyParamsId ? 'Update Therapy' : 'Add Therapy'}
               titleClassName="text-2xl font-semibold"

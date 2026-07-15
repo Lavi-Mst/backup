@@ -123,7 +123,7 @@ const Dropdown = <T extends Record<string, unknown>>(props: DropdownProps<T>) =>
   }
 
   return (
-    <div ref={containerRef} className="w-full  z-40 flex flex-col  relative">
+    <div ref={containerRef} className="w-full flex flex-col  relative">
       <div className="flex ">
         {label && <label className="text-xs font-medium">{label}</label>}
         {Required && <span className="text-red-500 text-sm font-bold  mt-[1px] ">*</span>}
@@ -143,7 +143,7 @@ const Dropdown = <T extends Record<string, unknown>>(props: DropdownProps<T>) =>
       </div>
 
       {isOpen && (
-        <div className="absolute top-full mt-1 w-full bg-white border rounded-lg shadow-lg  ">
+        <div className="absolute top-full mt-1 w-full bg-white border rounded-lg shadow-lg z-40">
           {isSearchable && (
             <input
               value={currentSearch}

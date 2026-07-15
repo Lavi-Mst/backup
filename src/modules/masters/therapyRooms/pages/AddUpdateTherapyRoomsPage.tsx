@@ -21,6 +21,7 @@ import {
   useAppDispatch,
   useMediaQuery,
 } from '@/shared'
+import TherapyRoomsFormValidation from '../validation/TherapyRoomsFormValidation'
 
 type StepApi = (
   values: Partial<TherapyRoomsI>,
@@ -127,7 +128,13 @@ const AddUpdateTherapyRoomsPage = () => {
         }
 
         return (
-          <div className="">
+          <div>
+            <TherapyRoomsFormValidation
+              step={step}
+              initialValues={formInitialValues}
+              isEdit={Boolean(therapyParamsId)}
+              values={formik.values}
+            />
             <PageHeader
               title="Add Therapy Rooms"
               titleClassName="text-2xl font-semibold"

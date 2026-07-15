@@ -36,7 +36,7 @@ const FacilityServiceLocationInformation = ({
       </div>
 
       {/* Facility Type + NPI */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-5">
         <FormikFormSelect
           name={LOCATION_FIELDS.FACILITY_ID.name}
           label={LOCATION_FIELDS.FACILITY_ID.label}
@@ -134,7 +134,7 @@ const FacilityServiceLocationInformation = ({
       </div>
 
       {/* City + State + ZIP */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3 gap-5">
         <FormikFormInput
           name={LOCATION_FIELDS.FACILITY_CITY.name}
           label={LOCATION_FIELDS.FACILITY_CITY.label}
@@ -178,8 +178,9 @@ const FacilityServiceLocationInformation = ({
           disabled={!isValid && isSubmitting}
           type="button"
           btnStyle="Secondary"
-          className="h-8 w-full md:w-32"
+          radius="pill"
           buttonText="Previous"
+          className="w-1/2 md:w-auto"
         />
 
         <Button
@@ -187,8 +188,9 @@ const FacilityServiceLocationInformation = ({
           disabled={!isValid && isSubmitting}
           type="button"
           btnStyle="Primary"
-          className="h-8 w-full md:w-[100px]"
+          radius="pill"
           buttonText="Next"
+          className="w-1/2 md:w-auto"
         />
       </div>
     </div>

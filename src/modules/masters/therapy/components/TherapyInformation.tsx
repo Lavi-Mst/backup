@@ -32,7 +32,7 @@ const TherapyInformation = ({ onNext }: TherapyInformationProps) => {
         <PageHeader title="Therapy Information" className="text-2xl" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2  gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-5">
         <FormikFormInput
           name={THERAPY_FIELDS.NAME.name}
           label={THERAPY_FIELDS.NAME.label}
@@ -64,35 +64,33 @@ const TherapyInformation = ({ onNext }: TherapyInformationProps) => {
           }
         />
         {shouldShowTaxonomyField && (
-          <div className="md:col-span-2">
-            <FormikFormInput
-              name={THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name}
-              label={THERAPY_FIELDS.TAXONOMY_CODE_OTHER.label}
-              maxLength={LENGTH_CONSTANT.LIMIT.TAXONOMY_CODE_OTHER}
-              placeholder={`Enter ${THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name}`}
-              trim
-              Required
-              filterType="alphanumeric"
-              className="h-10 !rounded-full"
-            />
-          </div>
-        )}
-        <div className="md:col-span-2">
-          <FormikFormTextarea
-            name={THERAPY_FIELDS.DESCRIPTION.name}
-            placeholder={`Enter ${THERAPY_FIELDS.DESCRIPTION.name}`}
-            maxLength={LENGTH_CONSTANT.LIMIT.DESCRIPTION}
-            label={THERAPY_FIELDS.DESCRIPTION.label}
-            rows={LENGTH_CONSTANT.LIMIT.TEXT_AREA_ROW}
-            trimStart
+          <FormikFormInput
+            name={THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name}
+            label={THERAPY_FIELDS.TAXONOMY_CODE_OTHER.label}
+            maxLength={LENGTH_CONSTANT.LIMIT.TAXONOMY_CODE_OTHER}
+            placeholder={`Enter ${THERAPY_FIELDS.TAXONOMY_CODE_OTHER.name}`}
+            trim
+            Required
+            filterType="alphanumeric"
+            className="h-10 !rounded-full"
           />
-        </div>
-        <CustomCheckbox
-          checked={values.isActive}
-          label={THERAPY_FIELDS.IS_ACTIVE.label}
-          onChange={(checked) => setFieldValue(THERAPY_FIELDS.IS_ACTIVE.name, checked)}
-        />
+        )}
       </div>
+
+      <FormikFormTextarea
+        name={THERAPY_FIELDS.DESCRIPTION.name}
+        placeholder={`Enter ${THERAPY_FIELDS.DESCRIPTION.name}`}
+        maxLength={LENGTH_CONSTANT.LIMIT.DESCRIPTION}
+        label={THERAPY_FIELDS.DESCRIPTION.label}
+        rows={LENGTH_CONSTANT.LIMIT.TEXT_AREA_ROW}
+        trimStart
+      />
+
+      <CustomCheckbox
+        checked={values.isActive}
+        label={THERAPY_FIELDS.IS_ACTIVE.label}
+        onChange={(checked) => setFieldValue(THERAPY_FIELDS.IS_ACTIVE.name, checked)}
+      />
 
       <div className="flex justify-end">
         <Button
@@ -101,7 +99,8 @@ const TherapyInformation = ({ onNext }: TherapyInformationProps) => {
           buttonText={THERAPY_FIELDS.BTN_TEXT.ADD}
           type="submit"
           btnStyle="Primary"
-          className="h-12 w-28 !rounded-3xl"
+          className="w-1/2 md:w-auto"
+          radius="pill"
         />
       </div>
     </div>

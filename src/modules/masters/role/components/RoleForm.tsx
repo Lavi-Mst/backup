@@ -74,7 +74,8 @@ const RoleForm = ({ onNext }: RoleFormProps) => {
             onClick={onNext}
             type="submit"
             btnStyle="Primary"
-            className="h-12 w-28 !rounded-3xl"
+            className="w-1/2 md:w-auto"
+            radius="pill"
             buttonText={ROLE_FIELDS.BTN_TEXT.ADD}
             disabled={!isValid || isSubmitting}
           />
